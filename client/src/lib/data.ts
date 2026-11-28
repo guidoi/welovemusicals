@@ -2622,10 +2622,29 @@ export function hasActiveTourDateForCity(musical: Musical, cityName: string): bo
 }
 
 export function getActiveMusicalsByCity(cityName: string, catalog: Musical[] = musicals): Musical[] {
-  return getActiveMusicals(catalog).filter((m) => {
+  const cityMusicals = getActiveMusicals(catalog).filter((m) => {
     const matchesCity = m.city === cityName || m.cities?.includes(cityName);
     if (!matchesCity) return false;
     return hasActiveTourDateForCity(m, cityName);
+  });
+  return sortCityMusicals(cityMusicals, catalog);
+}
+/**
+ * Nutzerwunsch 29.11.2026 (immer): Auf Städteseiten zuerst alle Stage-Entertainment-Shows
+ * in der Reihenfolge der Startseite, danach alle übrigen Shows ebenfalls in Startseitenreihenfolge.
+ */
+export function isStageEntertainmentMusical(musical: Pick<Musical, "provider">): boolean {
+  return musical.provider === "Stage Entertainment";
+}
+export function sortCityMusicals(cityMusicals: Musical[], catalog: Musical[] = musicals): Musical[] {
+  const homeOrder = [...getFeaturedMusicals(catalog), ...getAdditionalMusicals(catalog)].map((m) => m.id);
+  const rank = (m: Musical) => {
+    const index = homeOrder.indexOf(m.id);
+    return index < 0 ? Number.MAX_SAFE_INTEGER : index;
+  };
+  return [...cityMusicals].sort((a, b) => {
+    const stage = Number(isStageEntertainmentMusical(b)) - Number(isStageEntertainmentMusical(a));
+    return stage !== 0 ? stage : rank(a) - rank(b);
   });
 }
 

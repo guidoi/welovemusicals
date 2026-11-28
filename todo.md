@@ -1642,3 +1642,4 @@ MittelfristigerNutzerwunsch08:31:58: neuesHeaderkonzept mit klarerTrennungBildmo
 - [x] Guards mit Freigabe aktualisiert, 1137 Tests, tsc, Build, Screenshots 393/1440 PASS
 - [x] 02:27 Aschenbrödel-Headerfoto Top 1 komprimiert (2048×1365 224 KB -> 1600×1066 WebP 159 KB, statt bisher 259 KB), Hero mobil/desktop geprüft
 - [x] 02:29/02:30 Detailseiten zeigen nur News zur Show; ohne passende Meldung entfällt der Bereich (kein Fallback). Geprüft: Dracula/DKL/ZIZ mit, MJ/Aschenbrödel ohne
+- [x] 29.11.2026 00:27 Städteseiten IMMER zuerst Stage-Entertainment-Shows in Startseitenreihenfolge, danach übrige Shows in Startseitenreihenfolge (sortCityMusicals in getActiveMusicalsByCity, wirkt auf React, NoJS-Prerender, ItemList-Schema). Regressionstest für alle Städte.

@@ -22,7 +22,7 @@ const expectedAovoSha256 =
 const protectedSources = [
   {
     path: "client/src/lib/data.ts",
-    sha256: "a2ba6e2a1a99e70d770ba42bd294185f90f4ba2678fc94b08d847a1dc7f5c91c", // Nutzerfreigabe 28.11.2026: Top-Reihenfolge Phantom/Glöckner; 02:04-02:19 Startseiten-Artworks Phantom, Moulin Rouge, Starlight Express, Der kleine Lord, Dracula, Drei Haselnüsse, Rapunzel, Fack Ju Göhte; 02:27 Aschenbrödel-Headerfoto komprimiert
+    sha256: "bf250255742fbd47984d404f208b4890f9706cf210becea3bbeb1e2535b79155", // Nutzerfreigabe 28.11.2026: Top-Reihenfolge Phantom/Glöckner; 02:04-02:19 Startseiten-Artworks Phantom, Moulin Rouge, Starlight Express, Der kleine Lord, Dracula, Drei Haselnüsse, Rapunzel, Fack Ju Göhte; 02:27 Aschenbrödel-Headerfoto komprimiert; 29.11.2026 Städteseiten Stage zuerst
   },
   {
     path: "client/src/contexts/ConsentContext.tsx",
