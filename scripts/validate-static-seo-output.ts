@@ -140,7 +140,7 @@ async function main() {
     assertPage("news", [
       "<title>Musical-News: Premieren, Tourneen &amp; Spielpläne ❤️ We Love Musicals</title>",
       'href="https://welovemusicals.com/news"',
-      "<h1>Musical-News</h1>",
+      "<h1>Was gerade auf den Bühnen passiert</h1>",
       '"@type":"ItemList"',
       ...getNewsArticles().map((article) => `href="${getNewsUrl(article)}"`),
     ]),

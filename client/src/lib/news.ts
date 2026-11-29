@@ -156,7 +156,8 @@ export const NEWS_BASE_URL = "https://welovemusicals.com";
 export const NEWS_LIST_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/hero-stage-LExvJcmcPP3dpbDQunFpAD.webp";
 
 export const NEWS_LIST_SEO = {
-  heading: "Musical-News",
+  eyebrow: "Backstage-Ticker",
+  heading: "Was gerade auf den Bühnen passiert",
   title: "Musical-News: Premieren, Tourneen & Spielpläne | We Love Musicals",
   description: "Aktuelle Musical-News aus Deutschland, Österreich und der Schweiz: neue Produktionen, Premieren, Tourdaten und Spielplanänderungen – mit Links zu Terminen und Tickets.",
   canonicalUrl: `${NEWS_BASE_URL}/news`,

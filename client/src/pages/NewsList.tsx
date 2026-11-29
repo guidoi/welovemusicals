@@ -46,7 +46,7 @@ export default function NewsList() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-background" />
           <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
             <span className="mb-2 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.2em] text-gold">
-              <Newspaper className="h-3.5 w-3.5" aria-hidden="true" /> News
+              <Newspaper className="h-3.5 w-3.5" aria-hidden="true" /> {NEWS_LIST_SEO.eyebrow}
             </span>
             <h1 className="text-3xl font-extrabold tracking-wider text-white md:text-5xl">{NEWS_LIST_SEO.heading}</h1>
           </div>

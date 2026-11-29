@@ -59,7 +59,7 @@ interface NewsTeaserSectionProps {
 export default function NewsTeaserSection({
   articles,
   heading,
-  eyebrow = "News",
+  eyebrow = "Backstage-Ticker",
   className = "py-10 md:py-14 bg-background",
   testId = "news-teaser-section",
 }: NewsTeaserSectionProps) {
