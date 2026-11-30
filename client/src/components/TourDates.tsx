@@ -8,6 +8,8 @@
  */
 import { cities, type MusicalTourDate, type MusicalSeasonAnnouncement } from "@/lib/data";
 import SeasonAnnouncementCard from "@/components/SeasonAnnouncementCard";
+import TravelcircusTourCta from "@/components/TravelcircusTourCta";
+import type { TravelcircusOffer } from "@/lib/travelcircus-offers";
 import { getAffiliateOverridePartner } from "@/lib/affiliate-link-safety";
 import { useSafeAffiliateTicketLink } from "@/lib/use-affiliate-link-target";
 import { useAffiliateLinkFallbackLogging } from "@/lib/affiliate-link-fallback-logger";
@@ -26,6 +28,7 @@ interface TourDatesProps {
   tourDates: MusicalTourDate[];
   seasonAnnouncements?: MusicalSeasonAnnouncement[];
   musicalId?: string;
+  travelcircusOffer?: TravelcircusOffer;
   forceDropdown?: boolean;
   hideCityFilter?: boolean;
   musicalSlug?: string;
@@ -64,6 +67,7 @@ export default function TourDates({
   tourDates,
   seasonAnnouncements = [],
   musicalId = "unknown",
+  travelcircusOffer,
   forceDropdown = false,
   hideCityFilter = false,
   musicalSlug,
@@ -251,6 +255,7 @@ export default function TourDates({
                       date={date}
                       musicalId={musicalId}
                       label={date.displayLabel || formatDateRange(date.startDate, date.endDate)}
+                      travelcircusOffer={travelcircusOffer?.musicalId === musicalId && travelcircusOffer.city === date.city ? travelcircusOffer : undefined}
                       onTicketClick={onTicketClick}
                     />
                   ))}
@@ -279,6 +284,9 @@ export default function TourDates({
         <div className="mt-8">
           <p className="text-sm text-foreground/60 text-center">
             Weiterleitung zu {ticketProviderDomain} – Affiliate-Links
+            {travelcircusOffer && filteredDates.some((date) => date.city === travelcircusOffer.city) && (
+              <><br />Ticket + Premium-Hotel bei Travelcircus – Affiliate-Link</>
+            )}
           </p>
         </div>
       </div>
@@ -290,11 +298,13 @@ function TourDateTicketLink({
   date,
   musicalId,
   label,
+  travelcircusOffer,
   onTicketClick,
 }: {
   date: MusicalTourDate;
   musicalId: string;
   label: string;
+  travelcircusOffer?: TravelcircusOffer;
   onTicketClick?: (ticketUrl: string) => void;
 }) {
   const safeTicketLink = useSafeAffiliateTicketLink(date.eventimUrl, {
@@ -316,11 +326,7 @@ function TourDateTicketLink({
 
   const isWbtCityTicket = musicalId === "weihnachten-mit-bibi-tina";
 
-  return (
-    <div className={isWbtCityTicket
-      ? "flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
-      : "flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"}>
-      <p className="text-sm font-semibold text-gold">{label}</p>
+  const ticketButton = (
       <a
         href={safeTicketLink.url}
         target="_blank"
@@ -329,7 +335,7 @@ function TourDateTicketLink({
         aria-label={isWbtCityTicket ? `Tickets für Weihnachten mit Bibi & Tina in ${date.city}` : undefined}
         className={isWbtCityTicket
           ? "inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-sm bg-red px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-red-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-card md:min-h-0 md:w-auto md:py-2"
-          : "shrink-0 rounded-sm bg-red px-5 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-red-dark"}
+          : `${travelcircusOffer ? "inline-flex min-h-11 items-center justify-center " : ""}shrink-0 rounded-sm bg-red px-5 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-red-dark`}
         onClick={() => onTicketClick?.(safeTicketLink.url)}
       >
         {isWbtCityTicket ? (
@@ -339,6 +345,19 @@ function TourDateTicketLink({
           </>
         ) : "Tickets sichern"}
       </a>
+  );
+
+  return (
+    <div className={isWbtCityTicket
+      ? "flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
+      : "flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"}>
+      <p className="text-sm font-semibold text-gold">{label}</p>
+      {travelcircusOffer ? (
+        <div className="flex w-full flex-col gap-2 sm:w-auto" data-testid="tour-date-ticket-options">
+          {ticketButton}
+          <TravelcircusTourCta offer={travelcircusOffer} />
+        </div>
+      ) : ticketButton}
     </div>
   );
 }
