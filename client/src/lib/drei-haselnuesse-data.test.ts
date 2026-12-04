@@ -3,7 +3,9 @@ import { getActiveMusicalsByCity, getMusicalBySlug, type MusicalTourDate } from 
 import { getMusicalSeo } from "./musical-seo";
 import fixture from "./__fixtures__/aschenbroedel-showslot-tour-2026-2028.json";
 
-const AS_OF = "2026-11-22";
+const SOURCE_AS_OF = "2026-11-22";
+// Nutzerfreigabe 04.12.2026: abgespielte Terminzeilen entfernen, künftige behalten.
+const AS_OF = "2026-12-04";
 // Trotz des historischen Feldnamens enthält die Fixture alle 106 Originalzeilen.
 // Nur diese eingecheckte Fixture wird im CI benötigt, keine externe Research-Datei.
 const baselineStops = fixture.retainedFutureStops;
@@ -14,10 +16,7 @@ const expectedStops = [
   ),
   ...fixture.newStops,
 ];
-const expectedCities = [...new Set([
-  ...fixture.sourceRows.map((row) => row.portalCity),
-  ...fixture.sourceOnlyMissingFutureCitiesRetained,
-])].sort();
+const expectedCities = [...new Set(expectedStops.map((date) => date.city))].sort();
 
 // Verbatim aus der schreibgeschützten Originalbaseline; keine Link-Neuerzeugung.
 const originalMainLinks = {
@@ -34,7 +33,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.useRealTimers());
 
-describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Stand 22.11.2026", () => {
+describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Quellstand 22.11.2026, Bereinigung 04.12.2026", () => {
   const musical = getMusicalBySlug("drei-haselnuesse-fuer-aschenbroedel")!;
   const dates = musical?.tourDates ?? [];
   const find = (city: string, startDate: string) =>
@@ -48,12 +47,13 @@ describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Stand 22.11.
     expect(musical.category).toBe("tournee");
     expect(musical.categories).toEqual(["tournee", "familie"]);
     expect(musical.tags).toEqual(["Tournee", "Familie", "Märchen"]);
-    expect(musical.detailHeadline).toBe("ZWEI TOUREN. EIN WINTERMÄRCHEN. 77 STÄDTE.");
+    expect(musical.detailHeadline).toBe("ZWEI TOUREN. EIN WINTERMÄRCHEN. 75 AKTUELLE STÄDTE.");
     expect(musical.detailDescription).toContain("Nikolaus-Tour");
     expect(musical.detailDescription).toContain("Rosalie-Tour");
     expect(musical.detailDescription).toContain("Lena Marie Hespe");
     expect(musical.detailDescription).toContain("Cassandra Schütt");
-    expect(musical.detailDescription).toContain("November 2026 bis Januar 2028 in 77 Städte");
+    expect(musical.detailDescription).toContain("seit November 2026");
+    expect(musical.detailDescription).toContain("Termine bis Januar 2028 in 75 Städten");
     expect(musical.showFacts).toContainEqual({ label: "Auf Tour", value: "Nov. 2026 bis 16. Jan. 2028" });
     expect(musical.showFacts).toContainEqual({ label: "Altersempfehlung", value: "Ab 6 Jahren" });
     expect(musical.faqItems?.find((item) => item.question === "Was kosten die Tickets?")?.answer)
@@ -61,11 +61,11 @@ describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Stand 22.11.
     expect(musical.faqItems?.find((item) => item.question === "Gibt es eine Altersempfehlung?")?.answer)
       .toContain("ab 6 Jahren");
     expect(musical.faqItems?.find((item) => item.question === "Wo wird das Musical gespielt?")?.answer)
-      .toContain("77 Städten");
+      .toContain("75 Städten");
 
     const seo = getMusicalSeo(musical);
     expect(seo.title).toBe("Drei Haselnüsse für Aschenbrödel 2026–2028 ❤️ Tickets");
-    expect(seo.description).toContain("77 Städte");
+    expect(seo.description).toContain("75 Städte");
     expect(seo.description).toContain("40,49 €");
   });
 
@@ -75,6 +75,10 @@ describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Stand 22.11.
     expect(organizerFaq?.answer).toContain("Nikolaus-Tour");
     expect(organizerFaq?.answer).toContain("Bavaria Live Promotion");
     expect(organizerFaq?.answer).toContain("Rosalie-Tour");
+    expect(musical.showFacts).toContainEqual({
+      label: "Veranstalter", value: "ShowSlot (Nikolaus-Tour) / Bavaria Live Promotion (Rosalie-Tour)",
+    });
+    expect(musical.provider).toBe("ShowSlot");
   });
 
   it("führt die weiterhin bestätigten Presse-Termine einschließlich des erweiterten Hamburg-Blocks", () => {
@@ -90,13 +94,15 @@ describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Stand 22.11.
     expect(find("Aschaffenburg", "2026-12-14")).toBeDefined();
     expect(find("Donaueschingen", "2026-12-15")).toMatchObject({ venue: "Donauhalle (Mozart-Saal)" });
     expect(find("Halle (Saale)", "2026-12-03")).toMatchObject({ endDate: "2026-12-04" });
-    expect(find("Koblenz", "2026-11-30")).toBeDefined();
+    expect(find("Koblenz", "2026-11-30")).toBeUndefined();
+    expect(find("Koblenz", "2027-11-08")).toMatchObject({ endDate: "2027-11-09" });
     expect(find("Ravensburg", "2026-12-16")).toBeDefined();
-    expect(find("Wetzlar", "2026-11-29")).toBeDefined();
+    expect(find("Wetzlar", "2026-11-29")).toBeUndefined();
+    expect(find("Wetzlar", "2027-10-14")).toMatchObject({ endDate: "2027-10-15" });
   });
 
   it("sichert sieben unterschiedliche Quellseiten mit 12 × 6 + 1 Zeilen und 73 eindeutigen Städten", () => {
-    expect(fixture.retrieved).toBe(AS_OF);
+    expect(fixture.retrieved).toBe(SOURCE_AS_OF);
     expect(fixture.source).toBe("https://showslot.com/en/musicals-shows/three-wishes-for-cinderella/tickets/");
     expect(fixture.pages.map((page) => page.page)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(fixture.pages.map((page) => page.count)).toEqual([12, 12, 12, 12, 12, 12, 1]);
@@ -115,20 +121,34 @@ describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Stand 22.11.
     expect(fixture.sourceRows.every((row) => fixture.pages.some((page) => page.page === row.sourcePage))).toBe(true);
   });
 
-  it("deckt Anfang und letzten Label-Spieltag jeder der 73 Quellstädte in echten Stadtblöcken ab", () => {
+  it("deckt die noch nicht beendeten Quellzeilen in echten Stadtblöcken ab und entfernt nur die beiden abgespielten Quellstädte", () => {
     for (const row of fixture.sourceRows) {
       const firstDay = row.isoDateTime.slice(0, 10);
       const lastDay = lastLabelDay(row.dateLabel);
       const cityDates = dates.filter((date) => date.city === row.portalCity);
+      if (lastDay < AS_OF) {
+        expect(["Kempten", "Rastatt"]).toContain(row.portalCity);
+        expect(cityDates, `Abgespielte Quellstadt ${row.city}`).toEqual([]);
+        continue;
+      }
       expect(cityDates.length, `${row.city}: Stadtzuordnung`).toBeGreaterThan(0);
-      expect(cityDates.some((date) => includesDay(date, firstDay)), `${row.city}: erster Spieltag ${firstDay}`).toBe(true);
+      // Quelllabels können mehrere getrennte Gastspiele überspannen. Ein bereits
+      // beendeter Anfang wird nicht reaktiviert; die exakte Blockretention ist separat geprüft.
+      const firstBlockStillCurrent = expectedStops.some((date) => date.city === row.portalCity
+        && includesDay(date, firstDay));
+      if (firstDay >= AS_OF || firstBlockStillCurrent) {
+        expect(cityDates.some((date) => includesDay(date, firstDay)), `${row.city}: erster Spieltag ${firstDay}`).toBe(true);
+      } else {
+        expect(["Duisburg", "Frankfurt am Main", "Fulda", "Koblenz", "Wetzlar"]).toContain(row.portalCity);
+        expect(cityDates.some((date) => includesDay(date, firstDay))).toBe(false);
+      }
       expect(cityDates.some((date) => includesDay(date, lastDay)), `${row.city}: letzter Spieltag ${lastDay}`).toBe(true);
     }
   });
 
-  it("behält alle 81 alten Future-Blöcke inklusive unveränderter URLs und erlaubt nur echte Erweiterungen", () => {
+  it("behält alle 74 am 04.12.2026 noch aktuellen alten Blöcke inklusive unveränderter URLs und erlaubt nur echte Erweiterungen", () => {
     expect(baselineStops).toHaveLength(106);
-    expect(futureStops).toHaveLength(81);
+    expect(futureStops).toHaveLength(74);
     const retained = futureStops.map((before) => {
       const matches = dates.filter((date) => date.city === before.city
         && date.venue === before.venue
@@ -139,24 +159,30 @@ describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Stand 22.11.
       return stopKey(matches[0]);
     });
     // Ein Sammelfenster darf nicht mehrere vorher getrennte Gastspiele ersetzen.
-    expect(new Set(retained).size).toBe(81);
+    expect(new Set(retained).size).toBe(74);
   });
 
-  it("entfernt genau die 25 vor dem Stichtag abgelaufenen Blöcke, behält aber Kempten am heutigen Tag", () => {
+  it("entfernt die 32 inzwischen vergangenen Baseline-Blöcke, hält das heutige Halle-Ende und kürzt laufende Spannen nicht", () => {
     const expiredBaseline = baselineStops.filter((date) => endOf(date) < AS_OF);
-    expect(expiredBaseline).toHaveLength(25);
-    expect(sortedStops(fixture.expiredStops)).toEqual(sortedStops(expiredBaseline));
-    for (const expired of fixture.expiredStops) {
-      expect(endOf(expired) < AS_OF).toBe(true);
+    expect(expiredBaseline).toHaveLength(32);
+    // Die historische Quellfixture bleibt unverändert: damals 25, jetzt sieben weitere.
+    expect(sortedStops(fixture.expiredStops)).toEqual(sortedStops(
+      baselineStops.filter((date) => endOf(date) < SOURCE_AS_OF),
+    ));
+    expect(expiredBaseline.filter((date) => endOf(date) >= SOURCE_AS_OF).map((date) => date.city).sort())
+      .toEqual(["Duisburg", "Frankfurt am Main", "Fulda", "Kempten", "Koblenz", "Rastatt", "Wetzlar"].sort());
+    for (const expired of expiredBaseline) {
       expect(dates.some((date) => date.city === expired.city
         && date.startDate <= expired.startDate
         && endOf(date) >= endOf(expired)), `Abgelaufen ${stopKey(expired)}`).toBe(false);
     }
     expect(dates.every((date) => endOf(date) >= AS_OF)).toBe(true);
-    expect(find("Kempten", AS_OF)).toMatchObject({ venue: "bigBOX Allgäu", endDate: AS_OF });
-    expect(getActiveMusicalsByCity("Kempten").map((item) => item.id)).toContain(musical.id);
-    // Bereits laufende Gastspiele werden nicht auf den Stichtag gekürzt.
-    expect(find("Duisburg", "2026-11-18")).toMatchObject({ endDate: "2026-11-23" });
+    expect(find("Kempten", "2026-11-22")).toBeUndefined();
+    expect(find("Rastatt", "2026-11-26")).toBeUndefined();
+    expect(getActiveMusicalsByCity("Kempten").map((item) => item.id)).not.toContain(musical.id);
+    expect(getActiveMusicalsByCity("Rastatt").map((item) => item.id)).not.toContain(musical.id);
+    expect(find("Halle (Saale)", "2026-12-03")).toMatchObject({ endDate: AS_OF });
+    expect(find("München", "2026-12-01")).toMatchObject({ endDate: "2026-12-13" });
   });
 
   it("ergänzt sämtliche 14 neuen Terminblöcke mit ihren Fixture-Werten", () => {
@@ -209,7 +235,7 @@ describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Stand 22.11.
   it("bewahrt insbesondere Dresden, Frankfurt, Ravensburg, Zwickau und das kurze Deggendorf-Fenster getrennt", () => {
     const separateRuns: Record<string, string[][]> = {
       Dresden: [["2026-12-16", "2026-12-20"], ["2027-02-12", "2027-02-14"]],
-      "Frankfurt am Main": [["2026-11-26", "2026-11-29"], ["2027-02-06", "2027-02-07"]],
+      "Frankfurt am Main": [["2027-02-06", "2027-02-07"]],
       Ravensburg: [["2026-12-16", "2026-12-16"], ["2027-02-28", "2027-02-28"]],
       Zwickau: [["2026-12-09", "2026-12-09"], ["2027-02-24", "2027-02-24"]],
       Deggendorf: [["2026-12-18", "2026-12-18"], ["2026-12-28", "2026-12-28"]],
@@ -221,13 +247,13 @@ describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Stand 22.11.
     }
   });
 
-  it("führt exakt 95 Terminblöcke ohne erfundene Wochen- oder Monats-Sammelfenster", () => {
+  it("führt nach sieben autorisierten Löschungen exakt 88 Terminblöcke ohne erfundene Sammelfenster", () => {
     expect(fixture.activeStopCount).toBe(95);
-    expect(expectedStops).toHaveLength(95);
-    expect(dates).toHaveLength(95);
-    expect(new Set(dates.map(stopKey)).size).toBe(95);
+    expect(expectedStops).toHaveLength(88);
+    expect(dates).toHaveLength(88);
+    expect(new Set(dates.map(stopKey)).size).toBe(88);
     expect(sortedStops(dates)).toEqual(sortedStops(expectedStops));
-    expect(dates.map((date) => date.startDate).sort()[0]).toBe("2026-11-18");
+    expect(dates.map((date) => date.startDate).sort()[0]).toBe("2026-12-01");
     expect(dates.map(endOf).sort().at(-1)).toBe("2028-01-16");
     for (const date of dates) {
       expect(date.startDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -238,18 +264,18 @@ describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Stand 22.11.
     }
   });
 
-  it("ordnet am fixierten Stichtag alle 77 aktiven Städte vollständig über getActiveMusicalsByCity zu", () => {
+  it("ordnet am fixierten Stichtag die 75 aktuellen Katalogstädte über getActiveMusicalsByCity zu", () => {
     expect(fixture.activeCityCount).toBe(77);
-    expect(expectedCities).toHaveLength(77);
+    expect(expectedCities).toHaveLength(75);
     expect([...new Set(dates.map((date) => date.city))].sort()).toEqual(expectedCities);
-    expect(musical.cities).toHaveLength(77);
+    expect(musical.cities).toHaveLength(75);
     expect([...(musical.cities ?? [])].sort()).toEqual(expectedCities);
     for (const city of expectedCities) {
       expect(getActiveMusicalsByCity(city).filter((item) => item.id === musical.id), city).toHaveLength(1);
     }
     const expiredOnlyCities = [...new Set(baselineStops.map((date) => date.city))]
       .filter((city) => !expectedCities.includes(city));
-    expect(expiredOnlyCities).toHaveLength(9);
+    expect(expiredOnlyCities).toHaveLength(11);
     for (const city of expiredOnlyCities) {
       expect(musical.cities).not.toContain(city);
       expect(getActiveMusicalsByCity(city).map((item) => item.id), city).not.toContain(musical.id);
@@ -300,7 +326,7 @@ describe("Drei Haselnüsse für Aschenbrödel – Tour 2026–2028, Stand 22.11.
       musical.keyvisualLink, musical.eventimUrl, musical.awinHeroUrl, musical.awinStickyUrl, musical.awinBoxUrl,
       ...dates.map((date) => date.eventimUrl),
     ];
-    expect(links).toHaveLength(100);
+    expect(links).toHaveLength(93);
     for (const link of links) {
       expect(link).toBeTruthy();
       const url = new URL(link!);

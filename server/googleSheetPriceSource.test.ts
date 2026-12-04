@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { createGoogleSheetPriceSource, parseCsv, parseGoogleSheetPriceCsv } from "./googleSheetPriceSource";
+import { musicals } from "../client/src/lib/data";
+import { applyPriceSaleOverrides } from "../client/src/lib/price-sale-overrides";
 
 const header = "musical_id,Preis ab,Sale aktiv,Sale-Text,Sale-Hinweis,Gültig ab,Gültig bis,Ticketlink,Notiz";
 const validRow = 'eiskoenigin,"39,99 €",Ja,"BIS 40 %","Ausgewählte Vorstellungen",14.09.2026,21.09.2026,https://example.test/tickets,"redaktionell privat"';
@@ -155,7 +157,66 @@ describe("Google-Sheets-Preisquelle", () => {
     expect(parseGoogleSheetPriceCsv(csv).map(({ musicalId, priceFrom }) => ({ musicalId, priceFrom }))).toEqual([
       { musicalId: "weihnachten-mit-bibi-tina", priceFrom: "42,42" },
       { musicalId: "fackjugoehte", priceFrom: "40,40" },
+      { musicalId: "der-kleine-lord", priceFrom: "40,40" },
     ]);
+  });
+
+  it("importiert die kanonische DKL-ID direkt und ignoriert auch dort Ticketspalten strikt", () => {
+    // Historischer Berichtspreis vom 01.12.2026 als Fixture, kein Livepreisauftrag.
+    const csv = `${header}\nder-kleine-lord,"59,99",Nein,,,,,javascript:alert(1),private DKL-Notiz`;
+
+    expect(parseGoogleSheetPriceCsv(csv)).toEqual([{
+      musicalId: "der-kleine-lord",
+      priceFrom: "59,99",
+      saleEnabled: false,
+      saleLabel: null,
+      saleDiscount: null,
+      saleNote: null,
+      saleStartsAt: null,
+      saleEndsAt: null,
+    }]);
+  });
+
+  it("reicht eine spätere DKL-Preisänderung vom Test-CSV durch die Preisquelle bis in den vollständigen Datensatz weiter", async () => {
+    // Rein synthetische Testpreise; weder Sheet noch Katalog werden geändert.
+    let currentTime = 1_000;
+    const csvForPrice = (price: string) => `${header}\nder-kleine-lord,"${price}",Nein,,,,,https://untrusted.example/dkl,private`;
+    const fetcher = vi.fn()
+      .mockResolvedValueOnce(response(csvForPrice("42,42")))
+      .mockResolvedValueOnce(response(csvForPrice("43,43")));
+    const source = createGoogleSheetPriceSource({
+      url: "https://docs.google.com/spreadsheets/d/e/test-fixture/pub?output=csv",
+      fetcher,
+      now: () => currentTime,
+      cacheTtlMs: 1,
+    });
+    const editorial = musicals.find((musical) => musical.id === "der-kleine-lord")!;
+    expect(editorial).toBeDefined();
+    const before = structuredClone(editorial);
+
+    const firstOverrides = await source.listOverrides();
+    const [first] = applyPriceSaleOverrides([editorial], firstOverrides);
+    currentTime += 2;
+    const nextOverrides = await source.listOverrides();
+    const [next] = applyPriceSaleOverrides([editorial], nextOverrides);
+
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(firstOverrides).toHaveLength(1);
+    expect(nextOverrides).toHaveLength(1);
+    expect(first.priceFrom).toBe("42,42");
+    expect(next.priceFrom).toBe("43,43");
+    expect(next.id).toBe("der-kleine-lord");
+    expect(next.description).toContain("43,43 €");
+    expect(next.seoDescription).toContain("43,43 €");
+    expect(next.showFacts?.find((fact) => fact.label === "Tickets ab")?.value).toContain("43,43 €");
+    expect(next.faqItems?.find((item) => item.question.includes("Preis"))?.answer).toContain("43,43 €");
+    expect(next.sale).toBeUndefined();
+    for (const field of ["eventimUrl", "ticketCtaUrl", "keyvisualLink", "tourDates"] as const) {
+      expect(next[field]).toEqual(editorial[field]);
+    }
+    expect(JSON.stringify(nextOverrides)).not.toContain("untrusted.example");
+    expect(JSON.stringify(nextOverrides)).not.toContain("private");
+    expect(editorial).toEqual(before);
   });
 
   it("erfindet keinen WBT-Einstiegspreis, wenn der Sheetpreis fehlt oder nicht valide ist", () => {

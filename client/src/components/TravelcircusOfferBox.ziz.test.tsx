@@ -19,7 +19,7 @@ describe("ZIZ Travelcircus-Reisebox – Nutzerfreigabe 27.11.2026", () => {
     expect(h).toContain("109,00");
     expect(h).toContain("140,00");
     expect(h).toMatch(/<del[^>]*text-gold/);
-    expect(h).toContain("Nur für kurze Zeit");
+    expect(h).toContain("Ticket + Hotel:");
     expect(h).toContain("pro Person");
     expect(h).toContain("Übernachtung im Premium Hotel deiner Wahl");
     expect(h).toContain("Tägliches Frühstück im gewählten Hotel");

@@ -12,7 +12,9 @@ import fixture from "./__fixtures__/dracula-tour-source-2026-11-22.json";
 
 // Die Fixture stammt aus dem Originalbestand VOR der Ergänzung, nicht aus data.ts.
 // Andere Produktionen werden verlustfrei durch kanonische SHA-256-Werte geschützt.
+const AS_OF = "2026-12-04";
 const original = fixture.baseline.dracula;
+const retainedOriginalStops = original.tourDates.filter(({ endDate }) => endDate >= AS_OF);
 const dracula = () => musicals.find(({ id }) => id === "dracula")!;
 const stopKey = ({ city, startDate, endDate }: {
   city: string; startDate: string; endDate?: string;
@@ -47,7 +49,7 @@ function protectedFields<T extends { cities?: string[]; tourDates?: unknown[] }>
 
 beforeEach(() => {
   vi.useFakeTimers();
-  vi.setSystemTime(new Date("2026-11-22T12:00:00Z"));
+  vi.setSystemTime(new Date(`${AS_OF}T12:00:00+01:00`));
 });
 afterEach(() => vi.useRealTimers());
 
@@ -70,27 +72,32 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     expect(new Set(fixture.source.rows.map(({ sourcePage }) => sourcePage))).toEqual(new Set([1, 2]));
   });
 
-  it("behält alle 13 Originalblöcke mit sämtlichen Feldern, Original-URLs und relativer Reihenfolge", () => {
+  it("behält die neun aktuellen Originalblöcke mit allen Feldern, URLs und relativer Reihenfolge; entfernt genau vier alte Blöcke", () => {
     expect(original.tourDates).toHaveLength(13);
+    expect(retainedOriginalStops).toHaveLength(9);
     const retained = dracula().tourDates!.filter((stop) => originalKeys.has(stopKey(stop)));
-    expect(retained).toEqual(original.tourDates);
-    for (const oldStop of original.tourDates) {
+    expect(retained).toEqual(retainedOriginalStops);
+    for (const oldStop of retainedOriginalStops) {
       expect(dracula().tourDates!.filter((stop) => stopKey(stop) === stopKey(oldStop)))
         .toEqual([oldStop]);
     }
-    // Auch vergangene 2026-Spielzeiten sind keine freigegebene Löschung.
-    expect(retained.filter(({ endDate }) => endDate! < "2026-11-22"))
-      .toEqual(original.tourDates.filter(({ endDate }) => endDate < "2026-11-22"));
-    expect(retained.find(({ city }) => city === "Berlin")?.badge).toBe("5 Wochen Gastspiel");
+    const expired = original.tourDates.filter(({ endDate }) => endDate < AS_OF);
+    expect(expired.map(({ city }) => city)).toEqual(["Berlin", "Graz", "München", "Nürnberg"]);
+    for (const oldStop of expired) {
+      expect(dracula().tourDates!.some((stop) => stopKey(stop) === stopKey(oldStop))).toBe(false);
+      // Dieselben Städte bleiben dank ihrer künftigen Gastspiele erhalten.
+      expect(dracula().tourDates!.some((stop) => stop.city === oldStop.city && stop.endDate! >= AS_OF)).toBe(true);
+      expect(dracula().cities).toContain(oldStop.city);
+    }
   });
 
-  it("ergänzt exakt 12 neue Gastspiele und erreicht 25 eindeutige Blöcke in 18 Städten", () => {
+  it("behält exakt 12 ergänzte Gastspiele und nach Altterminbereinigung 21 eindeutige Blöcke in 18 Städten", () => {
     expect(fixture.additions).toHaveLength(12);
     expect(additions()).toHaveLength(12);
     expect(additions().map(projectStop).sort(byStop))
       .toEqual(fixture.additions.map(projectStop).sort(byStop));
-    expect(dracula().tourDates).toHaveLength(25);
-    expect(new Set(dracula().tourDates!.map(stopKey)).size).toBe(25);
+    expect(dracula().tourDates).toHaveLength(21);
+    expect(new Set(dracula().tourDates!.map(stopKey)).size).toBe(21);
     expect(new Set(dracula().tourDates!.map(({ city }) => city)).size).toBe(18);
     expect(new Set(dracula().tourDates!.map(({ city }) => city)))
       .toEqual(new Set(fixture.source.rows.map(({ city }) => city)));
@@ -168,21 +175,26 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     expect(Object.fromEntries(otherMusicals.map((musical) => [musical.id, stableHash(musical)])))
       .toEqual({
         ...fixture.baseline.otherHashes,
+        // Nutzerfreigabe 04.12.2026: nur explizite Termin-/Redaktionskorrekturen;
+        // acht betroffene Showhashes aktualisiert, alle übrigen Schutzwerte unverändert.
+        "eiskoenigin": "d1d5b5dcbae727be310bd4abf419c1d6d5965dbe90011fa67637b7b03020362a",
+        "ziz": "f0529de9a351ab2537929be574e5e71c6de1ca8df005e39f0287e60d70e6669c",
+        "und-julia": "8b07a81c1059c3ea6664224d1c142476c6c778fe9566e423b2c4a793f028ec7e",
         // Nutzerfreigabe 25.11.2026: Moulin-Rouge-Spielort in Fakten/FAQ nur Hamburg,
         // ohne Zukunfts-/Premierenhinweis. Historische Quellfixture bleibt unverändert.
         // Nutzerfreigabe 28.11.2026 02:07/02:08: Startseiten-Artwork Moulin Rouge und Starlight Express.
-        moulinrouge: "426c0eda7e8f9f2f128de79fa7f0ba95389f4c96fd8dc5f66aeb3950b54f4206",
+        moulinrouge: "abb743e8aba108bceca3de64bf74a8acfe931dca153cb5b08cbd5e358233cec2",
         "starlight-express": "15b099eaa59f05ee3147bed7b5ef22afb7ef06728b30f71e06f1dd3cc9b34379",
         // Nutzerfreigabe 28.11.2026 02:16: Startseiten-Artwork Der kleine Lord.
-        "der-kleine-lord": "3bdff9bf35d9ab1f2d8821849b09499956cd3177d47f5d20c936d91e01d5846e",
+        "der-kleine-lord": "c0558f890afc430b85b93502e4afdb2cb75774e56fae18bc7aeabfe776e90c2a",
         // Nutzerfreigabe 28.11.2026 02:19: Startseiten-Artwork.
-        "dreihaselnuesse": "4301043e42e868aa6563c76987115bf401684ced6883b65c8d66c7e01340ebce",
+        "dreihaselnuesse": "fc0b1bf1a74bcb78c2f6bf5a7a9ddaa03b9d99e4ec4ff01674f767d8370b72e4",
         // Nutzerfreigabe 28.11.2026 02:19: Startseiten-Artwork.
         "rapunzel": "8375f7e99a9f55188295c28eb91c06fe2e3d95e2b7d1fe632468cba8ebc9b082",
         // Nutzerfreigabe 28.11.2026 02:19: Startseiten-Artwork.
-        "fackjugoehte": "4d38ddbba03b1483dc6e7ea06ea35dea28481e7a297014e50e8479d63324acc3",
+        "fackjugoehte": "56c51b028c3bc1a8a44fed9a5ae900a0acb80bf9f83c2784189e3a7ebe15f7e1",
         // Nutzerfreigabe 28.11.2026: nur featured-Flag (Phantom Top, Glöckner neben Dracula).
-        "gloeckner-von-notre-dame": "15265e658bbd11da8e4929ad22fb88a78a866a87b1f4c333c86f267f94cf62d1",
+        "gloeckner-von-notre-dame": "afb38d7dbbb5e064b8fca6c19be18557dbbae637916b32b71425789de4509028",
         // Nutzerfreigabe 28.11.2026 02:04: Phantom-Artwork auf der Startseite.
         "phantom-der-oper": "11f837f201ab35614ae10303530ad697aac45c8166c5d82618c41bcc8a40450b",
       });

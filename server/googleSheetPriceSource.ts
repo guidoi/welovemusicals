@@ -60,6 +60,7 @@ const KNOWN_MUSICAL_IDS = new Set([
   "dracula",
   "moulinrouge",
   "phantom-der-oper",
+  "der-kleine-lord",
   "sisteract",
   "fackjugoehte",
   "dreihaselnuesse",

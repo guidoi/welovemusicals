@@ -1,30 +1,32 @@
 # Redaktionsvorlage für neue Musicals
 
-Jede neue Show erhält bei der Anlage in `client/src/lib/data.ts` **verbindlich genau eine Erlebnis-Kategorie**. Sie steuert die Startseitenfilter, die Kennzeichnung auf Teaser- und Detailseiten sowie die Priorisierung unter „Ähnliche Musicals“.
+Jede neue Show erhält bei der Anlage in `client/src/lib/data.ts` **verbindlich eine primäre Erlebnis-Kategorie**. Weitere passende Erlebniswelten sind über `additionalExperienceCategories` erlaubt. Die Zuordnungen steuern Startseitenfilter, Kennzeichnung auf Teaser- und Detailseiten sowie Empfehlungen unter „Ähnliche Musicals“. Ausdrücklich gewünschte Mehrfachzuordnungen wie Weihnachten und Familie & Kids bleiben erhalten.
 
 | Erlebnis-Kategorie | Geeignet für | Beispiele |
 |---|---|---|
-| `blockbuster-spektakel` | Große Produktionen mit imposanter Inszenierung, bekannten Marken oder starkem visuellen Ereignischarakter. | König der Löwen, Tarzan, Moulin Rouge! |
+| `blockbuster-spektakel` | Große Produktionen mit imposanter Inszenierung, bekannten Marken oder starkem visuellen Ereignischarakter. | König der Löwen, Tarzan (derzeit inaktiv), Moulin Rouge! |
 | `kult-klassiker` | Langjährig bekannte, generationenübergreifende Musical-Klassiker. | Das Phantom der Oper, Starlight Express, Tanz der Vampire, Dracula |
 | `pop-rock-filmhits` | Pop-, Rock- oder filmbezogene Produktionen, deren Songs oder Vorlage direkt wiedererkannt werden. | MJ, & Julia, We Will Rock You, Fack ju Göhte |
-| `familie-maerchen-magie` | Familienangebote, Märchenstoffe und magisch-fantastische Geschichten. | Die Eiskönigin, Rapunzel, Die Schöne und das Biest |
+| `familie-maerchen-magie` (Familie & Kids) | Familienangebote, Märchenstoffe und magisch-fantastische Geschichten. | Die Eiskönigin, Rapunzel, Die Schöne und das Biest |
 | `besondere-geschichten` | Charakterstarke neue Stoffe, ungewöhnliche Perspektiven oder anspruchsvollere Erzählformen. | Der Teufel trägt Prada, Wir sind am Leben, Salon Rosie |
+| `weihnachten` | Weihnachtsshows und saisonale Wintermärchen; eine zusätzliche Zuordnung zu Familie & Kids ist möglich. | Der kleine Lord, Drei Haselnüsse für Aschenbrödel, Weihnachten mit Bibi & Tina |
 
 ## Pflichtfeld im Datensatz
 
-Direkt nach `id` wird die Kategorie notiert. Die Kategorie darf nicht leer bleiben und wird vor dem Veröffentlichen gegen die fünf erlaubten Werte geprüft.
+Direkt nach `id` wird `experienceCategory` notiert. Das Pflichtfeld darf nicht leer bleiben und wird vor dem Veröffentlichen gegen die sechs erlaubten Werte geprüft. Bei Mehrfachzuordnung enthält `additionalExperienceCategories` nur die zusätzlichen Erlebniswelten, ohne Duplikate oder Wiederholung der primären Kategorie.
 
 ```ts
 {
   id: "beispiel-musical",
-  experienceCategory: "blockbuster-spektakel",
+  experienceCategory: "weihnachten",
+  additionalExperienceCategories: ["familie-maerchen-magie"],
   slug: "beispiel-musical",
   title: "BEISPIEL MUSICAL",
   // weitere redaktionelle Angaben
 }
 ```
 
-Wenn eine Show zwischen zwei Kategorien liegt, entscheidet die **primäre Buchungsmotivation**: visuelles Großereignis, etablierter Klassiker, Musik-/Filmbezug, Familienerlebnis oder besondere Erzählung. Nur bei einer deutlichen Änderung des Produktionsprofils wird die Kategorie später angepasst.
+Wenn eine Show zwischen Kategorien liegt, entscheidet die **primäre Buchungsmotivation** über die Hauptkategorie: visuelles Großereignis, etablierter Klassiker, Musik-/Filmbezug, Familienerlebnis, besondere Erzählung oder Weihnachtserlebnis. Weitere passende Zuordnungen ergänzen die Hauptkategorie. Nur bei einer deutlichen Änderung des Produktionsprofils wird die primäre Kategorie später angepasst.
 
 ## Pflichtprüfung nach jeder Katalogänderung
 
@@ -59,7 +61,7 @@ Diese kurze Liste wird für jede neue, reaktivierte oder wesentlich aktualisiert
 | Bereich | Vor der Freigabe prüfen |
 |---|---|
 | **Grunddaten** | Titel, URL-Slug, Spielort, Städte, Spielzeit, Einstiegspreis und Veranstalter stimmen mit der aktuellen Quelle überein. |
-| **Erlebniswelt** | Genau eine der fünf Erlebniswelten ist gesetzt und entspricht der primären Buchungsmotivation der Show. |
+| **Erlebniswelt** | Eine primäre Erlebniswelt aus den sechs Kategorien ist gesetzt. Zusätzliche passende Zuordnungen in `additionalExperienceCategories` sind gültig und ausdrücklich gewünschte Mehrfach-Tags bleiben erhalten. |
 | **Ticketpfad** | Haupt-CTA, mobile CTA und Tourtermine führen zum richtigen Partnerziel; Stadt-CTAs heißen weiterhin „Tickets sichern“. |
 | **Aktion & Preis** | Sale ist nur mit gültigem Text und korrektem Laufzeitfenster aktiv; abgelaufene Aktionen und Preise sind entfernt oder angepasst. |
 | **Startseite** | Entscheidung über Highlights oder weitere Shows ist bewusst getroffen; Teaser, Reihenfolge und Erlebniswelt-Badge sind stimmig. |

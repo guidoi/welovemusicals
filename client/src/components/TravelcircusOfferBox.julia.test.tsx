@@ -19,7 +19,7 @@ describe("&Julia Travelcircus-Reisebox – Nutzerfreigabe 27.11.2026", () => {
     expect(h).toContain("99,00");
     expect(h).toContain("119,00");
     expect(h).toMatch(/<del[^>]*text-gold/);
-    expect(h).toContain("Nur für kurze Zeit");
+    expect(h).toContain("Ticket + Hotel:");
     expect(h).toContain("pro Person");
     expect(h).toContain("Übernachtung in einem Premium Hotel deiner Wahl in Stuttgart");
     expect(h).toContain("Tägliches Frühstück im gewählten Hotel");

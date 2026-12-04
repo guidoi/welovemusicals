@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   cities,
   getActiveMusicals,
@@ -12,6 +13,7 @@ import {
 import { getCitySeo, getUpcomingCityProgram } from "../client/src/lib/city-seo";
 import { getMusicalSeo } from "../client/src/lib/musical-seo";
 import { withSeoTitleHeart } from "../client/src/lib/seo-title";
+import { applyPriceSaleOverrides, type PriceSaleOverride } from "../client/src/lib/price-sale-overrides";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import TravelcircusOfferBox from "../client/src/components/TravelcircusOfferBox";
@@ -344,7 +346,8 @@ function createCityPage(city: City): SeoPage {
   };
 }
 
-function createMusicalPage(musical: Musical, priceFrom?: string): SeoPage {
+function createMusicalPage(musical: Musical): SeoPage {
+  const priceFrom = musical.priceFrom;
   const seo = getMusicalSeo(musical);
   const imageAlt = musical.title;
   const pageSchema = createPageSchema(
@@ -374,11 +377,16 @@ function createMusicalPage(musical: Musical, priceFrom?: string): SeoPage {
   };
 }
 
+/** Prepare the full record before SEO, FAQ, event schemas and no-JS content derive from it. */
+export function createMusicalPages(source: Musical[], overrides: PriceSaleOverride[]): SeoPage[] {
+  return applyPriceSaleOverrides(source, overrides).map(createMusicalPage);
+}
+
 function seoPageShape(title: string, description: string, image: string, imageAlt: string, canonicalUrl: string) {
   return { title, description, image, imageAlt, canonicalUrl };
 }
 
-function applySeoTemplate(html: string, page: SeoPage): string {
+export function applySeoTemplate(html: string, page: SeoPage): string {
   const title = escapeHtml(page.title);
   const description = escapeHtml(page.description);
   const image = escapeHtml(page.image);
@@ -418,7 +426,6 @@ async function writePage(page: SeoPage, shellHtml: string): Promise<void> {
 async function main() {
   const shellHtml = await readFile(resolve(DIST_ROOT, "index.html"), "utf8");
   const priceOverrides = await createGoogleSheetPriceSource({ url: WEBSITE_PRICE_SHEET_CSV_URL }).listOverrides();
-  const pricesByMusicalId = new Map(priceOverrides.map((override) => [override.musicalId, override.priceFrom]));
   const pages = [
     createLegalPage(
       "impressum",
@@ -433,7 +440,7 @@ async function main() {
     createNewsListPage(),
     ...getNewsArticles().map(createNewsArticlePage),
     ...cities.map(createCityPage),
-    ...activeMusicals.map((musical) => createMusicalPage(musical, pricesByMusicalId.get(musical.id) ?? musical.priceFrom)),
+    ...createMusicalPages(activeMusicals, priceOverrides),
   ];
 
   await Promise.all([
@@ -443,7 +450,9 @@ async function main() {
   console.log(`Generated static SEO metadata for ${pages.length} canonical legal, news, city and musical routes.`);
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

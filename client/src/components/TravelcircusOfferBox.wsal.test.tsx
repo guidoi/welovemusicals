@@ -19,7 +19,7 @@ describe("WSAL Travelcircus-Reisebox – Nutzerfreigabe 27.11.2026", () => {
     expect(h).toContain("89,00");
     expect(h).toContain("115,00");
     expect(h).toMatch(/<del[^>]*text-gold/);
-    expect(h).toContain("Nur für kurze Zeit");
+    expect(h).toContain("Ticket + Hotel:");
     expect(h).toContain("pro Person");
     expect(h).toContain("Übernachtung im Premium Hotel deiner Wahl");
     expect(h).not.toContain("Tägliches Frühstück im gewählten Hotel");

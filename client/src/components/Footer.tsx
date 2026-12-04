@@ -2,6 +2,7 @@
  * Design: Theatrical Noir – Art Deco trifft Film Noir
  * Footer: Eleganter Footer mit goldenen Akzenten und Affiliate-Hinweis
  */
+import React from "react";
 import { Ticket, Heart } from "lucide-react";
 import { Link } from "wouter";
 import { getFeaturedMusicals, getFooterDachCities } from "@/lib/data";
@@ -104,9 +105,9 @@ export default function Footer() {
         {/* Affiliate Disclosure */}
         <div className="mt-6 pt-6 border-t border-border/30">
           <p className="text-xs text-muted-foreground/70 leading-relaxed max-w-3xl">
-            <strong className="text-muted-foreground">Affiliate-Hinweis:</strong> Diese Website enthält Affiliate-Links zu Eventim (AWIN Merchant ID 11388) sowie zu ATG Tickets (atgtickets.de). 
-            Wenn Sie über unsere Links Tickets kaufen, erhalten wir eine kleine Provision – für Sie entstehen keine zusätzlichen Kosten. 
-            Die Ticket-Preise entsprechen den regulären Preisen des Anbieters.
+            <strong className="text-muted-foreground">Affiliate-Hinweis:</strong> Diese Website enthält Affiliate-Links zu Ticket- und Reisepartnern, darunter Eventim, oeticket, Ticketcorner, ATG Tickets, Stage Entertainment und Travelcircus.
+            Wenn Sie über unsere Links Tickets oder Reiseangebote buchen, erhalten wir eine kleine Provision – für Sie entstehen dadurch keine zusätzlichen Kosten.
+            Es gelten die Preise und Bedingungen des jeweiligen Anbieters.
           </p>
         </div>
 

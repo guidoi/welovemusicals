@@ -87,14 +87,6 @@ export default function TourDates({
   // Abgelaufene Termine herausfiltern
   const upcomingDates = (tourDates ?? []).filter((d) => isUpcoming(d.endDate));
 
-  const usesStageProductPage = upcomingDates.some((date) => date.eventimUrl.includes("stage-entertainment.de") || getAffiliateOverridePartner(date.eventimUrl) === "stage");
-  const usesAtgTickets = upcomingDates.some((date) => date.eventimUrl.includes("atgtickets.de"));
-  const ticketProviderDomain = usesStageProductPage
-    ? "stage-entertainment.de"
-    : usesAtgTickets
-      ? "atgtickets.de"
-      : "eventim.de";
-
   // Wenn alle Termine abgelaufen sind, Abschnitt komplett ausblenden
   if (upcomingDates.length === 0 && seasonAnnouncements.length === 0) return null;
 
@@ -121,6 +113,22 @@ export default function TourDates({
   const filteredAnnouncements = seasonAnnouncements.filter(
     (season) => selectedCity === "alle" || season.city === selectedCity,
   );
+
+  // Nur Beschriftung: gespeicherte Links weder aufrufen noch verändern.
+  const ticketProviderDomain = Array.from(new Set(filteredDates.map((date) => {
+    try {
+      const url = new URL(date.eventimUrl);
+      const host = url.hostname.toLowerCase().replace(/^www\./, "");
+      if (host === "stage-entertainment.de") return host;
+      if (host === "oeticket.com" || host === "ticketcorner.ch") return host;
+      if (host === "awin1.com" && url.searchParams.get("awinmid") === "111888") return "atgtickets.de";
+    } catch { /* Bei unbekannten Zielen keinen Anbieter erfinden. */ }
+    const partner = getAffiliateOverridePartner(date.eventimUrl);
+    if (partner === "stage") return "stage-entertainment.de";
+    if (partner === "atg") return "atgtickets.de";
+    if (partner === "eventim") return "eventim.de";
+    return "Ticketanbieter";
+  }))).join(" / ");
 
   // Nach Stadt gruppieren (alphabetisch nach Stadtname sortiert)
   const grouped = groupByCity(filteredDates);
@@ -283,7 +291,7 @@ export default function TourDates({
 
         <div className="mt-8">
           <p className="text-sm text-foreground/60 text-center">
-            Weiterleitung zu {ticketProviderDomain} – Affiliate-Links
+            {ticketProviderDomain && <>Weiterleitung zu {ticketProviderDomain} – Affiliate-Links</>}
             {travelcircusOffer && filteredDates.some((date) => date.city === travelcircusOffer.city) && (
               <><br />Ticket + Premium-Hotel bei Travelcircus – Affiliate-Link</>
             )}

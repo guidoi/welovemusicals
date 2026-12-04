@@ -11,7 +11,7 @@ Der Bericht prüft alle aktiven Musicals und priorisiert Befunde nach Auswirkung
 | **Preis & Aktion** | Stimmen angezeigter Einstiegspreis und Sale-Status mit der aktuellen Preisquelle überein? Sind Start- und Enddatum der Aktion plausibel und aktiv? Steht eine Aktion innerhalb der nächsten 14 Tage vor dem Ende oder fehlt bei einem zeitlich begrenzten Angebot ein Enddatum? |
 | **Ticketpfade** | Gibt es für jede aktive Show und die wichtigsten Termine ein Ticketziel? Sind Anbieterlogo, CTA-Text und Ziel logisch zugeordnet, ohne Affiliate-Links auszulösen? |
 | **Katalog & Termine** | Sind aktive Shows, Spielorte, Tourstädte und Laufzeiten plausibel? Fallen Shows mit fehlenden oder offensichtlich veralteten Angaben auf? |
-| **Erlebniswelten & Texte** | Ist jede aktive Show genau einer Erlebniswelt zugeordnet? Passen Reihenfolge, Teaser, Kategorie-Badge und Detailseiten-Empfehlungen zusammen? |
+| **Erlebniswelten & Texte** | Hat jede aktive Show eine primäre Erlebniswelt aus den sechs erlaubten Kategorien? Sind ausdrücklich gewünschte zusätzliche Zuordnungen (z. B. Weihnachten und Familie & Kids) über `additionalExperienceCategories` erhalten? Passen Reihenfolge, Teaser, Kategorie-Badges und Detailseiten-Empfehlungen zusammen? |
 | **Darstellung** | Sind Preis, Sale und CTA auf Start- und Detailseite verständlich und konsistent? Gibt es offensichtliche mobile oder Desktop-Probleme? |
 
 ## Berichtsausgabe

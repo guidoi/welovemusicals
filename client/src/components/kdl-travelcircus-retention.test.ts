@@ -22,7 +22,10 @@ const expectedAovoSha256 =
 const protectedSources = [
   {
     path: "client/src/lib/data.ts",
-    sha256: "bf250255742fbd47984d404f208b4890f9706cf210becea3bbeb1e2535b79155", // Nutzerfreigabe 28.11.2026: Top-Reihenfolge Phantom/Glöckner; 02:04-02:19 Startseiten-Artworks Phantom, Moulin Rouge, Starlight Express, Der kleine Lord, Dracula, Drei Haselnüsse, Rapunzel, Fack Ju Göhte; 02:27 Aschenbrödel-Headerfoto komprimiert; 29.11.2026 Städteseiten Stage zuerst
+    // Nutzerfreigabe 04.12.2026: 21 abgespielte Tourzeilen und zugehörige Städte bereinigt,
+    // veraltete Berichtstexte/FAQ aktualisiert, HNA-Veranstalterfakt und Berliner Zählung präzisiert.
+    // Beibehaltene Termine/URLs, Preise/Sales, Bilder, Kategorien und Reihenfolge unverändert.
+    sha256: "635c016786cfb89410a417725a2fa4c011b726798440efbeac1b0e2213752610",
   },
   {
     path: "client/src/contexts/ConsentContext.tsx",

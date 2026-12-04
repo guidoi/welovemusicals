@@ -7,7 +7,7 @@ import TourDates from "./TourDates";
 
 beforeEach(() => {
   vi.useFakeTimers();
-  vi.setSystemTime(new Date("2026-11-22T12:00:00"));
+  vi.setSystemTime(new Date("2026-12-04T12:00:00"));
 });
 afterEach(() => vi.useRealTimers());
 
@@ -26,8 +26,8 @@ function cityBox(markup: string, city: string): string {
   return markup.slice(start, next === -1 ? undefined : next);
 }
 
-describe("Aschenbrödel: TourDates-Rendering, Stand 22.11.2026", () => {
-  it("rendert genau eine Box je 77 Städten und alle 95 Blöcke chronologisch, auch bei umgekehrter Eingabe", () => {
+describe("Aschenbrödel: TourDates-Rendering nach freigegebener Bereinigung am 04.12.2026", () => {
+  it("rendert genau eine Box je 75 aktuellen Städten und alle 88 Blöcke chronologisch, auch bei umgekehrter Eingabe", () => {
     const musical = getMusicalBySlug("drei-haselnuesse-fuer-aschenbroedel")!;
     const dates = musical.tourDates!;
     const originalOrder = dates.map((date) => `${date.city}|${date.startDate}`);
@@ -41,11 +41,11 @@ describe("Aschenbrödel: TourDates-Rendering, Stand 22.11.2026", () => {
       />,
     );
     const renderedCities = citiesIn(markup);
-    expect(renderedCities).toHaveLength(77);
-    expect(new Set(renderedCities).size).toBe(77);
+    expect(renderedCities).toHaveLength(75);
+    expect(new Set(renderedCities).size).toBe(75);
     expect(renderedCities).toEqual([...(musical.cities ?? [])].sort((a, b) => a.localeCompare(b, "de")));
-    expect(markup.match(/>Tickets sichern<\/a>/g)).toHaveLength(95);
-    expect(markup.match(/rel="noopener sponsored"/g)).toHaveLength(95);
+    expect(markup.match(/>Tickets sichern<\/a>/g)).toHaveLength(88);
+    expect(markup.match(/rel="noopener sponsored"/g)).toHaveLength(88);
     expect(markup).not.toContain("combobox");
     expect(markup).not.toContain("<button");
 
@@ -63,7 +63,8 @@ describe("Aschenbrödel: TourDates-Rendering, Stand 22.11.2026", () => {
         previousPosition = position;
       }
     }
-    expect(cityBox(markup, "Kempten")).toContain("22.11.2026");
+    expect(renderedCities).not.toContain("Kempten");
+    expect(renderedCities).not.toContain("Rastatt");
     expect(cityBox(markup, "Neu-Ulm")).toContain("15.01.2028 – 16.01.2028");
     expect(dates.map((date) => `${date.city}|${date.startDate}`)).toEqual(originalOrder);
   });
@@ -77,8 +78,8 @@ describe("Aschenbrödel: TourDates-Rendering, Stand 22.11.2026", () => {
         hideCityFilter
       />,
     );
-    expect(citiesIn(markup)).toHaveLength(77);
-    expect(markup.match(/>Tickets sichern<\/a>/g)).toHaveLength(95);
+    expect(citiesIn(markup)).toHaveLength(75);
+    expect(markup.match(/>Tickets sichern<\/a>/g)).toHaveLength(88);
     for (const city of ["Dresden", "Frankfurt am Main", "Ravensburg", "Zwickau", "Deggendorf",
       ...fixture.resolvedAggregates.map((aggregate) => aggregate.city)]) {
       const box = cityBox(markup, city);
@@ -86,12 +87,16 @@ describe("Aschenbrödel: TourDates-Rendering, Stand 22.11.2026", () => {
         .sort((a, b) => a.startDate.localeCompare(b.startDate));
       expect(box.match(/>Tickets sichern<\/a>/g), city).toHaveLength(cityDates.length);
       for (const date of cityDates) expect(box).toContain(labelFor(date));
-      expect(box, `Kein Sammelfenster für ${city}`).not.toContain(
-        `${formatDay(cityDates[0].startDate)} – ${formatDay(cityDates.at(-1)!.endDate!)}`,
-      );
+      // Nach der freigegebenen Bereinigung besitzt z. B. Frankfurt nur noch einen Block.
+      // Nur bei mehreren Gastspielen ist eine zusammengezogene Spanne unzulässig.
+      if (cityDates.length > 1) {
+        expect(box, `Kein Sammelfenster für ${city}`).not.toContain(
+          `${formatDay(cityDates[0].startDate)} – ${formatDay(cityDates.at(-1)!.endDate!)}`,
+        );
+      }
     }
     expect(citiesIn(markup)).not.toContain("Bad Neustadt a. d. Saale");
     expect(citiesIn(markup)).not.toContain("Zweibrücken");
-    expect(cityBox(markup, "Kempten")).toContain("22.11.2026");
+    expect(citiesIn(markup)).not.toContain("Kempten");
   });
 });

@@ -2,9 +2,9 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { ACTIVE_MUSICAL_IDS, cities, getActiveMusicals, getActiveMusicalsByCity, musicals } from "./data";
 
 describe("aktiver Musicalkatalog", () => {
-  // Die redaktionellen Teaserzählungen wurden im Oktoberstand erfasst.
+  // Freigegebener Stand nach Entfernung abgespielter Tourstationen am 04.12.2026.
   // Reales Verstreichen von Spielzeitenden darf diesen Snapshot nicht ändern.
-  beforeAll(() => { vi.useFakeTimers(); vi.setSystemTime(new Date("2026-10-20T12:00:00")); });
+  beforeAll(() => { vi.useFakeTimers(); vi.setSystemTime(new Date("2026-12-04T12:00:00")); });
   afterAll(() => vi.useRealTimers());
 
   it("zeigt Wir sind am Leben und entfernt We Will Rock You nach Spielzeitende", () => {

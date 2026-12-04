@@ -3,6 +3,7 @@
  * Zeigt Fakten-Karten und FAQ unter einer gemeinsamen Headline
  */
 
+import React from "react";
 import { MusicalShowFact, MusicalFAQ } from "@/lib/data";
 import { Clock, Globe, Calendar, Mic2 } from "lucide-react";
 import {
@@ -31,8 +32,9 @@ export default function MusicalShowFacts({ facts, provider, faqItems }: MusicalS
 
   if (!hasFacts && !hasFaq) return null;
 
-  // Füge Veranstalter hinzu wenn provider vorhanden
-  const allFacts = provider ? [...facts, { label: "Veranstalter", value: provider }] : facts;
+  // Präzisere redaktionelle Veranstalterangaben haben Vorrang vor dem Anbieter-Fallback.
+  const hasOrganizerFact = facts.some((fact) => fact.label.trim().toLocaleLowerCase("de-DE") === "veranstalter");
+  const allFacts = provider && !hasOrganizerFact ? [...facts, { label: "Veranstalter", value: provider }] : facts;
 
   return (
     <section className="py-16 px-4 bg-gradient-to-b from-muted/30 to-background">

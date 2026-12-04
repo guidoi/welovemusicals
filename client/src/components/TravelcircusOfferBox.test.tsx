@@ -88,7 +88,7 @@ describe("KDL Travelcircus-Reisebox", () => {
     const markup = html();
     expect(offer.priceFrom).toBe("119,00");
     expect(offer.originalPrice).toBe("145,00");
-    expect(markup).toContain("Nur für kurze Zeit:");
+    expect(markup).toContain("Ticket + Hotel:");
     expect(markup).toContain("119,00 €");
     expect(markup).toMatch(/<del[^>]*>ab 145,00 €<\/del>/);
     expect(markup).toMatch(/<del class="text-sm text-gold"/);

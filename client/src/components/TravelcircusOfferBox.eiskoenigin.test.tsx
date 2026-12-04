@@ -39,7 +39,7 @@ describe("Eiskönigin Travelcircus-Reisebox – Nutzerfreigabe 27.11.2026", () =
   it("zeigt ab109 Euro pro Person und ab135 Euro als goldfarbenen Streichpreis", () => {
     expect(offer.priceFrom).toBe("109,00");
     expect(offer.originalPrice).toBe("135,00");
-    expect(html()).toContain("Nur für kurze Zeit:");
+    expect(html()).toContain("Ticket + Hotel:");
     expect(html()).toContain("109,00 €");
     expect(html()).toMatch(/<del class="text-sm text-gold"[^>]*>ab 135,00 €<\/del>/);
     expect(html()).toContain("pro Person");

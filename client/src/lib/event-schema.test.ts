@@ -41,17 +41,25 @@ describe("maschinenlesbare Veranstaltungsdaten", () => {
     const fackJuGoehte = getMusicalBySlug("fack-ju-goehte");
     expect(fackJuGoehte).toBeDefined();
 
-    const events = getMusicalEventSchemas(fackJuGoehte!, { priceFrom: "39,99", today: "2026-10-02" });
+    const withPastFixture = {
+      ...fackJuGoehte!,
+      tourDates: [
+        { ...fackJuGoehte!.tourDates![0], city: "Abgespielt", startDate: "2026-01-01", endDate: "2026-01-02" },
+        ...fackJuGoehte!.tourDates!,
+      ],
+    };
+    const events = getMusicalEventSchemas(withPastFixture, { priceFrom: "39,99", today: "2026-12-04" });
     expect(events.length).toBeGreaterThan(0);
-    expect(events.every((event) => String(event.endDate ?? event.startDate) >= "2026-10-02")).toBe(true);
+    expect(events.every((event) => String(event.endDate ?? event.startDate) >= "2026-12-04")).toBe(true);
+    expect(events.some((event) => event.location.address.addressLocality === "Abgespielt")).toBe(false);
     expect(events).toContainEqual(expect.objectContaining({
-      startDate: "2026-11-04",
+      startDate: "2026-12-03",
       location: expect.objectContaining({
-        address: expect.objectContaining({ addressLocality: "Bochum" }),
+        address: expect.objectContaining({ addressLocality: "Frankfurt" }),
       }),
     }));
 
-    const list = getMusicalEventItemList(fackJuGoehte!, { priceFrom: "39,99", today: "2026-10-02" });
+    const list = getMusicalEventItemList(withPastFixture, { priceFrom: "39,99", today: "2026-12-04" });
     expect(list).toMatchObject({
       "@type": "ItemList",
       numberOfItems: events.length,
@@ -85,8 +93,8 @@ describe("maschinenlesbare Veranstaltungsdaten", () => {
     expect(event).not.toHaveProperty("offers");
   });
 
-  it("liefert für alle aktiven Events eine offizielle Veranstalterdomain", () => {
-    const events = getActiveMusicals().flatMap((musical) => getMusicalEventSchemas(musical, {
+  it("liefert für alle eindeutig zugeordneten aktiven Events eine offizielle Veranstalterdomain", () => {
+    const events = getActiveMusicals().filter((musical) => musical.id !== "dreihaselnuesse").flatMap((musical) => getMusicalEventSchemas(musical, {
       priceFrom: musical.priceFrom,
       today: "2026-10-03",
     }));
@@ -99,5 +107,20 @@ describe("maschinenlesbare Veranstaltungsdaten", () => {
         url: expect.stringMatching(/^https:\/\//),
       });
     });
+  });
+
+  it("erfindet für die zwei Aschenbrödel-Tourneen keine pauschale Termin-Veranstalterzuordnung", () => {
+    const musical = getMusicalBySlug("drei-haselnuesse-fuer-aschenbroedel")!;
+    expect(musical).toBeDefined();
+    const events = getMusicalEventSchemas(musical, { priceFrom: "40,49", today: "2026-12-04" });
+    expect(events.length).toBeGreaterThan(0);
+    for (const event of events) {
+      expect(event).not.toHaveProperty("organizer");
+      expect(event).toMatchObject({
+        "@type": "MusicEvent",
+        location: { "@type": "MusicVenue" },
+        offers: { price: "40.49", url: expect.stringContaining("https://welovemusicals.com/musical/") },
+      });
+    }
   });
 });

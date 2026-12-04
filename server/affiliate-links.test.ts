@@ -100,8 +100,10 @@ describe("Affiliate-Link-Zuordnung", () => {
 
   it("verwendet die bereitgestellten ATG-Textlinks für alle verfügbaren Glöckner-Tourtermine", () => {
     const gloeckner = musicals.find((musical) => musical.id === "gloeckner-von-notre-dame");
+    // Nutzerfreigabe 04.12.2026: München bis 08.11. ist abgespielt, kreative Linkdefinition bleibt gespeichert.
+    expect(gloeckner?.tourDates?.some((date) => date.city === "München")).toBe(false);
+    expect(AWIN_TEXT_LINKS.gloecknerTourDates["München"]).toBeDefined();
     const expectedClickRefs = {
-      "München": "gloeckner-muenchen-dates",
       "Düsseldorf": "gloeckner-duesseldorf-dates",
       "Frankfurt": "gloeckner-frankfurt-dates",
       "Leipzig": "gloeckner-leipzig-dates",

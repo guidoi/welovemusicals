@@ -17,14 +17,15 @@ describe("Moulin Rouge: aktueller Spielort in Showfakten und FAQ", () => {
     expect(musical.faqItems).toHaveLength(10);
   });
 
-  it("erhält archivierte Spieltermine und die Hamburger Ticketzuordnung", () => {
-    expect(musical.tourDates?.find(date => date.city === "Köln")).toMatchObject({
-      startDate: "2026-01-01", endDate: "2026-07-18",
-      eventimUrl: "https://shop.atgtickets.de/moulin-rouge-das-musical/webticket/productiondetail?eventsView=calendar&productionId=28",
-    });
-    expect(musical.tourDates?.find(date => date.city === "Hamburg")).toMatchObject({
+  it("entfernt gemäß Freigabe 04.12.2026 das abgespielte Köln und erhält Hamburg samt Ticket-URL exakt", () => {
+    expect(musical.cities).toEqual(["Hamburg"]);
+    expect(musical.venuePerCity).toEqual({ Hamburg: "Theater am Großmarkt" });
+    expect(musical.tourDates).toEqual([{
+      city: "Hamburg",
       venue: "Theater am Großmarkt Hamburg", startDate: "2026-10-28", endDate: "2027-12-31",
-    });
+      premiereDate: "2026-11-05",
+      eventimUrl: "https://www.awin1.com/awclick.php?gid=597568&mid=111888&awinaffid=2865727&linkid=4845203&clickref=moulinrouge-hamburg-dates",
+    }]);
     expect(musical.priceFrom).toBe("59,90");
     expect(musical.ticketCtaUrl).toContain("moulinrouge-cta");
   });

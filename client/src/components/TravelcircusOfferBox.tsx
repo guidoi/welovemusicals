@@ -54,7 +54,7 @@ export default function TravelcircusOfferBox({ offer }: { offer: TravelcircusOff
               {"breakfastInExtras" in offer ? "Inkl. Musical-Ticket und Hotel-Übernachtung." : "Inkl. Musical-Ticket, Hotel-Übernachtung mit Frühstück."}
             </p>
             <div className="my-5" data-testid="travelcircus-offer-price">
-              <p className="mb-2 text-sm font-semibold text-gold">Nur für kurze Zeit:</p>
+              <p className="mb-2 text-sm font-semibold text-gold">Ticket + Hotel:</p>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="font-display text-[2rem] font-bold leading-tight text-white">
                   <span className="mr-1 text-base font-normal">ab</span>{offer.priceFrom} €

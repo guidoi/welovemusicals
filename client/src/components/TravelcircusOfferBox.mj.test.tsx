@@ -43,7 +43,7 @@ describe("MJ Travelcircus-Reisebox – Nutzerfreigabe 27.11.2026", () => {
     const markup = html();
     expect(offer.priceFrom).toBe("109,00");
     expect(offer.originalPrice).toBe("139,00");
-    expect(markup).toContain("Nur für kurze Zeit:");
+    expect(markup).toContain("Ticket + Hotel:");
     expect(markup).toContain("109,00 €");
     expect(markup).toMatch(/<del class="text-sm text-gold"[^>]*>ab 139,00 €<\/del>/);
     expect(markup).toContain("pro Person");
