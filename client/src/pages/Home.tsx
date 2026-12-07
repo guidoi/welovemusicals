@@ -482,8 +482,8 @@ export default function Home() {
             </div>
 
             <h1 className="font-display text-[2rem] leading-[1.1] md:text-6xl lg:text-7xl font-bold text-white mb-3 md:mb-4 md:leading-tight">
-              Dein Portal für{" "}
-              <span className="gold-gradient">Musical-Erlebnisse</span>
+              Entdecke die schönsten Musicals und finde{" "}
+              <span className="gold-gradient">dein nächstes Highlight</span>
             </h1>
 
             {/* Stats */}
@@ -531,9 +531,12 @@ export default function Home() {
             <div className="w-8 h-px bg-gold" />
             <span className="text-xs text-gold uppercase tracking-[0.2em] font-medium">Highlights</span>
           </div>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-10">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
             Top Musical-Empfehlungen
           </h2>
+          <p className="mb-10 text-sm leading-relaxed text-gold md:text-base">
+            Entdecke Musicals, die dein Herz berühren
+          </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {featured.map((musical, i) => (

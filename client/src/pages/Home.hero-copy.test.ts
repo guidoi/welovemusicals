@@ -7,13 +7,18 @@ const homeFallback = prerenderSource.split("function createHomeContent(): string
   .split("function applyHomeStaticFallback")[0];
 
 describe("Startseiten-Hero: kompakter Test vom 07.12.2026", () => {
-  it("entfernt nur den sichtbaren Teaser und seine Schlusszeile, nicht Headline oder Zahlen", () => {
+  it("zeigt die freigegebene Headline ohne Teaser und behält die Zahlen", () => {
     expect(homeSource).not.toContain("HOME_HERO_TEASER");
     expect(homeSource).not.toContain("Licht aus, Magie an!");
-    expect(homeSource).toContain("Dein Portal für");
-    expect(homeSource).toContain("Musical-Erlebnisse");
+    expect(homeSource).toContain("Entdecke die schönsten Musicals und finde");
+    expect(homeSource).toContain("dein nächstes Highlight");
     expect(homeSource).toContain("{managedMusicals.length} Musicals");
     expect(homeSource).toContain("Städte</span>");
+  });
+
+  it("zeigt die gewünschte kleine goldene Subline direkt unter Top Musical-Empfehlungen", () => {
+    expect(homeSource).toMatch(/Top Musical-Empfehlungen\s*<\/h2>\s*<p className="mb-10 text-sm leading-relaxed text-gold md:text-base">\s*Entdecke Musicals, die dein Herz berühren\s*<\/p>/);
+    expect(homeSource.match(/Entdecke Musicals, die dein Herz berühren/g)).toHaveLength(1);
   });
 
   it("belässt das bestehende NoJS-SEO-HTML unverändert", () => {

@@ -15,9 +15,9 @@ describe("Startseiten-Hero", () => {
     expect(HOME_HERO_TEASER).not.toContain("Deutschland, Österreich und der Schweiz");
   });
 
-  it("behält die bisherige Headline ohne Beschreibung oder Zusatzslogan", () => {
-    expect(heroSource).toContain("Dein Portal für");
-    expect(heroSource).toContain('<span className="gold-gradient">Musical-Erlebnisse</span>');
+  it("zeigt die vom Nutzer freigegebene Headline ohne Beschreibung oder Zusatzslogan", () => {
+    expect(heroSource).toContain("Entdecke die schönsten Musicals und finde");
+    expect(heroSource).toContain('<span className="gold-gradient">dein nächstes Highlight</span>');
     expect(heroSource.match(/<h1\b/g)).toHaveLength(1);
     expect(heroSource).not.toContain("Dein nächster großer");
     expect(heroSource).not.toContain("HOME_HERO_TEASER");
