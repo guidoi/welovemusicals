@@ -51,8 +51,10 @@ const protectedSources = [
     // 08:25/08:26: H1 „Musicals, die dein Herz berühren“; H2 „Top Musical-Empfehlungen“ bleibt,
     // darunter der Entdecken-Satz als kleine goldene Subline, nicht als neue H2.
     // Musical-/Städteanzahl, Erlebnisnavigation, Google-Metadaten und übrige Bereiche unverändert.
+    // 08:34: Erwartungsbox direkt vor News verschoben, fünfter Listenpunkt
+    // „News aus der Musical-Landschaft“ ergänzt; bestehende Gestaltung und News unverändert.
     path: "client/src/pages/Home.tsx",
-    sha256: "0f8c41c51cf1fdf410e6560f003e5fe026fb798c0a1ad7a7c6e69078650dbb68",
+    sha256: "8586b9403ebfe738aa642c4bec5f885588ad35a172f19e5b0a068034bd47843b",
   },
   {
     // Nutzerfreigabe 28.11.2026 01:23: Menüpunkt News (Links ohne Anker navigieren normal).

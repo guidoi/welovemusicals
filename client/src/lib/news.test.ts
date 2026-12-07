@@ -100,14 +100,14 @@ describe("News-Einbindung", () => {
     expect(detail).toContain("if (showNews.length === 0) return null;");
     expect(detail).not.toContain("isFallback");
   });
-  it("zeigt die drei neuesten News auf der Startseite direkt unter den Top-Musicals", () => {
+  it("zeigt die drei neuesten News auf der Startseite nach Top-Musicals und Erwartungsbox", () => {
     const home = read("client/src/pages/Home.tsx");
     const tops = home.indexOf('id="musicals"');
     const news = home.indexOf('testId="home-news-section"');
     const overview = home.indexOf('id="portal-overview"');
     expect(home).toContain("getLatestNews(3)");
-    expect(news).toBeGreaterThan(tops);
-    expect(news).toBeLessThan(overview);
+    expect(overview).toBeGreaterThan(tops);
+    expect(news).toBeGreaterThan(overview);
   });
   it("lässt Links ohne Anker im Header normal navigieren", () => {
     const header = read("client/src/components/Header.tsx");

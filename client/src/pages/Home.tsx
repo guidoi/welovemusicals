@@ -552,13 +552,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== NEWS ===== */}
-      <NewsTeaserSection
-        articles={getLatestNews(3)}
-        heading="Aktuelle Musical-News"
-        testId="home-news-section"
-        className="pb-12 md:pb-20"
-      />
       {/* ===== PORTAL OVERVIEW ===== */}
       <section id="portal-overview" className="pb-10 md:pb-20 scroll-mt-24" aria-labelledby="portal-overview-heading">
         <div className="container">
@@ -571,10 +564,19 @@ export default function Home() {
               <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />Spielorte, Städte und Tourneeübersichten</li>
               <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />Preise und zeitlich begrenzte Ticketaktionen</li>
               <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />Empfehlungen nach Erlebniswelten wie Blockbuster, Familie oder Kult &amp; Klassiker</li>
+              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />News aus der Musical-Landschaft</li>
             </ul>
           </div>
         </div>
       </section>
+
+      {/* ===== NEWS ===== */}
+      <NewsTeaserSection
+        articles={getLatestNews(3)}
+        heading="Aktuelle Musical-News"
+        testId="home-news-section"
+        className="pb-12 md:pb-20"
+      />
 
       {/* Gold Divider */}
       <div className="container"><div className="gold-line" /></div>
