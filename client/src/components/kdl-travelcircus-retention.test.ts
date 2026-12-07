@@ -45,8 +45,10 @@ const protectedSources = [
   },
   {
     // Nutzerfreigabe 28.11.2026 01:23: News-Teaser unter den Top-Musicals.
+    // Nutzerfreigabe 07.12.2026: sichtbaren Header-Beschreibungstext testweise entfernt;
+    // Headline, Musical-/Städteanzahl, Erlebnisnavigation und übrige Bereiche unverändert.
     path: "client/src/pages/Home.tsx",
-    sha256: "20482e25dee966055f2fbe19653b379a5742599759559791e3df2ae38cad77df",
+    sha256: "cb12b900b4958cb5b1aff0d1cf1a3c9823fb58b50b5b48b216d37e49fe2a20d1",
   },
   {
     // Nutzerfreigabe 28.11.2026 01:23: Menüpunkt News (Links ohne Anker navigieren normal).

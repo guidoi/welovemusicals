@@ -26,7 +26,7 @@ describe("Hero-Kategorie-Einstiege", () => {
     expect(homeSource).toContain("flex items-start justify-center overflow-hidden md:items-center");
     expect(homeSource).toContain('filterAnimationKey={resultAnimationKey || undefined}\n                  showLocation={false}');
     expect(homeSource).not.toContain('showDescription=');
-    expect(homeSource).toContain('mb-4 text-[17px] leading-[1.4]');
+    expect(homeSource).not.toContain('mb-4 text-[17px] leading-[1.4]');
     expect(homeSource).toContain('gap-4 md:gap-10');
     expect(homeSource).toContain('text-xs md:text-sm');
   });

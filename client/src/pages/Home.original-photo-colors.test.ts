@@ -18,7 +18,7 @@ describe("Wiederhergestellte Lesbarkeit des KDL-Startseitenheaders", () => {
   it("behält die ursprüngliche weiße und goldene Schrift ohne zusätzlichen Schattenfilter", () => {
     expect(hero).toContain("font-bold text-white");
     expect(hero).toContain('className="gold-gradient"');
-    expect(hero).toContain("text-cream/75");
+    expect(hero).not.toContain("text-cream/75");
     expect(hero).not.toContain("drop-shadow(");
     expect(hero).not.toContain("textShadow:");
     expect(hero).not.toContain("filter:");

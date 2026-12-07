@@ -37,7 +37,7 @@ import { useConsent } from "@/contexts/ConsentContext";
 import { getExperienceCategory, hasExperienceCategory, type CountryFilter, type ExperienceFilterId } from "@/lib/experience-categories";
 import { getHeroNavigationItems, type HeroNavigationItem } from "@/lib/hero-navigation";
 import { trackExperienceCategorySelection } from "@/lib/category-analytics";
-import { HOME_HERO_ALT, HOME_HERO_IMAGE, HOME_HERO_TEASER } from "@/lib/home-hero";
+import { HOME_HERO_ALT, HOME_HERO_IMAGE } from "@/lib/home-hero";
 import {
   DESKTOP_HERO_HIGHLIGHTS_TOP_CLASS,
   DESKTOP_HERO_IMAGE_POSITION_CLASS,
@@ -485,11 +485,6 @@ export default function Home() {
               Dein Portal für{" "}
               <span className="gold-gradient">Musical-Erlebnisse</span>
             </h1>
-
-            <p className="max-w-2xl mx-auto mb-4 text-[17px] leading-[1.4] text-cream/75 font-body md:mb-8 md:text-xl md:leading-relaxed">
-              {HOME_HERO_TEASER}{" "}
-              <span className="block md:inline text-gold font-semibold">Licht aus, Magie an!</span>
-            </p>
 
             {/* Stats */}
             <div className="flex flex-wrap items-center justify-center gap-4 md:gap-10">

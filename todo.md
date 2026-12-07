@@ -1646,3 +1646,10 @@ MittelfristigerNutzerwunsch08:31:58: neuesHeaderkonzept mit klarerTrennungBildmo
 - [x] 29.11.2026 News-Seite: klein 'Backstage-Ticker', groß 'Was gerade auf den Bühnen passiert' (auch Teaser-Eyebrow)
 
 - [x] 30.11.2026: Spielorte & Termine auf Stage-Ticket-Detailseiten: zusätzlicher goldumrandeter Button „Ticket + Premium-Hotel“ direkt unter Tickets sichern mit exaktem bestehenden Travelcircus-Awin-Deeplink. 10 gespeicherte Angebote inkl. Salon Rosie, nur passende Show-ID/Stadt; ZIZ nur Hamburg. Ticketlinks/Callbacks, Reiseboxen/Banner, Preise/Tourdaten, Consent/Converter unverändert. 1177 Tests, Typencheck, Produktionsbuild/Gates PASS. Browser-QA alle 10 Shows sowie negative Kontrollen und ZIZ-Stuttgart-Filter bei 320/393/1440: exakte Links, gleiche Buttonbreiten, 44px Touchziele, kein CTA-Overflow/JS-Fehler; Screenshots visuell geprüft, keine echten Affiliate-Testklicks.
+
+## 07.12.2026 – Testweise kompakter Startseiten-Header
+- [x] Sichtbaren Beschreibungsabsatz einschließlich „Licht aus, Magie an!“ auf Nutzerwunsch entfernt; dynamische Musical-/Städteanzahl und sechs Erlebnisbuttons unverändert erhalten.
+- [x] Abgelehnte Testheadlines vollständig zurückgenommen; bisherige sichtbare Headline bleibt bis zur neuen Auswahl vorerst bestehen. Kein automatischer Wechsel und keine Veröffentlichung.
+- [x] Google-Titel, Meta-Description, initiales NoJS-SEO-HTML und Validator, Headernavigation, Bild/Verlauf/Abstände, Daten und Affiliate-/Consent-/Converterpfade bytegleich zum vorherigen Stand. Nur Home.tsx und zugehörige Regressionen geändert.
+- [x] 155 Testdateien / 1232 Tests, TypeScript, Produktionsbuild einschließlich Affiliate-/Bild-/SEO-Gates und diff --check PASS. Build nutzte bei vorübergehend unerreichbarem Sheet den bestehenden Fallback; Preisquellen/Preislogik unverändert.
+- [x] Geschützte Chromium-QA bei 320/393/1440: Teaser entfernt, Zahlen 21/97, sechs sichtbare Erlebnisbuttons mit mindestens 44px Höhe, keine Überläufe/JS-Fehler, Reloadposition stabil und Blockbuster-Auswahl funktionsfähig; Mobil-/Desktop-Screenshots visuell geprüft. Keine Partnerklicks oder Veröffentlichung.
