@@ -482,8 +482,8 @@ export default function Home() {
             </div>
 
             <h1 className="font-display text-[2rem] leading-[1.1] md:text-6xl lg:text-7xl font-bold text-white mb-3 md:mb-4 md:leading-tight">
-              Entdecke die schönsten Musicals und finde{" "}
-              <span className="gold-gradient">dein nächstes Highlight</span>
+              Musicals, die dein{" "}
+              <span className="gold-gradient">Herz berühren</span>
             </h1>
 
             {/* Stats */}
@@ -535,7 +535,7 @@ export default function Home() {
             Top Musical-Empfehlungen
           </h2>
           <p className="mb-10 text-sm leading-relaxed text-gold md:text-base">
-            Entdecke Musicals, die dein Herz berühren
+            Entdecke die schönsten Musicals und finde dein nächstes Highlight
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -48,9 +48,11 @@ const protectedSources = [
     // Nutzerfreigabe 07.12.2026: sichtbaren Header-Beschreibungstext testweise entfernt;
     // 07:52: exakte Nutzerheadline „Entdecke die schönsten Musicals und finde dein nächstes Highlight“.
     // 07:53: kleine goldene Subline „Entdecke Musicals, die dein Herz berühren“ unter Top-Empfehlungen.
+    // 08:25/08:26: H1 „Musicals, die dein Herz berühren“; H2 „Top Musical-Empfehlungen“ bleibt,
+    // darunter der Entdecken-Satz als kleine goldene Subline, nicht als neue H2.
     // Musical-/Städteanzahl, Erlebnisnavigation, Google-Metadaten und übrige Bereiche unverändert.
     path: "client/src/pages/Home.tsx",
-    sha256: "3168814a8107f7061b910e113b8aba780d226317916e91239ffeee1cd4ac2ffe",
+    sha256: "0f8c41c51cf1fdf410e6560f003e5fe026fb798c0a1ad7a7c6e69078650dbb68",
   },
   {
     // Nutzerfreigabe 28.11.2026 01:23: Menüpunkt News (Links ohne Anker navigieren normal).

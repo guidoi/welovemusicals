@@ -16,8 +16,8 @@ describe("Startseiten-Hero", () => {
   });
 
   it("zeigt die vom Nutzer freigegebene Headline ohne Beschreibung oder Zusatzslogan", () => {
-    expect(heroSource).toContain("Entdecke die schönsten Musicals und finde");
-    expect(heroSource).toContain('<span className="gold-gradient">dein nächstes Highlight</span>');
+    expect(heroSource).toContain("Musicals, die dein");
+    expect(heroSource).toContain('<span className="gold-gradient">Herz berühren</span>');
     expect(heroSource.match(/<h1\b/g)).toHaveLength(1);
     expect(heroSource).not.toContain("Dein nächster großer");
     expect(heroSource).not.toContain("HOME_HERO_TEASER");

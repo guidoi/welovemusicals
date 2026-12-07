@@ -1659,3 +1659,9 @@ MittelfristigerNutzerwunsch08:31:58: neuesHeaderkonzept mit klarerTrennungBildmo
 - [x] Direkt unter Top Musical-Empfehlungen kleine goldene Subline exakt „Entdecke Musicals, die dein Herz berühren“, h2 mb-2 / Subline mb-10 text-sm md:text-base text-gold. Keine weiteren Bereiche verändert.
 - [x] Google-Titel und Meta-Description ausdrücklich unverändert; über drei Browseransichten mit Vorherstand exakt verglichen. Initiales NoJS-SEO-HTML und Validator sowie Daten/Affiliate/Consent/Converter unverändert. Nur Home-Guardhash für freigegebene Änderungen aktualisiert.
 - [x] Final 155 Dateien/1233 Tests, TypeScript, Build einschließlich Affiliate-/Bild-/SEO-Gates und diff --check PASS. Chromium-QA 320/393/1440: exakte H1/Subline, Zahlen und sechs Erlebnisbuttons, kein Overflow/JS-Fehler, Reloadposition stabil, Kategorie funktioniert; Mobil-/Desktop-Endfassung visuell geprüft. Nur Vorschau, keine Veröffentlichung.
+
+## 07.12.2026 08:25–08:26 – Präzisierte Textanordnung
+- [x] H1 im Header exakt „Musicals, die dein Herz berühren“, Herz berühren im bestehenden Goldverlauf. Zahlen und Erlebnisbuttons erhalten, Beschreibung bleibt entfernt.
+- [x] Nutzerkorrektur 08:26: H2 „Top Musical-Empfehlungen“ bleibt unverändert. Satz darunter klein in Gold exakt „Entdecke die schönsten Musicals und finde dein nächstes Highlight“. Keine zweite neue H2, keine doppelte bisherige Subline.
+- [x] Nur freigegebene Home-Texte und zugehörige Regressionen/Schutzhash geändert. Google-Titel und Meta-Description in drei Browseransichten exakt unverändert, initiales NoJS-HTML/Validator und Daten/Consent/Converter/Affiliate-Pfade bytegleich.
+- [x] 155 Testdateien/1233 Tests, TypeScript, Build/Affiliate-/Bild-/SEO-Gates und diff --check PASS. Chromium 320/393/1440: H1/H2/goldene Subline korrekt, Zahlen/6 Erlebnisbuttons und Kategorie erhalten, kein Overflow/JS-Fehler, Reload stabil. Endfassung mobil/desktop visuell geprüft. Nur Vorschau, keine Veröffentlichung.
