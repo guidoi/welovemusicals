@@ -12,22 +12,23 @@ describe("Erkennbare Fotoheader in breiten Desktopfenstern", () => {
     expect(wide).toContain("max-height: calc(100svh - 5rem - 1px) !important");
   });
 
-  it("zentriert breite Motive, schützt aber die Köpfe im neuen KDL-Detailfoto", () => {
+  it("zentriert breite Motive und verwendet denselben Rafiki-Ausschnitt auf Start- und Detailseite", () => {
     expect(wide).toContain("object-position: center center !important");
-    expect(wide).toContain(':not([data-testid="home-show-carousel"])');
-    expect(wide).toContain("object-position: center 15% !important");
-    expect(wide).toContain('[data-testid="home-show-carousel"][data-musical-id="koenig-der-loewen"] .musical-detail-hero img');
+    expect(wide).not.toContain(':not([data-testid="home-show-carousel"])');
+    expect(wide).not.toContain("object-position: center 15% !important");
+    expect(wide).toContain('.musical-detail-page[data-musical-id="koenig-der-loewen"] .musical-detail-hero img');
     expect(wide).toContain("object-position: center 60% !important");
+    expect(wide).toContain("object-position: right top !important");
     expect(wide).not.toContain("object-fit:");
   });
 
-  it("zeigt Eiskönigins Köpfe oben und Bibis Ensemble unten, nur im Startslider ab Tabletbreite", () => {
+  it("zeigt Eiskönigins Köpfe oben und Bibis Ensemble unten, identisch in beiden Headern ab Tabletbreite", () => {
     const homeDesktop = wide.slice(wide.indexOf("@media (min-width: 768px)"), wide.indexOf("@media (min-width: 1280px)"));
-    expect(homeDesktop).toContain('[data-testid="home-show-carousel"][data-musical-id="eiskoenigin"]');
+    expect(homeDesktop).toContain('.musical-detail-page[data-musical-id="eiskoenigin"]');
     expect(homeDesktop).toContain("object-position: center top !important");
-    expect(homeDesktop).toContain('[data-testid="home-show-carousel"][data-musical-id="weihnachten-mit-bibi-tina"]');
+    expect(homeDesktop).toContain('.musical-detail-page[data-musical-id="weihnachten-mit-bibi-tina"]');
     expect(homeDesktop).toContain("object-position: center bottom !important");
-    expect(homeDesktop.match(/data-testid="home-show-carousel"/g)).toHaveLength(2);
+    expect(homeDesktop).not.toContain('data-testid="home-show-carousel"');
     expect(homeDesktop).not.toContain("object-fit:");
     expect(homeDesktop).not.toContain("height:");
   });

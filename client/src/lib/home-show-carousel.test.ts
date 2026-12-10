@@ -129,12 +129,14 @@ describe("Spielort- und Bildsicherheit", () => {
     expect(HOME_KDL_RAFIKI_PHOTO.alt).toContain("Rafiki");
   });
 
-  it("zeigt KDL-Galeriefoto sieben im Detailheader und weiterhin Rafiki im Startslider", () => {
+  it("zeigt dasselbe hochauflösende Rafiki-Foto im KDL-Detailheader und Startslider; Galerie-Foto sieben bleibt erhalten", () => {
     const show = getFeaturedMusicals().find(show => show.id === "koenig-der-loewen")!;
-    expect(show.heroImage).toBe(show.gallery![6].url);
-    expect(show.heroImageAlt).toBe(show.gallery![6].alt);
+    expect(show.heroImage).toBe(HOME_KDL_RAFIKI_PHOTO.src);
+    expect(show.heroImageAlt).toBe(HOME_KDL_RAFIKI_PHOTO.alt);
     expect(getHomeShowPhoto(show).src).toBe(HOME_KDL_RAFIKI_PHOTO.src);
-    expect(getHomeShowPhoto(show).src).not.toBe(show.heroImage);
+    expect(getHomeShowPhoto(show).src).toBe(show.heroImage);
+    expect(show.gallery![6].url).toBe("https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/mMNweQOXINWOIQJp.webp");
+    expect(show.gallery![6].alt).toBe("Schattenland (c) Dewynters Photography");
   });
 
   it("verwendet das gelieferte KDL-Motiv auch bei fehlender Detailgalerie und bewahrt den showeigenen Fehlerfallback", () => {
@@ -152,6 +154,13 @@ describe("Spielort- und Bildsicherheit", () => {
         alt: show.heroImageAlt || show.title,
       });
     }
+  });
+
+  it.each(getFeaturedMusicals())("zeigt für $id dieselbe Fotoquelle und denselben Bildnachweis auf Start- und Detailseite", show => {
+    expect(getHomeShowPhoto(show)).toEqual({
+      src: show.heroImage || show.image,
+      alt: show.heroImageAlt || show.title,
+    });
   });
 
   it("nutzt für KDL Hamburg und Stage Theater im Hafen", () => {

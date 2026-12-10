@@ -34,6 +34,8 @@ describe("Hero-Kategorie-Einstiege", () => {
     expect(homeSource).toContain('const frame = window.requestAnimationFrame(() => {');
     expect(homeSource).toContain('const anchor = firstResultRef.current;');
     expect(homeSource).toContain('window.scrollTo(getExperienceResultsScrollOptions({');
+    expect(homeSource).toContain('resultGrid: resultGridRef.current,');
+    expect(homeSource).toContain('stickyFilterBar: document.querySelector<HTMLElement>(\'[data-testid="sticky-filter-bar"]\'),');
     expect(homeSource).toContain('window.cancelAnimationFrame(frame);');
     expect(homeSource).toContain('if (!isPricingLoading) setExperienceScrollRequest(0);');
     expect(homeSource).toContain('const cancelOnInteraction = () => setExperienceScrollRequest(0);');
@@ -51,5 +53,12 @@ describe("Hero-Kategorie-Einstiege", () => {
     expect(homeSource).toContain('window.history.scrollRestoration = "auto";');
     expect(homeSource).toContain('window.clearTimeout(timeout);');
     expect(homeSource).toContain('window.scrollTo({ ...getHomeHeroScrollOptions(), behavior: "instant" });');
+  });
+
+  it("erkennt die zweite Kartenreihe anhand stabiler Layoutkoordinaten statt Einblendungsanimation", () => {
+    expect(homeSource).toContain('const firstResultTop = resultCards[0]?.offsetTop;');
+    expect(homeSource).toContain('firstResultTop !== undefined && card.offsetTop > firstResultTop + 4');
+    expect(homeSource).not.toContain('card.getBoundingClientRect().top > firstResultTop + 4');
+    expect(homeSource).toContain('secondRowCard.getBoundingClientRect().top <= secondRowRevealOffset');
   });
 });

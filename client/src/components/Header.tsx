@@ -222,13 +222,13 @@ export default function Header() {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex shrink-0 items-center gap-3 lg:gap-6 xl:gap-8">
           {primaryNavigationItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={(e) => handleAnchorClick(e, item.href)}
-              className="header-navigation-link text-sm font-medium text-foreground hover:text-gold focus-visible:text-gold transition-colors duration-200 tracking-wide uppercase"
+              className="header-navigation-link text-base lg:text-lg font-medium text-foreground hover:text-gold focus-visible:text-gold transition-colors duration-200 tracking-wide uppercase whitespace-nowrap"
             >
               {item.label}
             </a>
@@ -260,7 +260,7 @@ export default function Header() {
 
           <a
             href="/#more-musicals"
-            className="px-5 py-2 bg-gold text-background font-semibold text-sm rounded-sm hover:bg-gold-light transition-colors tracking-wide"
+            className="hidden lg:inline-flex whitespace-nowrap px-5 py-2 bg-gold text-background font-semibold text-base lg:text-lg rounded-sm hover:bg-gold-light transition-colors tracking-wide"
           >
             Tickets finden
           </a>

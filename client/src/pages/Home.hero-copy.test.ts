@@ -21,7 +21,7 @@ describe("Startseiten-Hero und Beschreibung vom 10.12.2026", () => {
 
   it("behält die Top-H2 und stellt den ursprünglichen Beschreibungstext vor die Slider-Navigation", () => {
     const topSource = homeSource.split("{/* ===== FEATURED MUSICALS ===== */}")[1]
-      .split("{/* ===== PORTAL OVERVIEW ===== */}")[0];
+      .split("{/* Gold Divider */}")[0];
     expect(topSource).toMatch(/<h2\b[^>]*>\s*Top Musical-Empfehlungen\s*<\/h2>/);
     expect(topSource.match(/<h2\b/g)).toHaveLength(1);
     expect(topSource).toContain("{HOME_HERO_TEASER}");

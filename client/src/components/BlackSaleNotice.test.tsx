@@ -64,14 +64,15 @@ describe("BlackSaleNotice", () => {
     expect(markup).not.toContain("% sparen");
   });
 
-  it("steht direkt vor den Top-Musicals, ohne Hero-Abstand oder zusätzlichen Kartenkatalog", () => {
+  it("steht direkt vor den Top-Musicals mit freigegebenem Textabstand, ohne zusätzlichen Kartenkatalog", () => {
     const home = readFileSync(new URL("../pages/Home.tsx", import.meta.url), "utf8");
     const highlights = home.indexOf('{/* ===== FEATURED MUSICALS ===== */}');
     const notice = home.indexOf("<BlackSaleNotice");
     const heading = home.indexOf("Top Musical-Empfehlungen");
     expect(notice).toBeGreaterThan(highlights);
     expect(notice).toBeLessThan(heading);
-    expect(home).toContain('className="pt-8 pb-16 md:pt-10 md:pb-24 scroll-mt-24"');
+    // Nutzer 11.12.2026 00:48: mehr Luft nach dem Bildheader zum Textbereich.
+    expect(home).toContain('className="pt-12 pb-16 md:pt-14 md:pb-24 scroll-mt-24"');
     expect(home.match(/<MusicalCard\b/g)).toHaveLength(2); // Bestehende Highlights + bestehender Katalog.
     expect(home).toContain("getBlackSaleCampaign(managedMusicals, saleNow)");
     expect(home).toContain("result = result.filter((musical) => saleIds.has(musical.id))");

@@ -27,7 +27,9 @@ const protectedSources = [
     // Beibehaltene Termine/URLs, Preise/Sales, Bilder, Kategorien und Reihenfolge unverändert.
     // Nutzer 10.12.2026: ausschließlich KDL-heroImage und -Alt auf Galeriefoto 7 ändern;
     // Rafiki bleibt im Startslider. Sämtliche übrigen Daten bleiben unverändert.
-    sha256: "eda67af096e873a6ebce2d37cc18131395bd67d360458aa624966f4c3d440ef3",
+    // Nutzer 11.12.2026 00:35: gleiches hochauflösendes Rafiki-Foto auch im Detailheader;
+    // exakt heroImage/heroImageAlt ersetzt, sämtliche übrigen Dateibytes unverändert.
+    sha256: "8175af39e40c5512b83d21b14c53ef660d991d785c403d71ef154965851ead05",
   },
   {
     path: "client/src/contexts/ConsentContext.tsx",
@@ -61,12 +63,21 @@ const protectedSources = [
     // sechs horizontale Erlebniswelteinstiege mit Ergebnisanker; generische H1/Zahlen entfernt.
     // Google-Metadaten, Erwartungsbox/News, Daten und Partnerintegrationen unverändert.
     path: "client/src/pages/Home.tsx",
-    sha256: "902bcd6a0ce9784fad0aa98e77328e2da38c2c882ff36f900832603ed428de85",
+    // Nutzer 11.12.2026 00:40: Erwartungsbox und große News-Section entfernt;
+    // stattdessen Top-3-Schlagzeilenticker direkt unter dem Startslider, Links zu /news.
+    // 00:44: tatsächliche Artworkoberkante und optionale feste Filterleiste berücksichtigen;
+    // 00:48: mehr Abstand nach Bildheader zum Top-Text, keine globale Reloadkorrektur.
+    // Zweite Kartenreihe ohne Motion-Transforms erkennen, damit die Leiste nicht vorzeitig verdeckt.
+    sha256: "ef52ec7d583931837b6866f4afe71b46a227952e15d40fdb62ad8c99cf4282c8",
   },
   {
     // Nutzerfreigabe 28.11.2026 01:23: Menüpunkt News (Links ohne Anker navigieren normal).
     path: "client/src/components/Header.tsx",
-    sha256: "3d0e3e22410b236924b821a0caed32adf138e18c01ea15d516a3a8d7cc7b785e",
+    // Nutzer 11.12.2026 00:41: Desktop-Navigationsschrift und Ticketbutton auf 16/18px;
+    // mobile Navigation, Links, Hoverfarben, Suche und Fixheader-Geometrie unverändert.
+    // Responsive 12/24/32px-Abstände verhindern Zusammendrücken bei schmalem Desktop.
+    // Kein Zeilenumbruch; zusätzlicher Desktop-Ticketbutton erst ab 1024px, mobile CTA unverändert.
+    sha256: "f30f638b69a2c29c3d5135bfa8654399a1252aa94f73afa9773c2fa1e0dc0a80",
   },
   {
     path: "client/index.html",

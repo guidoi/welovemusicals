@@ -2,37 +2,32 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const homeSource = readFileSync(new URL("./Home.tsx", import.meta.url), "utf8");
-const overview = homeSource.slice(
-  homeSource.indexOf('/* ===== PORTAL OVERVIEW ===== */'),
-  homeSource.indexOf('/* ===== NEWS ===== */'),
-);
 
-describe("sichtbare Portalübersicht auf der Startseite", () => {
-  it("steht nach den Top-Musical-Empfehlungen direkt vor den News und der vollständigen Übersicht", () => {
-    const featuredSection = homeSource.indexOf('/* ===== FEATURED MUSICALS ===== */');
-    const overviewSection = homeSource.indexOf('/* ===== PORTAL OVERVIEW ===== */');
-    const newsSection = homeSource.indexOf('/* ===== NEWS ===== */');
-    const fullCatalogSection = homeSource.indexOf('/* ===== ALL MUSICALS ===== */');
-
-    expect(featuredSection).toBeGreaterThanOrEqual(0);
-    expect(overviewSection).toBeGreaterThan(featuredSection);
-    expect(newsSection).toBeGreaterThan(overviewSection);
-    expect(fullCatalogSection).toBeGreaterThan(newsSection);
-    expect(overview.match(/<section\b/g)).toHaveLength(1);
+describe("kompakte Startseite ohne Erwartungsbox und große News-Section", () => {
+  it("entfernt die Erwartungsbox samt Nutzen-Copy und die bisherige große News-Section", () => {
+    expect(homeSource).not.toContain("portal-overview");
+    expect(homeSource).not.toContain("Was dich bei We Love Musicals erwartet:");
+    expect(homeSource).not.toContain("Aktuelle Musical- und Showtermine");
+    expect(homeSource).not.toContain("Spielorte, Städte und Tourneeübersichten");
+    expect(homeSource).not.toContain("Preise und zeitlich begrenzte Ticketaktionen");
+    expect(homeSource).not.toContain("Empfehlungen nach Erlebniswelten wie Blockbuster, Familie oder Kult &amp; Klassiker");
+    expect(homeSource).not.toContain("News aus der Musical-Landschaft");
+    expect(homeSource).not.toContain("NewsTeaserSection");
+    expect(homeSource).not.toContain("home-news-section");
+    expect(homeSource).not.toContain("Aktuelle Musical-News");
   });
 
-  it("zeigt die kompakte, vom Projektinhaber vorgegebene Nutzenübersicht einschließlich Musical-News", () => {
-    expect(overview).toContain("Was dich bei We Love Musicals erwartet:");
-    expect(overview).toContain("Aktuelle Musical- und Showtermine");
-    expect(overview).toContain("Spielorte, Städte und Tourneeübersichten");
-    expect(overview).toContain("Preise und zeitlich begrenzte Ticketaktionen");
-    expect(overview).toContain("Empfehlungen nach Erlebniswelten wie Blockbuster, Familie oder Kult &amp; Klassiker");
-    expect(overview).toContain("News aus der Musical-Landschaft");
-    expect(overview.match(/<li\b/g)).toHaveLength(5);
-    expect(overview).toContain('className="mt-5 grid gap-x-8 gap-y-3 text-sm leading-relaxed text-white sm:grid-cols-2 md:text-base"');
-    expect(homeSource).not.toContain("We Love Musicals bündelt aktuelle Musicals und Shows");
-    expect(homeSource).not.toContain('>We Love Musicals<');
-    expect(homeSource).not.toContain("Direkt zum passenden Ticketangebot");
-    expect(homeSource).not.toContain("größten deutschsprachigen Online-Blogs");
+  it("bindet genau einen Top-3-Newsticker direkt nach dem HomeShowCarousel vor den Featured Musicals ein", () => {
+    expect(homeSource).toContain('import NewsTicker from "@/components/NewsTicker";');
+    expect(homeSource.match(/<NewsTicker\b/g)).toHaveLength(1);
+    expect(homeSource).toMatch(
+      /<HomeShowCarousel\b[\s\S]*?\/>\s*<NewsTicker\s+articles=\{getLatestNews\(3\)\}\s*\/>\s*\{\s*\/\* ===== FEATURED MUSICALS ===== \*\/\s*\}/,
+    );
+    const ticker = homeSource.indexOf("<NewsTicker");
+    const featured = homeSource.indexOf("/* ===== FEATURED MUSICALS ===== */");
+    const catalog = homeSource.indexOf("/* ===== ALL MUSICALS ===== */");
+    expect(ticker).toBeGreaterThan(homeSource.indexOf("<HomeShowCarousel"));
+    expect(featured).toBeGreaterThan(ticker);
+    expect(catalog).toBeGreaterThan(featured);
   });
 });

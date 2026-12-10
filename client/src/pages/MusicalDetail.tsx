@@ -400,7 +400,7 @@ export default function MusicalDetail() {
       )}
 
       {/* Content */}
-      <section data-visual-surface="introduction" className="pt-6 md:pt-16 pb-12 md:pb-16">
+      <section data-visual-surface="introduction" className="pt-12 md:pt-16 pb-12 md:pb-16">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Keyvisual – Desktop linke Spalte für alle Musicals.

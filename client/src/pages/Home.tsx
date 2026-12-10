@@ -51,7 +51,7 @@ import {
 } from "@/lib/experience-category-url";
 import { getDiscoveryResultHint } from "@/lib/discovery-result-hint";
 import { getBlackSaleCampaign } from "@/lib/black-sale";
-import NewsTeaserSection from "@/components/NewsTeaserSection";
+import NewsTicker from "@/components/NewsTicker";
 import { getLatestNews } from "@/lib/news";
 import { getExperienceResultsScrollOptions } from "@/lib/experience-results-scroll";
 
@@ -229,6 +229,8 @@ export default function Home() {
         anchorTop: anchor.getBoundingClientRect().top,
         scrollY: window.scrollY,
         headerBottom,
+        resultGrid: resultGridRef.current,
+        stickyFilterBar: document.querySelector<HTMLElement>('[data-testid="sticky-filter-bar"]'),
         reducedMotion: reduceMotion === true,
       }));
       // Preis-/Sale-Updates können die Höhe vorheriger Karten noch verändern.
@@ -257,9 +259,9 @@ export default function Home() {
       const resultCards = Array.from(resultGrid.children).filter(
         (child): child is HTMLElement => child instanceof HTMLElement && child.id.startsWith("musical-"),
       );
-      const firstResultTop = resultCards[0]?.getBoundingClientRect().top;
+      const firstResultTop = resultCards[0]?.offsetTop;
       const secondRowCard = resultCards.find((card) => (
-        firstResultTop !== undefined && card.getBoundingClientRect().top > firstResultTop + 4
+        firstResultTop !== undefined && card.offsetTop > firstResultTop + 4
       ));
       const secondRowRevealOffset = headerHeight + 24;
 
@@ -528,8 +530,10 @@ export default function Home() {
         }}
       />
 
+      <NewsTicker articles={getLatestNews(3)} />
+
       {/* ===== FEATURED MUSICALS ===== */}
-      <section id="musicals" className="pt-8 pb-16 md:pt-10 md:pb-24 scroll-mt-24">
+      <section id="musicals" className="pt-12 pb-16 md:pt-14 md:pb-24 scroll-mt-24">
         <div className="container">
           <BlackSaleNotice campaign={blackSaleCampaign} onViewShows={handleViewSaleShows} />
           <div className="flex items-center gap-4 mb-3">
@@ -564,32 +568,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ===== PORTAL OVERVIEW ===== */}
-      <section id="portal-overview" className="pb-10 md:pb-20 scroll-mt-24" aria-labelledby="portal-overview-heading">
-        <div className="container">
-          <div className="rounded-xl border border-gold/20 bg-card/45 px-5 py-6 shadow-[0_12px_32px_rgba(0,0,0,0.14)] md:px-10 md:py-9">
-            <h2 id="portal-overview-heading" className="font-display text-2xl font-bold text-foreground md:text-4xl">
-              Was dich bei We Love Musicals erwartet:
-            </h2>
-            <ul className="mt-5 grid gap-x-8 gap-y-3 text-sm leading-relaxed text-white sm:grid-cols-2 md:text-base" role="list">
-              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />Aktuelle Musical- und Showtermine</li>
-              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />Spielorte, Städte und Tourneeübersichten</li>
-              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />Preise und zeitlich begrenzte Ticketaktionen</li>
-              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />Empfehlungen nach Erlebniswelten wie Blockbuster, Familie oder Kult &amp; Klassiker</li>
-              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />News aus der Musical-Landschaft</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== NEWS ===== */}
-      <NewsTeaserSection
-        articles={getLatestNews(3)}
-        heading="Aktuelle Musical-News"
-        testId="home-news-section"
-        className="pb-12 md:pb-20"
-      />
 
       {/* Gold Divider */}
       <div className="container"><div className="gold-line" /></div>

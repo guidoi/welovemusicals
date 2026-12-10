@@ -11,6 +11,20 @@ describe("Header-Hauptnavigation", () => {
     ]);
   });
 
+  it("vergrößert nur die Desktop-Navigation und den Ticketbutton, nicht das mobile Menü", () => {
+    const source = readFileSync("client/src/components/Header.tsx", "utf8");
+    const desktop = source.slice(source.indexOf("{/* Desktop Nav */}"), source.indexOf("{/* Mobile Right:"));
+    const mobile = source.slice(source.indexOf("{/* Mobile Menu */}"));
+
+    expect(desktop).toContain("gap-3 lg:gap-6 xl:gap-8");
+    expect(desktop).toContain("header-navigation-link text-base lg:text-lg font-medium");
+    expect(desktop).toContain("uppercase whitespace-nowrap");
+    expect(desktop).toContain("hidden lg:inline-flex whitespace-nowrap px-5 py-2");
+    expect(desktop).toContain("font-semibold text-base lg:text-lg rounded-sm");
+    expect(mobile).toContain("header-navigation-link text-lg font-display");
+    expect(mobile).not.toContain("lg:text-lg");
+  });
+
   it("bezeichnet die Geo-Suche als Musicals und Shows in der Nähe", () => {
     const headerSource = readFileSync(
       "client/src/components/Header.tsx",
