@@ -10,7 +10,9 @@ import {
 const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
 const detail = readFileSync(new URL("./MusicalDetail.tsx", import.meta.url), "utf8");
 const normalize = (value: string) => value.replace(/\s+/g, " ").trim();
-const cssWithoutComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
+// Basisregeln bleiben unverändert; freigegebene Regeln ab 1280px prüft Home.wide-desktop.test.ts.
+const baseCss = css.replace(/\/\* Wide desktops:[\s\S]*?(?=\.musical-tone-section \{)/, "");
+const cssWithoutComments = baseCss.replace(/\/\*[\s\S]*?\*\//g, "");
 const rules = [...cssWithoutComments.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(
   ([, selector, body]) => ({ selector: normalize(selector), body: normalize(body) })
 );

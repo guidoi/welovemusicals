@@ -70,6 +70,17 @@ describe("ExperienceSliderNavigation", () => {
     expect(markup).not.toContain("justify-center gap");
   });
 
+  it("richtet die Desktop-Navigation und Buttonbeschriftungen linksbündig aus", () => {
+    const markup = render();
+    const navTag = markup.match(/<nav[^>]*>/)?.[0] ?? "";
+    expect(navTag).toContain("md:mx-0 md:max-w-none");
+    for (const button of markup.match(/<button[^>]*>/g) ?? []) {
+      expect(button).toContain("md:justify-start");
+      expect(button).toContain("md:text-left");
+      expect(button).toContain("items-center justify-center");
+    }
+  });
+
   it.each([320, 393])("zeigt bei %ipx zwei volle Buttons plus einen halben dritten", (viewportWidth) => {
     const markup = render();
     const buttonTags = markup.match(/<button[^>]*>/g) ?? [];

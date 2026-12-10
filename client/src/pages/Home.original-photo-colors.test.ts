@@ -19,7 +19,10 @@ describe("Show-Fotos und Farbverläufe im Startseiten-Slider", () => {
     expect(carousel).toContain("musical-detail-page");
     expect(carousel).toContain("musical-detail-hero");
     expect(carousel).toContain("musical-hero-overlay");
-    expect(carousel).not.toContain("textShadow:");
+    // White KDL title is explicitly requested; only that heading gets a legibility shadow.
+    const heading = carousel.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
+    expect(heading).toContain('musical.id === "koenig-der-loewen" ? { color: "#FFFFFF", textShadow:');
+    expect(carousel.replace(heading, "")).not.toContain("textShadow:");
     expect(carousel).not.toContain("drop-shadow(");
   });
 

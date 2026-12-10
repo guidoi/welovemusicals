@@ -25,7 +25,9 @@ const protectedSources = [
     // Nutzerfreigabe 04.12.2026: 21 abgespielte Tourzeilen und zugehörige Städte bereinigt,
     // veraltete Berichtstexte/FAQ aktualisiert, HNA-Veranstalterfakt und Berliner Zählung präzisiert.
     // Beibehaltene Termine/URLs, Preise/Sales, Bilder, Kategorien und Reihenfolge unverändert.
-    sha256: "635c016786cfb89410a417725a2fa4c011b726798440efbeac1b0e2213752610",
+    // Nutzer 10.12.2026: ausschließlich KDL-heroImage und -Alt auf Galeriefoto 7 ändern;
+    // Rafiki bleibt im Startslider. Sämtliche übrigen Daten bleiben unverändert.
+    sha256: "eda67af096e873a6ebce2d37cc18131395bd67d360458aa624966f4c3d440ef3",
   },
   {
     path: "client/src/contexts/ConsentContext.tsx",

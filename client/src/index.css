@@ -237,6 +237,69 @@
     }
   }
 
+  .home-show-text-scrim {
+    background: linear-gradient(
+      180deg,
+      transparent 35%,
+      rgba(0, 0, 0, 0.6) 65%,
+      rgba(0, 0, 0, 0.6) 92%,
+      transparent 100%
+    );
+  }
+
+  /* Wide desktops: preserve a recognizable subject instead of a shallow, top-cropped strip. */
+  @media (min-width: 1280px) {
+    .musical-detail-page .musical-detail-hero {
+      height: clamp(44rem, 46vw, 60rem) !important;
+      min-height: 70vh !important;
+      max-height: calc(100svh - 5rem - 1px) !important;
+    }
+
+    .musical-detail-page .musical-detail-hero img {
+      object-position: center center !important;
+    }
+
+    .musical-detail-page[data-musical-id="koenig-der-loewen"]:not([data-testid="home-show-carousel"]) .musical-detail-hero img {
+      object-position: center 15% !important;
+    }
+
+    .musical-detail-page[data-testid="home-show-carousel"][data-musical-id="koenig-der-loewen"] .musical-detail-hero img {
+      object-position: 65% top !important;
+    }
+
+    .musical-detail-page .musical-detail-hero [data-testid="musical-hero-overlay"] {
+      background: linear-gradient(
+        180deg,
+        transparent 45%,
+        color-mix(in srgb, var(--musical-hero-deep) 15%, transparent) 58%,
+        color-mix(in srgb, var(--musical-hero-deep) 85%, transparent) 82%,
+        var(--musical-hero-color) 94%,
+        var(--background) 100%
+      );
+    }
+
+    .musical-detail-page[data-musical-id="koenig-der-loewen"] .musical-detail-hero [data-testid="musical-hero-overlay"] {
+      background: linear-gradient(
+        180deg,
+        transparent 45%,
+        color-mix(in srgb, var(--musical-color) 15%, transparent) 60%,
+        var(--musical-color) 85%,
+        var(--musical-color) calc(100% - var(--hero-content-fade-space)),
+        var(--background) 100%
+      );
+    }
+
+    .musical-detail-page[data-testid="home-show-carousel"][data-musical-id="koenig-der-loewen"] .musical-detail-hero [data-testid="musical-hero-overlay"] {
+      background: linear-gradient(
+        180deg,
+        transparent 45%,
+        color-mix(in srgb, var(--musical-color) 15%, transparent) 70%,
+        var(--musical-color) 92%,
+        var(--background) 100%
+      );
+    }
+  }
+
   .musical-tone-section {
     --foreground: var(--musical-foreground);
     background-color: var(--musical-color-deep);

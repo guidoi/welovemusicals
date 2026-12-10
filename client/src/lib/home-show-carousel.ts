@@ -11,6 +11,17 @@ export function getHomeShowSlideIndex(index: number, count: number): number {
   return count > 0 ? ((index % count) + count) % count : 0;
 }
 
+/** Home-only selection: KDL uses the user's Rafiki gallery photo, detail data stays untouched. */
+export function getHomeShowPhoto(musical: Musical): { src: string; alt: string } {
+  const rafiki = musical.id === "koenig-der-loewen"
+    ? musical.gallery?.find(photo => /rafiki/i.test(photo.alt))
+    : undefined;
+  return {
+    src: rafiki?.url || musical.heroImage || musical.image,
+    alt: rafiki?.alt || musical.heroImageAlt || musical.title,
+  };
+}
+
 export interface HomeShowRotationState {
   count: number;
   paused: boolean;

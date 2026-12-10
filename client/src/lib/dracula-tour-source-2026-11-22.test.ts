@@ -180,6 +180,8 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
         "eiskoenigin": "d1d5b5dcbae727be310bd4abf419c1d6d5965dbe90011fa67637b7b03020362a",
         "ziz": "f0529de9a351ab2537929be574e5e71c6de1ca8df005e39f0287e60d70e6669c",
         "und-julia": "8b07a81c1059c3ea6664224d1c142476c6c778fe9566e423b2c4a793f028ec7e",
+        // Nutzerfreigabe 10.12.2026: KDL-Detailheader Galerie-Foto 7 samt Bildnachweis, übrige Felder unverändert.
+        "koenig-der-loewen": "291e0fafa418ea508035bd628037ad1ee750e61e265242ac3baa9b6101cb05b5",
         // Nutzerfreigabe 25.11.2026: Moulin-Rouge-Spielort in Fakten/FAQ nur Hamburg,
         // ohne Zukunfts-/Premierenhinweis. Historische Quellfixture bleibt unverändert.
         // Nutzerfreigabe 28.11.2026 02:07/02:08: Startseiten-Artwork Moulin Rouge und Starlight Express.

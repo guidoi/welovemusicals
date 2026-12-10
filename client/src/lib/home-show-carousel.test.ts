@@ -4,6 +4,7 @@ import {
   HOME_SHOW_SLIDE_DURATION_MS,
   canRotateHomeShows,
   getHomeShowFallbackImage,
+  getHomeShowPhoto,
   getHomeShowLocations,
   getHomeShowSlideIndex,
   getHomeShowSlides,
@@ -118,6 +119,42 @@ describe("Startseiten-Autoplay-Scheduler", () => {
 });
 
 describe("Spielort- und Bildsicherheit", () => {
+  it("nutzt für KDL den Rafiki-Eintrag aus der Detailgalerie samt Alttext", () => {
+    const show = getFeaturedMusicals().find(show => show.id === "koenig-der-loewen")!;
+    const rafiki = show.gallery!.find(image => /Rafiki/i.test(image.alt))!;
+    expect(getHomeShowPhoto(show)).toEqual({ src: rafiki.url, alt: rafiki.alt });
+  });
+
+  it("zeigt KDL-Galeriefoto sieben im Detailheader und weiterhin Rafiki im Startslider", () => {
+    const show = getFeaturedMusicals().find(show => show.id === "koenig-der-loewen")!;
+    expect(show.heroImage).toBe(show.gallery![6].url);
+    expect(show.heroImageAlt).toBe(show.gallery![6].alt);
+    expect(getHomeShowPhoto(show).src).toBe(show.gallery![0].url);
+    expect(getHomeShowPhoto(show).src).not.toBe(show.heroImage);
+  });
+
+  it("fällt bei fehlendem Rafiki-Eintrag auf heroImage/image und heroImageAlt/title zurück", () => {
+    const show = getFeaturedMusicals().find(show => show.id === "koenig-der-loewen")!;
+    const withoutRafiki = { ...show, gallery: show.gallery!.filter(image => !/Rafiki/i.test(image.alt)) };
+    expect(getHomeShowPhoto(withoutRafiki)).toEqual({
+      src: show.heroImage || show.image,
+      alt: show.heroImageAlt || show.title,
+    });
+    expect(getHomeShowPhoto({ ...withoutRafiki, heroImage: undefined, heroImageAlt: undefined })).toEqual({
+      src: show.image,
+      alt: show.title,
+    });
+  });
+
+  it("belässt andere Showfotos und Alttexte unverändert", () => {
+    for (const show of getFeaturedMusicals().filter(show => show.id !== "koenig-der-loewen")) {
+      expect(getHomeShowPhoto(show)).toEqual({
+        src: show.heroImage || show.image,
+        alt: show.heroImageAlt || show.title,
+      });
+    }
+  });
+
   it("nutzt für KDL Hamburg und Stage Theater im Hafen", () => {
     expect(getHomeShowLocations(getFeaturedMusicals()[0])).toEqual(["Hamburg (Stage Theater im Hafen)"]);
   });

@@ -36,7 +36,7 @@ export default function ExperienceSliderNavigation({
       data-testid="experience-slider-navigation"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="mx-auto flex w-full min-w-0 max-w-6xl flex-nowrap justify-start gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain touch-auto snap-x snap-mandatory py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset"
+      className="mx-auto flex w-full min-w-0 max-w-6xl flex-nowrap justify-start gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain touch-auto snap-x snap-mandatory py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset md:mx-0 md:max-w-none"
     >
       {categoryItems.map((item) => (
         <button
@@ -49,7 +49,7 @@ export default function ExperienceSliderNavigation({
             window.matchMedia("(min-width: 768px)").matches ? "hero-desktop" : "hero-mobile",
           )}
           // Two complete buttons, two gaps and half a third fit the mobile viewport.
-          className={`inline-flex min-h-[52px] min-w-0 shrink-0 basis-[calc(40%-6.4px)] snap-start items-center justify-center whitespace-normal rounded-full border bg-transparent px-2 py-2 text-center text-[13px] font-bold leading-tight tracking-[0.04em] transition-colors duration-150 motion-reduce:transition-none hover:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset md:min-w-[136px] md:basis-0 md:flex-1 md:px-3 md:text-sm ${item.categoryId === activeCategoryId && activeCategoryId !== undefined ? "border-gold text-gold" : "border-white text-white"}`}
+          className={`inline-flex min-h-[52px] min-w-0 shrink-0 basis-[calc(40%-6.4px)] snap-start items-center justify-center whitespace-normal rounded-full border bg-transparent px-2 py-2 text-center text-[13px] font-bold leading-tight tracking-[0.04em] transition-colors duration-150 motion-reduce:transition-none hover:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset md:min-w-[136px] md:basis-0 md:flex-1 md:justify-start md:px-3 md:text-left md:text-sm ${item.categoryId === activeCategoryId && activeCategoryId !== undefined ? "border-gold text-gold" : "border-white text-white"}`}
         >
           <span className="min-w-0 break-words">{item.label}</span>
         </button>

@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { getFeaturedMusicals, musicals } from "@/lib/data";
-import { getExperienceCategory, getMusicalExperienceCategories } from "@/lib/experience-categories";
+import { getHomeShowPhoto } from "@/lib/home-show-carousel";
 import HomeShowCarousel from "./HomeShowCarousel";
 
 vi.mock("wouter", () => ({
@@ -14,19 +14,22 @@ function escaped(value: string) {
 }
 
 describe("HomeShowCarousel SSR", () => {
-  it("zeigt zuerst ausschließlich den KDL-Detailheader mit Foto, Titel, Erlebniswelt und Venue", () => {
+  it("zeigt zuerst ausschließlich Rafiki-Foto, großen KDL-Titel und Spielort ohne Erlebniswelt-Tag", () => {
     const first = getFeaturedMusicals()[0];
+    const photo = getHomeShowPhoto(first);
     const markup = renderToStaticMarkup(<HomeShowCarousel musicals={musicals} />);
     expect(markup).toContain(escaped(first.title));
-    expect(markup).toContain(`src="${escaped(first.heroImage || first.image)}"`);
-    expect(markup).toContain(`alt="${escaped(first.heroImageAlt || first.title)}"`);
+    expect(markup).toContain(`src="${escaped(photo.src)}"`);
+    expect(markup).toContain(`alt="${escaped(photo.alt)}"`);
     expect(markup).toContain(`href="/musical/${first.slug}"`);
     expect(markup).toContain("Hamburg (Stage Theater im Hafen)");
-    expect(markup).toContain(">Blockbuster<");
+    expect(markup).not.toContain(">Blockbuster<");
+    expect(markup).not.toContain("home-show-experience-categories");
+    expect(markup).not.toContain("data-experience-category");
     expect(markup.match(/<h1\b/g)).toHaveLength(1);
     expect(markup.match(/<a\b/g)).toHaveLength(1);
     expect(markup.match(/<img\b/g)).toHaveLength(1);
-    expect(markup).not.toContain("MJ – DAS MICHAEL JACKSON MUSICAL");
+    expect(markup.match(/<h1\b[\s\S]*?<\/h1>/)?.[0]).not.toContain("MJ – DAS MICHAEL JACKSON MUSICAL");
     expect(markup).not.toContain("Tickets sichern");
     expect(markup).not.toContain("priceFrom");
     expect(markup).not.toContain("sponsored");
@@ -45,47 +48,70 @@ describe("HomeShowCarousel SSR", () => {
     expect(markup).toContain("musical-hero-overlay");
     expect(markup).toContain("--musical-color:#FFDD00");
     expect(markup).toContain("--musical-foreground:#111111");
-    expect(markup).toContain("font-display text-3xl md:text-5xl");
+    expect(markup).toContain("font-display text-3xl md:text-[clamp(3.5rem,5.2vw,6.5rem)]");
+    expect(markup).toContain("leading-[1.05]");
     expect(markup).toContain('fetchPriority="high"');
     expect(markup).toContain('loading="eager"');
     expect(markup).toContain('decoding="async"');
+    const heading = markup.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
+    expect(heading).toContain("color:#FFFFFF");
+    expect(heading).toContain("text-shadow:0 1px 3px rgba(0, 0, 0, 0.75)");
+    expect(markup).toContain('aria-hidden="true" data-testid="home-show-text-scrim"');
+    expect(markup).toContain('class="home-show-text-scrim absolute inset-0 pointer-events-none"');
+    expect(markup).toContain("text-white/90");
   });
 
-  it("zeichnet kenntliche, mindestens 44px große Vor-/Zurück- und Auto-Steuerung sowie Position 1/11", () => {
+  it("rendert zwei vertikal zentrierte Pfeile und alle elf auswählbaren Positionsstriche ohne Pause oder Counter", () => {
     const markup = renderToStaticMarkup(<HomeShowCarousel musicals={musicals} />);
     expect(markup).toContain('aria-roledescription="Karussell"');
     expect(markup).toContain('aria-label="Vorherige Empfehlung"');
     expect(markup).toContain('aria-label="Nächste Empfehlung"');
-    expect(markup).toContain("Automatischen Wechsel");
-    expect(markup).toContain("min-h-11 min-w-11");
-    expect(markup).toContain("1 / 11");
-    expect(markup).toContain('aria-label="Empfehlung 1 von 11"');
+    expect(markup).toContain('role="group" aria-label="Empfehlung auswählen"');
+    expect(markup).toContain('data-testid="home-show-dot-koenig-der-loewen"');
+    expect(markup).toContain('aria-label="Empfehlung 1 von 11: DISNEYS DER KÖNIG DER LÖWEN"');
+    expect(markup).toContain('aria-current="true"');
+    expect(markup.match(/data-testid="home-show-dot-[^"]+"/g)).toHaveLength(11);
+    expect(markup.match(/aria-current="true"/g)).toHaveLength(1);
+    expect(markup).toContain("h-6 w-6 md:h-8 md:w-8");
+    expect(markup).toMatch(/h-\[3px\] w-4[^"]*md:w-6 bg-gold/);
+    expect(markup).toMatch(/h-\[3px\] w-4[^"]*md:w-6 bg-white\/40/);
+    expect(markup).toContain("hidden items-center justify-center md:flex");
+    expect(markup).toContain("bg-transparent");
+    expect(markup).toContain("top-1/2");
+    expect(markup).toContain("left-2 md:left-4");
+    expect(markup).toContain("right-2 md:right-4");
+    expect(markup.match(/<button\b/g)).toHaveLength(13);
+    expect(markup).not.toContain("Pause");
+    expect(markup).not.toContain("Fortsetzen");
+    expect(markup).not.toContain("Automatischen Wechsel");
+    expect(markup).not.toContain("1 / 11");
     const anchor = markup.match(/<a\b[\s\S]*?<\/a>/)?.[0] ?? "";
     expect(anchor).not.toContain("<button");
   });
 
-  it("bietet Kategorien optional als separate Buttons an, niemals verschachtelt im Showlink", () => {
+  it("zeigt auch mit der bisherigen Callback-Prop keine Slidertags oder zusätzlichen Kategorienbuttons", () => {
     const callback = vi.fn();
     const markup = renderToStaticMarkup(<HomeShowCarousel musicals={musicals} onExperienceNavigate={callback} />);
-    expect(markup).toContain('aria-label="Erlebniswelt Blockbuster &amp; Spektakel entdecken"');
-    expect(markup).toContain('data-experience-category="blockbuster-spektakel"');
-    expect(markup.match(/<button\b/g)).toHaveLength(4);
+    expect(markup).not.toContain('aria-label="Erlebniswelt');
+    expect(markup).not.toContain('data-experience-category=');
+    expect(markup.match(/<button\b/g)).toHaveLength(13);
     const anchor = markup.match(/<a\b[\s\S]*?<\/a>/)?.[0] ?? "";
     expect(anchor).not.toContain("<button");
     expect(callback).not.toHaveBeenCalled();
   });
 
-  it("erhält bei jeder der elf Shows Bild, Link und alle redaktionellen Kategorie-Labels", () => {
+  it("erhält bei jeder der elf Shows Bild und Link, zeigt aber keinen Erlebniswelt-Tag im Startheader", () => {
     for (const show of getFeaturedMusicals()) {
+      const photo = getHomeShowPhoto(show);
       const markup = renderToStaticMarkup(<HomeShowCarousel musicals={[show]} />);
       expect(markup).toContain(`<h1`);
       expect(markup).toContain(escaped(show.title));
-      expect(markup).toContain(`src="${escaped(show.heroImage || show.image)}"`);
+      expect(markup).toContain(`src="${escaped(photo.src)}"`);
+      expect(markup).toContain(`alt="${escaped(photo.alt)}"`);
       expect(markup).toContain(`href="/musical/${show.slug}"`);
       expect(markup.match(/<h1\b/g)).toHaveLength(1);
-      for (const id of getMusicalExperienceCategories(show)) {
-        expect(markup).toContain(escaped(getExperienceCategory(id)!.shortLabel));
-      }
+      expect(markup).not.toContain('data-experience-category=');
+      expect(markup).toContain("text-3xl md:text-[clamp(3.5rem,5.2vw,6.5rem)]");
       if (show.subtitle) expect(markup).not.toContain(`<p>${escaped(show.subtitle)}</p>`);
     }
   });
@@ -98,6 +124,15 @@ describe("HomeShowCarousel SSR", () => {
     expect(markup).toContain("object-fit:contain");
     expect(markup).toContain('alt="Bibi und Tina auf der Bühne"');
     expect(markup).not.toContain("undefined");
+  });
+
+  it("rendert eine Einzelempfehlung mit einem Desktop-Positionsstrich und deaktivierten Pfeilen", () => {
+    const show = getFeaturedMusicals()[0];
+    const markup = renderToStaticMarkup(<HomeShowCarousel musicals={[show]} />);
+    expect(markup.match(/data-testid="home-show-dot-[^"]+"/g)).toHaveLength(1);
+    expect(markup).toContain('aria-label="Empfehlung 1 von 1: DISNEYS DER KÖNIG DER LÖWEN"');
+    expect(markup.match(/<button\b/g)).toHaveLength(3);
+    expect(markup.match(/disabled=""/g)).toHaveLength(2);
   });
 
   it("rendert ohne Empfehlungen nichts und startet keinerlei Browserzugriff während SSR", () => {

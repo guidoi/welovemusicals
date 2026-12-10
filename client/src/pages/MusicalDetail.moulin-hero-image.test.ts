@@ -6,7 +6,9 @@ const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
 const detail = readFileSync(new URL("./MusicalDetail.tsx", import.meta.url), "utf8");
 const data = readFileSync(new URL("../lib/data.ts", import.meta.url), "utf8");
 const normalize = (value: string) => value.replace(/\s+/g, " ").trim();
-const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(
+// Basisregeln bleiben unverändert; freigegebene Regeln ab 1280px prüft Home.wide-desktop.test.ts.
+const baseCss = css.replace(/\/\* Wide desktops:[\s\S]*?(?=\.musical-tone-section \{)/, "");
+const rules = [...baseCss.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(
   ([, selector, body]) => ({ selector: normalize(selector), body: normalize(body) })
 );
 const scope = '.musical-detail-page[data-musical-id="moulinrouge"]';
