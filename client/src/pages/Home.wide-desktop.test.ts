@@ -17,8 +17,19 @@ describe("Erkennbare Fotoheader in breiten Desktopfenstern", () => {
     expect(wide).toContain(':not([data-testid="home-show-carousel"])');
     expect(wide).toContain("object-position: center 15% !important");
     expect(wide).toContain('[data-testid="home-show-carousel"][data-musical-id="koenig-der-loewen"] .musical-detail-hero img');
-    expect(wide).toContain("object-position: 65% top !important");
+    expect(wide).toContain("object-position: center 60% !important");
     expect(wide).not.toContain("object-fit:");
+  });
+
+  it("zeigt Eiskönigins Köpfe oben und Bibis Ensemble unten, nur im Startslider ab Tabletbreite", () => {
+    const homeDesktop = wide.slice(wide.indexOf("@media (min-width: 768px)"), wide.indexOf("@media (min-width: 1280px)"));
+    expect(homeDesktop).toContain('[data-testid="home-show-carousel"][data-musical-id="eiskoenigin"]');
+    expect(homeDesktop).toContain("object-position: center top !important");
+    expect(homeDesktop).toContain('[data-testid="home-show-carousel"][data-musical-id="weihnachten-mit-bibi-tina"]');
+    expect(homeDesktop).toContain("object-position: center bottom !important");
+    expect(homeDesktop.match(/data-testid="home-show-carousel"/g)).toHaveLength(2);
+    expect(homeDesktop).not.toContain("object-fit:");
+    expect(homeDesktop).not.toContain("height:");
   });
 
   it("zeigt mehr unverdecktes Motiv und erhält die farbige und graue Unterkante", () => {

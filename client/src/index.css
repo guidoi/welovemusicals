@@ -238,6 +238,16 @@
   }
 
   /* Wide desktops: preserve a recognizable subject instead of a shallow, top-cropped strip. */
+  @media (min-width: 768px) {
+    .musical-detail-page[data-testid="home-show-carousel"][data-musical-id="eiskoenigin"] .musical-detail-hero img {
+      object-position: center top !important;
+    }
+
+    .musical-detail-page[data-testid="home-show-carousel"][data-musical-id="weihnachten-mit-bibi-tina"] .musical-detail-hero img {
+      object-position: center bottom !important;
+    }
+  }
+
   @media (min-width: 1280px) {
     .musical-detail-page .musical-detail-hero {
       height: clamp(44rem, 46vw, 60rem) !important;
@@ -254,7 +264,7 @@
     }
 
     .musical-detail-page[data-testid="home-show-carousel"][data-musical-id="koenig-der-loewen"] .musical-detail-hero img {
-      object-position: 65% top !important;
+      object-position: center 60% !important;
     }
 
     .musical-detail-page .musical-detail-hero [data-testid="musical-hero-overlay"] {

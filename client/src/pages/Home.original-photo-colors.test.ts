@@ -21,16 +21,19 @@ describe("Show-Fotos und Farbverläufe im Startseiten-Slider", () => {
     expect(carousel).toContain("musical-hero-overlay");
     // Nur Text bekommt Lesbarkeitsschatten; das Foto wird weder gefiltert noch abgedunkelt.
     const heading = carousel.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
-    expect(heading).toContain('style={{ color: "#FFFFFF", textShadow:');
+    expect(heading).toContain('style={{ color: "#FFFFFF", ...(useTextShadow ? { textShadow:');
+    expect(carousel).toContain('const useTextShadow = musical?.id !== "koenig-der-loewen" && musical?.id !== "der-kleine-lord";');
     const locations = carousel.match(/<div data-testid="home-show-locations"[\s\S]*?<\/div>/)?.[0] ?? "";
+    expect(locations).toContain("style={useTextShadow ?");
     expect(carousel.replace(heading, "").replace(locations, "")).not.toContain("textShadow:");
     expect(carousel).not.toContain("drop-shadow(");
   });
 
-  it("ersetzt alle überdeckenden Verläufe nur im Startslider durch einen sechsprozentigen unteren Übergang", () => {
+  it("zeigt Fotos bis zur klaren Unterkante ohne überdeckenden Verlauf, nur im Startslider", () => {
     const overlay = carousel.match(/<div data-testid="musical-hero-overlay"[^\n]+/)?.[0] ?? "";
-    expect(overlay).toContain('style={{ background: "linear-gradient(180deg, transparent 94%, var(--background) 100%)" }}');
+    expect(overlay).toContain('style={{ background: "none" }}');
     expect(carousel).not.toContain("home-show-text-scrim");
+    expect(overlay).not.toContain("gradient");
     expect(overlay).not.toMatch(/--musical-color|--musical-hero-deep|rgba\(/);
   });
 

@@ -2,6 +2,12 @@ import { getFeaturedMusicals, type Musical } from "./data";
 
 export const HOME_SHOW_SLIDE_DURATION_MS = 5_000;
 
+/** User-supplied 2048 × 1365 WebP; deliberately independent of the detail gallery. */
+export const HOME_KDL_RAFIKI_PHOTO = {
+  src: "/manus-storage/public/kdl-rafiki-0459-2048_6e7b1786.webp",
+  alt: "Rafiki vor der Sonne – Der König der Löwen Hamburg (c) Stage Entertainment",
+} as const;
+
 /** Keep the editorial ordering, including when the managed catalogue is reordered. */
 export function getHomeShowSlides(musicals: readonly Musical[]): Musical[] {
   return getFeaturedMusicals([...musicals]);
@@ -11,14 +17,12 @@ export function getHomeShowSlideIndex(index: number, count: number): number {
   return count > 0 ? ((index % count) + count) % count : 0;
 }
 
-/** Home-only selection: KDL uses the user's Rafiki gallery photo, detail data stays untouched. */
+/** Home-only selection: KDL uses the user's high-resolution Rafiki photo, detail data stays untouched. */
 export function getHomeShowPhoto(musical: Musical): { src: string; alt: string } {
-  const rafiki = musical.id === "koenig-der-loewen"
-    ? musical.gallery?.find(photo => /rafiki/i.test(photo.alt))
-    : undefined;
+  if (musical.id === "koenig-der-loewen") return HOME_KDL_RAFIKI_PHOTO;
   return {
-    src: rafiki?.url || musical.heroImage || musical.image,
-    alt: rafiki?.alt || musical.heroImageAlt || musical.title,
+    src: musical.heroImage || musical.image,
+    alt: musical.heroImageAlt || musical.title,
   };
 }
 

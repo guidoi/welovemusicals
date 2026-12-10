@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FEATURED_MUSICAL_IDS, getFeaturedMusicals, musicals } from "./data";
 import {
+  HOME_KDL_RAFIKI_PHOTO,
   HOME_SHOW_SLIDE_DURATION_MS,
   canRotateHomeShows,
   getHomeShowFallbackImage,
@@ -119,31 +120,29 @@ describe("Startseiten-Autoplay-Scheduler", () => {
 });
 
 describe("Spielort- und Bildsicherheit", () => {
-  it("nutzt für KDL den Rafiki-Eintrag aus der Detailgalerie samt Alttext", () => {
+  it("nutzt für KDL das hochauflösende gelieferte Rafiki-Foto statt der kleinen Galeriedatei", () => {
     const show = getFeaturedMusicals().find(show => show.id === "koenig-der-loewen")!;
     const rafiki = show.gallery!.find(image => /Rafiki/i.test(image.alt))!;
-    expect(getHomeShowPhoto(show)).toEqual({ src: rafiki.url, alt: rafiki.alt });
+    expect(getHomeShowPhoto(show)).toEqual(HOME_KDL_RAFIKI_PHOTO);
+    expect(HOME_KDL_RAFIKI_PHOTO.src).toBe("/manus-storage/public/kdl-rafiki-0459-2048_6e7b1786.webp");
+    expect(HOME_KDL_RAFIKI_PHOTO.src).not.toBe(rafiki.url);
+    expect(HOME_KDL_RAFIKI_PHOTO.alt).toContain("Rafiki");
   });
 
   it("zeigt KDL-Galeriefoto sieben im Detailheader und weiterhin Rafiki im Startslider", () => {
     const show = getFeaturedMusicals().find(show => show.id === "koenig-der-loewen")!;
     expect(show.heroImage).toBe(show.gallery![6].url);
     expect(show.heroImageAlt).toBe(show.gallery![6].alt);
-    expect(getHomeShowPhoto(show).src).toBe(show.gallery![0].url);
+    expect(getHomeShowPhoto(show).src).toBe(HOME_KDL_RAFIKI_PHOTO.src);
     expect(getHomeShowPhoto(show).src).not.toBe(show.heroImage);
   });
 
-  it("fällt bei fehlendem Rafiki-Eintrag auf heroImage/image und heroImageAlt/title zurück", () => {
+  it("verwendet das gelieferte KDL-Motiv auch bei fehlender Detailgalerie und bewahrt den showeigenen Fehlerfallback", () => {
     const show = getFeaturedMusicals().find(show => show.id === "koenig-der-loewen")!;
     const withoutRafiki = { ...show, gallery: show.gallery!.filter(image => !/Rafiki/i.test(image.alt)) };
-    expect(getHomeShowPhoto(withoutRafiki)).toEqual({
-      src: show.heroImage || show.image,
-      alt: show.heroImageAlt || show.title,
-    });
-    expect(getHomeShowPhoto({ ...withoutRafiki, heroImage: undefined, heroImageAlt: undefined })).toEqual({
-      src: show.image,
-      alt: show.title,
-    });
+    expect(getHomeShowPhoto(withoutRafiki)).toEqual(HOME_KDL_RAFIKI_PHOTO);
+    expect(getHomeShowPhoto({ ...withoutRafiki, gallery: undefined, heroImage: undefined, heroImageAlt: undefined })).toEqual(HOME_KDL_RAFIKI_PHOTO);
+    expect(getHomeShowFallbackImage(show, HOME_KDL_RAFIKI_PHOTO.src)).toBe(show.image);
   });
 
   it("belässt andere Showfotos und Alttexte unverändert", () => {
