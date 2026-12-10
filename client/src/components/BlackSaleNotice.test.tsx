@@ -71,7 +71,7 @@ describe("BlackSaleNotice", () => {
     const heading = home.indexOf("Top Musical-Empfehlungen");
     expect(notice).toBeGreaterThan(highlights);
     expect(notice).toBeLessThan(heading);
-    expect(home).toContain('${MOBILE_HERO_NAVIGATION_BOTTOM_CLASS} ${DESKTOP_HERO_HIGHLIGHTS_TOP_CLASS} pb-16');
+    expect(home).toContain('className="pt-8 pb-16 md:pt-10 md:pb-24 scroll-mt-24"');
     expect(home.match(/<MusicalCard\b/g)).toHaveLength(2); // Bestehende Highlights + bestehender Katalog.
     expect(home).toContain("getBlackSaleCampaign(managedMusicals, saleNow)");
     expect(home).toContain("result = result.filter((musical) => saleIds.has(musical.id))");

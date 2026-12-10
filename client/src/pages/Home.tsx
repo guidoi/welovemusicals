@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   SlidersHorizontal,
-  Star,
   MapPin,
   ChevronDown,
   X,
@@ -15,7 +14,8 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import HeroAnchorNavigation from "@/components/HeroAnchorNavigation";
+import HomeShowCarousel from "@/components/HomeShowCarousel";
+import ExperienceSliderNavigation from "@/components/ExperienceSliderNavigation";
 import MusicalCard from "@/components/MusicalCard";
 import BlackSaleNotice from "@/components/BlackSaleNotice";
 import CityCard from "@/components/CityCard";
@@ -37,15 +37,7 @@ import { useConsent } from "@/contexts/ConsentContext";
 import { getExperienceCategory, hasExperienceCategory, type CountryFilter, type ExperienceFilterId } from "@/lib/experience-categories";
 import { getHeroNavigationItems, type HeroNavigationItem } from "@/lib/hero-navigation";
 import { trackExperienceCategorySelection } from "@/lib/category-analytics";
-import { HOME_HERO_ALT, HOME_HERO_IMAGE } from "@/lib/home-hero";
-import {
-  DESKTOP_HERO_HIGHLIGHTS_TOP_CLASS,
-  DESKTOP_HERO_IMAGE_POSITION_CLASS,
-  DESKTOP_HERO_SECTION_CLASS,
-  HOME_HERO_CONTENT_TOP_CLASS,
-  MOBILE_HERO_NAVIGATION_BOTTOM_CLASS,
-  MOBILE_HERO_NAVIGATION_TOP_CLASS,
-} from "@/lib/home-hero-layout";
+import { HOME_HERO_TEASER } from "@/lib/home-hero";
 import {
   createHeroAnchorHistoryState,
   getHeroAnchorHistoryAction,
@@ -61,6 +53,7 @@ import { getDiscoveryResultHint } from "@/lib/discovery-result-hint";
 import { getBlackSaleCampaign } from "@/lib/black-sale";
 import NewsTeaserSection from "@/components/NewsTeaserSection";
 import { getLatestNews } from "@/lib/news";
+import { getExperienceResultsScrollOptions } from "@/lib/experience-results-scroll";
 
 const ATMOSPHERE_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/musical-atmosphere-4CsbZ3XqCMsoLK2mN9oi9f.webp";
 
@@ -70,7 +63,7 @@ const AT_CITIES = new Set(["Graz", "Wien", "Innsbruck", "Linz", "Bad Ischl", "Do
 const CH_CITIES = new Set(["Zürich", "Basel", "Bern", "Genève", "Lausanne", "Luzern", "St. Gallen"]);
 
 export default function Home() {
-  const { musicals: allManagedMusicals } = useManagedMusicals();
+  const { musicals: allManagedMusicals, isLoading: isPricingLoading } = useManagedMusicals();
   const managedMusicals = useMemo(() => getHomepageMusicals(allManagedMusicals), [allManagedMusicals]);
   const { consent } = useConsent();
   const [saleNow, setSaleNow] = useState(() => new Date());
@@ -94,6 +87,7 @@ export default function Home() {
   const [showMorePulsed, setShowMorePulsed] = useState(false); // Puls-Effekt einmalig für "Alle anzeigen"-Button
   const [resultAnimationKey, setResultAnimationKey] = useState(0);
   const [showStickyFilterBar, setShowStickyFilterBar] = useState(false);
+  const [experienceScrollRequest, setExperienceScrollRequest] = useState(0);
   const firstResultRef = useRef<HTMLDivElement>(null);
   const resultGridRef = useRef<HTMLDivElement>(null);
   const filterPanelRef = useRef<HTMLDivElement>(null);
@@ -158,6 +152,7 @@ export default function Home() {
   }, []);
 
   const resetToAdditionalOverview = useCallback(() => {
+    setExperienceScrollRequest(0);
     setSaleOnly(false);
     setCategoryFilter("alle");
     setCountryFilter("alle");
@@ -180,11 +175,13 @@ export default function Home() {
 
   useEffect(() => {
     const hash = window.location.hash.slice(1);
-    if (hash) {
-      setTimeout(() => {
+    // Kategorie-URLs werden nach dem Filtern direkt am ersten Motiv ausgerichtet.
+    if (hash && !getExperienceCategoryFromSearch(window.location.search)) {
+      const timer = window.setTimeout(() => {
         const element = document.getElementById(hash);
         element?.scrollIntoView({ behavior: 'smooth' });
       }, 100);
+      return () => window.clearTimeout(timer);
     }
   }, []);
 
@@ -200,11 +197,17 @@ export default function Home() {
         setPlzSearch({ active: false, plz: "", radius: 50, originCoords: null });
         setShowCompleteCatalog(true);
         setShowAllMusicals(true);
+        setExperienceScrollRequest((request) => request + 1);
         return;
       }
 
-      if (window.location.pathname === "/" && window.location.hash === "#more-musicals") {
+      setExperienceScrollRequest(0);
+      if (window.location.pathname === "/") {
         setCategoryFilter("alle");
+        if (!window.location.hash) {
+          setShowCompleteCatalog(false);
+          setShowAllMusicals(false);
+        }
       }
     };
 
@@ -212,6 +215,35 @@ export default function Home() {
     window.addEventListener("popstate", restoreCategoryFromSharedUrl);
     return () => window.removeEventListener("popstate", restoreCategoryFromSharedUrl);
   }, []);
+
+  useEffect(() => {
+    if (experienceScrollRequest === 0) return;
+
+    // Erst nach dem React-Commit messen, ohne die Animation der Karten einzubeziehen.
+    const frame = window.requestAnimationFrame(() => {
+      const anchor = firstResultRef.current;
+      if (!anchor) return;
+      const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom
+        ?? (window.matchMedia("(min-width: 768px)").matches ? 80 : 64);
+      window.scrollTo(getExperienceResultsScrollOptions({
+        anchorTop: anchor.getBoundingClientRect().top,
+        scrollY: window.scrollY,
+        headerBottom,
+        reducedMotion: reduceMotion === true,
+      }));
+      // Preis-/Sale-Updates können die Höhe vorheriger Karten noch verändern.
+      if (!isPricingLoading) setExperienceScrollRequest(0);
+    });
+
+    // Eine eigene Scroll-/Tastaturbewegung hat immer Vorrang vor einer Nachausrichtung.
+    const cancelOnInteraction = () => setExperienceScrollRequest(0);
+    const interactionEvents = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    interactionEvents.forEach((event) => window.addEventListener(event, cancelOnInteraction, { passive: true }));
+    return () => {
+      window.cancelAnimationFrame(frame);
+      interactionEvents.forEach((event) => window.removeEventListener(event, cancelOnInteraction));
+    };
+  }, [experienceScrollRequest, isPricingLoading, reduceMotion]);
 
   useEffect(() => {
     const updateStickyFilterVisibility = () => {
@@ -294,25 +326,61 @@ export default function Home() {
     const targetHash = new URL(href, window.location.origin).hash.slice(1);
     const target = targetHash ? document.getElementById(targetHash) : null;
     const nextHistoryState = createHeroAnchorHistoryState(window.history.state, href);
+    if (kind === "category" && item.categoryId) {
+      // Kategoriepositionen werden vom Ergebnisanker statt vom Browser wiederhergestellt.
+      window.history.scrollRestoration = "manual";
+    }
     if (getHeroAnchorHistoryAction(window.history.state) === "replace") {
       window.history.replaceState(nextHistoryState, "", href);
     } else {
       window.history.pushState(nextHistoryState, "", href);
     }
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (kind === "category" && item.categoryId) {
+      setExperienceScrollRequest((request) => request + 1);
+    } else {
+      setExperienceScrollRequest(0);
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }, [consent?.analytics]);
 
   useEffect(() => {
+    let frame = 0;
+    let timeout = 0;
+    const cancelRestore = () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+    };
     const restoreHomeHeroAfterBack = () => {
+      cancelRestore();
+      if (getExperienceCategoryFromSearch(window.location.search)) return;
       if (!shouldRestoreHomeHero(window.location.pathname, window.location.hash)) return;
 
-      requestAnimationFrame(() => {
-        window.scrollTo(getHomeHeroScrollOptions());
-      });
+      const scrollBackToHero = () => {
+        if (!getExperienceCategoryFromSearch(window.location.search)
+          && shouldRestoreHomeHero(window.location.pathname, window.location.hash)) {
+          window.scrollTo({ ...getHomeHeroScrollOptions(), behavior: "instant" });
+        }
+      };
+      frame = window.requestAnimationFrame(scrollBackToHero);
+      // Native History-Restoration folgt erst nach popstate; anschließend einmal korrigieren.
+      // Nur beim Zurücknavigieren, niemals beim initialen Laden oder Aktualisieren.
+      timeout = window.setTimeout(() => {
+        scrollBackToHero();
+        if (!getExperienceCategoryFromSearch(window.location.search)
+          && shouldRestoreHomeHero(window.location.pathname, window.location.hash)) {
+          window.history.scrollRestoration = "auto";
+        }
+      }, 120);
     };
 
+    const interactionEvents = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    interactionEvents.forEach((event) => window.addEventListener(event, cancelRestore, { passive: true }));
     window.addEventListener("popstate", restoreHomeHeroAfterBack);
-    return () => window.removeEventListener("popstate", restoreHomeHeroAfterBack);
+    return () => {
+      cancelRestore();
+      interactionEvents.forEach((event) => window.removeEventListener(event, cancelRestore));
+      window.removeEventListener("popstate", restoreHomeHeroAfterBack);
+    };
   }, []);
 
   const hasNarrowingFilter =
@@ -452,79 +520,16 @@ export default function Home() {
       </AnimatePresence>
 
       {/* ===== HERO SECTION ===== */}
-      <section className={`relative flex items-start justify-center overflow-hidden md:items-center ${DESKTOP_HERO_SECTION_CLASS}`}>
-        {/* Background */}
-        <div className="absolute inset-0">
-          <img
-            src={HOME_HERO_IMAGE}
-            alt={HOME_HERO_ALT}
-            width={676}
-            height={496}
-            fetchPriority="high"
-            decoding="sync"
-            className={`w-full h-full object-cover ${DESKTOP_HERO_IMAGE_POSITION_CLASS}`}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/40 to-background" />
-        </div>
-
-        {/* Content */}
-        <div className={`relative z-10 container text-center ${HOME_HERO_CONTENT_TOP_CLASS}`}>
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            {/* Decorative Line */}
-            <div className="flex items-center justify-center gap-3 mb-3 md:gap-4 md:mb-6">
-              <div className="w-12 h-px bg-gold/50 md:w-16" />
-              <Star className="w-4 h-4 text-gold" />
-              <div className="w-12 h-px bg-gold/50 md:w-16" />
-            </div>
-
-            <h1 className="font-display text-[2rem] leading-[1.1] md:text-6xl lg:text-7xl font-bold text-white mb-3 md:mb-4 md:leading-tight">
-              Musicals, die dein{" "}
-              <span className="gold-gradient">Herz berühren</span>
-            </h1>
-
-            {/* Stats */}
-            <div className="flex flex-wrap items-center justify-center gap-4 md:gap-10">
-              <div className="flex items-center gap-1.5 md:gap-2">
-                <Music className="w-4 h-4 text-gold md:w-5 md:h-5" />
-                <span className="text-cream/80 text-xs md:text-sm">{managedMusicals.length} Musicals</span>
-              </div>
-              <div className="flex items-center gap-1.5 md:gap-2">
-                <MapPin className="w-4 h-4 text-gold md:w-5 md:h-5" />
-                <span className="text-cream/80 text-xs md:text-sm">{(() => { const s = new Set<string>(); managedMusicals.filter(m => ACTIVE_MUSICAL_IDS.includes(m.id) || ACTIVE_MUSICAL_IDS.includes(m.slug)).forEach(m => { if (m.city) s.add(m.city); if (m.cities) m.cities.forEach(c => s.add(c)); if (m.tourDates) m.tourDates.forEach(t => s.add(t.city)); }); return s.size; })()} Städte</span>
-              </div>
-
-            </div>
-
-            <div className={`${MOBILE_HERO_NAVIGATION_TOP_CLASS} md:hidden`}>
-              <HeroAnchorNavigation
-                items={heroNavigationItems}
-                onNavigate={handleHeroNavigation}
-                placement="hero-mobile"
-                variant="categories"
-                activeCategoryId={categoryFilter === "alle" ? undefined : categoryFilter}
-              />
-            </div>
-
-            <div className="mt-5 hidden md:block">
-              <HeroAnchorNavigation
-                items={heroNavigationItems}
-                onNavigate={handleHeroNavigation}
-                placement="hero-desktop"
-                variant="categories"
-                activeCategoryId={categoryFilter === "alle" ? undefined : categoryFilter}
-              />
-            </div>
-
-          </motion.div>
-        </div>
-      </section>
+      <HomeShowCarousel
+        musicals={featured}
+        onExperienceNavigate={(categoryId) => {
+          const item = heroNavigationItems.find((candidate) => candidate.categoryId === categoryId);
+          if (item) handleHeroNavigation(item, window.matchMedia("(min-width: 768px)").matches ? "hero-desktop" : "hero-mobile");
+        }}
+      />
 
       {/* ===== FEATURED MUSICALS ===== */}
-      <section id="musicals" className={`${MOBILE_HERO_NAVIGATION_BOTTOM_CLASS} ${DESKTOP_HERO_HIGHLIGHTS_TOP_CLASS} pb-16 md:pb-24 scroll-mt-24`}>
+      <section id="musicals" className="pt-8 pb-16 md:pt-10 md:pb-24 scroll-mt-24">
         <div className="container">
           <BlackSaleNotice campaign={blackSaleCampaign} onViewShows={handleViewSaleShows} />
           <div className="flex items-center gap-4 mb-3">
@@ -534,9 +539,17 @@ export default function Home() {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
             Top Musical-Empfehlungen
           </h2>
-          <p className="mb-10 text-sm leading-relaxed text-gold md:text-base">
-            Entdecke die schönsten Musicals und finde dein nächstes Highlight
+          <p data-testid="home-discovery-description" className="mt-3 mb-6 max-w-3xl text-base leading-relaxed text-cream/90 md:text-lg">
+            {HOME_HERO_TEASER}{" "}
+            <span className="text-gold font-semibold">Licht aus, Magie an!</span>
           </p>
+          <div className="mb-10">
+            <ExperienceSliderNavigation
+              items={heroNavigationItems}
+              onNavigate={handleHeroNavigation}
+              activeCategoryId={categoryFilter === "alle" ? undefined : categoryFilter}
+            />
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {featured.map((musical, i) => (

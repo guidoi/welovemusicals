@@ -1,27 +1,35 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { HOME_HERO_TEASER } from "../lib/home-hero";
 
 const homeSource = readFileSync(new URL("./Home.tsx", import.meta.url), "utf8");
 const prerenderSource = readFileSync(new URL("../../../scripts/prerender-seo-routes.ts", import.meta.url), "utf8");
 const homeFallback = prerenderSource.split("function createHomeContent(): string {")[1]
   .split("function applyHomeStaticFallback")[0];
 
-describe("Startseiten-Hero: kompakter Test vom 07.12.2026", () => {
-  it("zeigt die freigegebene Headline ohne Teaser und behält die Zahlen", () => {
-    expect(homeSource).not.toContain("HOME_HERO_TEASER");
-    expect(homeSource).not.toContain("Licht aus, Magie an!");
-    expect(homeSource).toMatch(/<h1\b[^>]*>\s*Musicals, die dein\{" "\}\s*<span className="gold-gradient">Herz berühren<\/span>\s*<\/h1>/);
-    expect(homeSource).toContain("{managedMusicals.length} Musicals");
-    expect(homeSource).toContain("Städte</span>");
+describe("Startseiten-Hero und Beschreibung vom 10.12.2026", () => {
+  it("zeigt Showheaders statt generischer Headline und Zahlen", () => {
+    const hero = homeSource.split("{/* ===== HERO SECTION ===== */}")[1]
+      .split("{/* ===== FEATURED MUSICALS ===== */}")[0];
+    expect(hero).toContain("<HomeShowCarousel");
+    expect(hero).toContain("musicals={featured}");
+    expect(hero).not.toContain("HOME_HERO_TEASER");
+    expect(homeSource).not.toContain("Musicals, die dein");
+    expect(homeSource).not.toContain("{managedMusicals.length} Musicals");
+    expect(homeSource).not.toContain("return s.size;");
   });
 
-  it("behält die H2 und zeigt den Entdecken-Satz direkt darunter klein in Gold", () => {
+  it("behält die Top-H2 und stellt den ursprünglichen Beschreibungstext vor die Slider-Navigation", () => {
     const topSource = homeSource.split("{/* ===== FEATURED MUSICALS ===== */}")[1]
       .split("{/* ===== PORTAL OVERVIEW ===== */}")[0];
-    expect(topSource).toMatch(/<h2\b[^>]*>\s*Top Musical-Empfehlungen\s*<\/h2>\s*<p className="mb-10 text-sm leading-relaxed text-gold md:text-base">\s*Entdecke die schönsten Musicals und finde dein nächstes Highlight\s*<\/p>/);
+    expect(topSource).toMatch(/<h2\b[^>]*>\s*Top Musical-Empfehlungen\s*<\/h2>/);
     expect(topSource.match(/<h2\b/g)).toHaveLength(1);
-    expect(topSource).not.toContain("Entdecke Musicals, die dein Herz berühren");
-    expect(topSource.match(/<p\b/g)).toHaveLength(1);
+    expect(topSource).toContain("{HOME_HERO_TEASER}");
+    expect(topSource).toContain("Licht aus, Magie an!");
+    expect(HOME_HERO_TEASER).toBe("Entdecke die besten Musicals und Shows – ob legendäre Dauerbrenner in den großen Metropolen, spektakuläre Tourneen direkt in deiner Nähe bis hin zum ersten Musical-Erlebnis für die kleinsten Fans.");
+    expect(topSource.indexOf("{HOME_HERO_TEASER}")).toBeLessThan(topSource.indexOf("<ExperienceSliderNavigation"));
+    expect(topSource.indexOf("<ExperienceSliderNavigation")).toBeLessThan(topSource.indexOf("featured.map"));
+    expect(topSource).not.toContain("Entdecke die schönsten Musicals und finde dein nächstes Highlight");
   });
 
   it("belässt das bestehende NoJS-SEO-HTML unverändert", () => {

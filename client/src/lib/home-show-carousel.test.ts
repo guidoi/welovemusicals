@@ -1,0 +1,148 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { FEATURED_MUSICAL_IDS, getFeaturedMusicals, musicals } from "./data";
+import {
+  HOME_SHOW_SLIDE_DURATION_MS,
+  canRotateHomeShows,
+  getHomeShowFallbackImage,
+  getHomeShowLocations,
+  getHomeShowSlideIndex,
+  getHomeShowSlides,
+  scheduleHomeShowAdvance,
+  type HomeShowRotationState,
+} from "./home-show-carousel";
+
+const running: HomeShowRotationState = {
+  count: 11,
+  paused: false,
+  hovered: false,
+  focused: false,
+  hidden: false,
+  offscreen: false,
+  reducedMotion: false,
+  imagePending: false,
+};
+
+afterEach(() => vi.useRealTimers());
+
+describe("Startseiten-Show-Auswahl", () => {
+  it("zeigt genau alle elf Empfehlungen in getFeaturedMusicals-Reihenfolge", () => {
+    const catalogue = Object.freeze([...musicals].reverse());
+    const result = getHomeShowSlides(catalogue);
+    expect(result).toEqual(getFeaturedMusicals());
+    expect(result.map(show => show.id)).toEqual(FEATURED_MUSICAL_IDS);
+    expect(result).toHaveLength(11);
+    expect(catalogue[0]).toBe(musicals.at(-1));
+  });
+
+  it("ignoriert andere Shows und toleriert unvollständige verwaltete Daten", () => {
+    expect(getHomeShowSlides([])).toEqual([]);
+    const featured = getFeaturedMusicals();
+    expect(getHomeShowSlides([featured[10], featured[0]])).toEqual([featured[0], featured[10]]);
+  });
+
+  it("navigiert vorwärts und rückwärts endlos ohne ungültige Indizes", () => {
+    expect(getHomeShowSlideIndex(11, 11)).toBe(0);
+    expect(getHomeShowSlideIndex(-1, 11)).toBe(10);
+    expect(getHomeShowSlideIndex(22, 11)).toBe(0);
+    expect(getHomeShowSlideIndex(4, 0)).toBe(0);
+  });
+});
+
+describe("Startseiten-Autoplay-Scheduler", () => {
+  it("wechselt exakt nach 5000 ms, nicht früher", () => {
+    vi.useFakeTimers();
+    const advance = vi.fn();
+    const cleanup = scheduleHomeShowAdvance(advance, running);
+    expect(HOME_SHOW_SLIDE_DURATION_MS).toBe(5000);
+    vi.advanceTimersByTime(4999);
+    expect(advance).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    expect(advance).toHaveBeenCalledTimes(1);
+    // Each slide schedules its own full dwell only once its photo has settled.
+    vi.advanceTimersByTime(5000);
+    expect(advance).toHaveBeenCalledTimes(1);
+    cleanup();
+  });
+
+  it("durchläuft alle elf Shows und beginnt erneut beim König der Löwen", () => {
+    vi.useFakeTimers();
+    let index = 0;
+    const visited = [index];
+    const advance = () => {
+      index = getHomeShowSlideIndex(index + 1, running.count);
+      visited.push(index);
+      scheduleHomeShowAdvance(advance, running);
+    };
+    scheduleHomeShowAdvance(advance, running);
+    vi.advanceTimersByTime(55_000);
+    expect(visited).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0]);
+    vi.clearAllTimers();
+  });
+
+  it.each(["paused", "hovered", "focused", "hidden", "offscreen", "reducedMotion", "imagePending"] as const)(
+    "pausiert vollständig bei %s", blocker => {
+      vi.useFakeTimers();
+      const state = { ...running, [blocker]: true };
+      const advance = vi.fn();
+      expect(canRotateHomeShows(state)).toBe(false);
+      scheduleHomeShowAdvance(advance, state)();
+      vi.advanceTimersByTime(50_000);
+      expect(advance).not.toHaveBeenCalled();
+      expect(vi.getTimerCount()).toBe(0);
+    },
+  );
+
+  it.each([0, 1])("startet keinen Timer mit %i Slides", count => {
+    vi.useFakeTimers();
+    scheduleHomeShowAdvance(vi.fn(), { ...running, count });
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("räumt beim Unmount/Pausieren auf und startet eine volle neue Verweildauer", () => {
+    vi.useFakeTimers();
+    const advance = vi.fn();
+    const cleanup = scheduleHomeShowAdvance(advance, running);
+    vi.advanceTimersByTime(3000);
+    cleanup();
+    cleanup();
+    vi.advanceTimersByTime(20_000);
+    expect(advance).not.toHaveBeenCalled();
+    const resumedCleanup = scheduleHomeShowAdvance(advance, running);
+    vi.advanceTimersByTime(4999);
+    expect(advance).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    expect(advance).toHaveBeenCalledOnce();
+    resumedCleanup();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
+describe("Spielort- und Bildsicherheit", () => {
+  it("nutzt für KDL Hamburg und Stage Theater im Hafen", () => {
+    expect(getHomeShowLocations(getFeaturedMusicals()[0])).toEqual(["Hamburg (Stage Theater im Hafen)"]);
+  });
+
+  it("erhält die beiden tatsächlichen WBT-Spielorte", () => {
+    const wbt = getFeaturedMusicals().find(show => show.id === "weihnachten-mit-bibi-tina")!;
+    expect(getHomeShowLocations(wbt)).toEqual([
+      "Berlin (Stage Theater des Westens)",
+      "Hamburg (Stage Operettenhaus)",
+    ]);
+  });
+
+  it("erfindet keine Venue für eine fehlende Mehrstadt-Zuordnung", () => {
+    const show = getFeaturedMusicals()[0];
+    expect(getHomeShowLocations({ ...show, cities: ["Hamburg", "Berlin"] })).toEqual([
+      "Hamburg (Stage Theater im Hafen)", "Berlin",
+    ]);
+    expect(getHomeShowLocations({ ...show, city: "Berlin", cities: undefined, venue: undefined, venuePerCity: undefined })).toEqual(["Berlin"]);
+  });
+
+  it("fällt nur auf das Bild der aktuellen Show zurück und endet nach dessen Fehler", () => {
+    const show = getFeaturedMusicals()[0];
+    expect(getHomeShowFallbackImage(show, show.heroImage!)).toBe(show.image);
+    expect(getHomeShowFallbackImage(show, show.image)).toBeUndefined();
+    const phantom = getFeaturedMusicals().find(show => show.id === "phantom-der-oper")!;
+    expect(getHomeShowFallbackImage(phantom, phantom.image)).toBeUndefined();
+  });
+});

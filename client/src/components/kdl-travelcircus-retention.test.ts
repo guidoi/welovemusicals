@@ -53,8 +53,13 @@ const protectedSources = [
     // Musical-/Städteanzahl, Erlebnisnavigation, Google-Metadaten und übrige Bereiche unverändert.
     // 08:34: Erwartungsbox direkt vor News verschoben, fünfter Listenpunkt
     // „News aus der Musical-Landschaft“ ergänzt; bestehende Gestaltung und News unverändert.
+    // 09:09: Erlebniswelten nach dem Kategorie-Commit direkt am ersten Keyvisual ausrichten,
+    // auch geteilte URLs/History; Filter/PLZ, Headerlayout und globale Scrollregeln erhalten.
+    // Nutzerfreigabe 10.12.2026: Top-Show-Fotoslider, Beschreibung unter Top-H2,
+    // sechs horizontale Erlebniswelteinstiege mit Ergebnisanker; generische H1/Zahlen entfernt.
+    // Google-Metadaten, Erwartungsbox/News, Daten und Partnerintegrationen unverändert.
     path: "client/src/pages/Home.tsx",
-    sha256: "8586b9403ebfe738aa642c4bec5f885588ad35a172f19e5b0a068034bd47843b",
+    sha256: "902bcd6a0ce9784fad0aa98e77328e2da38c2c882ff36f900832603ed428de85",
   },
   {
     // Nutzerfreigabe 28.11.2026 01:23: Menüpunkt News (Links ohne Anker navigieren normal).

@@ -88,7 +88,7 @@ describe("Freigegebenes warmgraues Musical-Farbkonzept", () => {
     expect(gallery).toContain('src={image.url}');
     expect(gallery).toContain('preserveAspectRatio = false');
     expect(gallery).toContain('height: preserveAspectRatio ? "auto" : "clamp(220px, 56vw, 480px)"');
-    expect(home).toContain("HOME_HERO_CONTENT_TOP_CLASS");
+    expect(home).toContain("<HomeShowCarousel");
     expect(html).toContain('id="home-scroll-bootstrap"');
   });
 });
