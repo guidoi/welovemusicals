@@ -55,9 +55,9 @@ describe("HomeShowCarousel SSR", () => {
     expect(markup).toContain('decoding="async"');
     const heading = markup.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
     expect(heading).toContain("color:#FFFFFF");
-    expect(heading).toContain("text-shadow:0 1px 3px rgba(0, 0, 0, 0.75)");
-    expect(markup).toContain('aria-hidden="true" data-testid="home-show-text-scrim"');
-    expect(markup).toContain('class="home-show-text-scrim absolute inset-0 pointer-events-none"');
+    expect(heading).toContain("text-shadow:0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.75)");
+    expect(markup).not.toContain("home-show-text-scrim");
+    expect(markup).toContain("background:linear-gradient(180deg, transparent 94%, var(--background) 100%)");
     expect(markup).toContain("text-white/90");
   });
 

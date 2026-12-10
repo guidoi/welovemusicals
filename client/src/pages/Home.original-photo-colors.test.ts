@@ -14,16 +14,24 @@ describe("Show-Fotos und Farbverläufe im Startseiten-Slider", () => {
     expect(carousel).not.toMatch(/brightness-|saturate-|contrast-/);
   });
 
-  it("übernimmt die Farblogik und Overlayklassen der Detailseiten statt neuer Bildfilter", () => {
+  it("behält die Showvariablen, zeigt Fotos jedoch ohne die flächigen Detailseitenverläufe", () => {
     expect(carousel).toContain("getMusicalVisualThemeStyle");
     expect(carousel).toContain("musical-detail-page");
     expect(carousel).toContain("musical-detail-hero");
     expect(carousel).toContain("musical-hero-overlay");
-    // White KDL title is explicitly requested; only that heading gets a legibility shadow.
+    // Nur Text bekommt Lesbarkeitsschatten; das Foto wird weder gefiltert noch abgedunkelt.
     const heading = carousel.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
-    expect(heading).toContain('musical.id === "koenig-der-loewen" ? { color: "#FFFFFF", textShadow:');
-    expect(carousel.replace(heading, "")).not.toContain("textShadow:");
+    expect(heading).toContain('style={{ color: "#FFFFFF", textShadow:');
+    const locations = carousel.match(/<div data-testid="home-show-locations"[\s\S]*?<\/div>/)?.[0] ?? "";
+    expect(carousel.replace(heading, "").replace(locations, "")).not.toContain("textShadow:");
     expect(carousel).not.toContain("drop-shadow(");
+  });
+
+  it("ersetzt alle überdeckenden Verläufe nur im Startslider durch einen sechsprozentigen unteren Übergang", () => {
+    const overlay = carousel.match(/<div data-testid="musical-hero-overlay"[^\n]+/)?.[0] ?? "";
+    expect(overlay).toContain('style={{ background: "linear-gradient(180deg, transparent 94%, var(--background) 100%)" }}');
+    expect(carousel).not.toContain("home-show-text-scrim");
+    expect(overlay).not.toMatch(/--musical-color|--musical-hero-deep|rgba\(/);
   });
 
   it("zeigt nur Showinformationen im Hero und die frühere Beschreibung unter Top", () => {
