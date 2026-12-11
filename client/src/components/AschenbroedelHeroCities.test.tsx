@@ -42,7 +42,9 @@ describe("AschenbroedelHeroCities SSR", () => {
     expect(new Set(cities).size).toBe(75);
     expect(featured(markup)).toBe("Berlin, Wien, Hamburg, München");
     expect(featured(markup).split(", ")).toHaveLength(4);
-    expect(count(markup)).toBe("und 71 weitere Städte · 75 Städte gesamt");
+    expect(count(markup)).toBe("und 71 weitere Städte");
+    expect(markup).not.toContain("gesamt");
+    expect(markup).not.toMatch(/·\s*75/);
     for (const city of ["Aachen", "Bochum", "Köln", "Zwickau"]) {
       expect(featured(markup)).not.toContain(city);
     }
@@ -63,9 +65,10 @@ describe("AschenbroedelHeroCities SSR", () => {
       markup.indexOf('data-testid="hero-city-count"'),
     );
     expect(markup).not.toMatch(/<(?:img|picture|h[1-6]|ul|li)\b/);
+    expect(count(markup)).toBe("");
   });
 
-  it("zählt Duplikate weder in der Auswahl noch in Rest und Gesamt und verändert keine readonly-Eingabe", () => {
+  it("zählt Duplikate weder in der Auswahl noch in der Restzahl und verändert keine readonly-Eingabe", () => {
     const cities = Object.freeze([
       "München", "Köln", "Berlin", "Wien", "Berlin", "Hamburg", "Köln", "Dresden", "Wien",
     ]);
@@ -73,7 +76,7 @@ describe("AschenbroedelHeroCities SSR", () => {
     const markup = renderCities(cities);
 
     expect(featured(markup)).toBe("Berlin, Wien, Hamburg, München");
-    expect(count(markup)).toBe("und 2 weitere Städte · 6 Städte gesamt");
+    expect(count(markup)).toBe("und 2 weitere Städte");
     expect(cities).toEqual(before);
   });
 
@@ -81,7 +84,7 @@ describe("AschenbroedelHeroCities SSR", () => {
     const markup = renderCities(["Köln", "Hamburg", "Dresden", "Wien", "Leipzig", "Bonn"]);
 
     expect(featured(markup)).toBe("Wien, Hamburg, Köln, Dresden");
-    expect(count(markup)).toBe("und 2 weitere Städte · 6 Städte gesamt");
+    expect(count(markup)).toBe("und 2 weitere Städte");
     expect(featured(markup)).not.toContain("Berlin");
     expect(featured(markup)).not.toContain("München");
     expect(featured(markup)).not.toContain("Leipzig");
@@ -91,19 +94,19 @@ describe("AschenbroedelHeroCities SSR", () => {
     const markup = renderCities(["Bonn", "Graz", "Linz", "Kiel", "Trier", "Jena", "Graz"]);
 
     expect(featured(markup)).toBe("Bonn, Graz, Linz, Kiel");
-    expect(count(markup)).toBe("und 2 weitere Städte · 6 Städte gesamt");
+    expect(count(markup)).toBe("und 2 weitere Städte");
     for (const city of preferredCities) expect(featured(markup)).not.toContain(city);
     expect(featured(markup)).not.toContain("Trier");
     expect(featured(markup)).not.toContain("Jena");
   });
 
-  it("berechnet Rest und Gesamt bei jeder geänderten Liste neu, verwendet die Einzahl und erzeugt keine negativen Zahlen", () => {
+  it("berechnet die Restzahl bei jeder geänderten Liste neu, verwendet die Einzahl und erzeugt keine negativen Zahlen", () => {
     const cases = [
-      { cities: ["Wien", "Berlin"], names: "Berlin, Wien", label: "2 Städte gesamt" },
-      { cities: ["Kiel", "Hamburg", "Wien"], names: "Wien, Hamburg, Kiel", label: "3 Städte gesamt" },
-      { cities: [...preferredCities], names: "Berlin, Wien, Hamburg, München", label: "4 Städte gesamt" },
-      { cities: [...preferredCities, "Köln"], names: "Berlin, Wien, Hamburg, München", label: "und 1 weitere Stadt · 5 Städte gesamt" },
-      { cities: [...preferredCities, "Köln", "Bonn", "Graz"], names: "Berlin, Wien, Hamburg, München", label: "und 3 weitere Städte · 7 Städte gesamt" },
+      { cities: ["Wien", "Berlin"], names: "Berlin, Wien", label: "" },
+      { cities: ["Kiel", "Hamburg", "Wien"], names: "Wien, Hamburg, Kiel", label: "" },
+      { cities: [...preferredCities], names: "Berlin, Wien, Hamburg, München", label: "" },
+      { cities: [...preferredCities, "Köln"], names: "Berlin, Wien, Hamburg, München", label: "und 1 weitere Stadt" },
+      { cities: [...preferredCities, "Köln", "Bonn", "Graz"], names: "Berlin, Wien, Hamburg, München", label: "und 3 weitere Städte" },
     ];
 
     for (const { cities, names, label } of cases) {
@@ -111,23 +114,24 @@ describe("AschenbroedelHeroCities SSR", () => {
       expect(featured(markup), cities.join(", ")).toBe(names);
       expect(count(markup), cities.join(", ")).toBe(label);
       expect(count(markup)).not.toMatch(/-\d|\b0 weitere|\b71\b|\b75\b/);
+      expect(markup).not.toContain("gesamt");
       expect(featured(markup).split(", ").length).toBeLessThanOrEqual(4);
     }
   });
 
-  it("zeigt für eine leere Liste null Städte ohne erfundene Namen oder negative Restzahl", () => {
+  it("zeigt für eine leere Liste keine Namen und einen leeren Count-Span ohne negative Restzahl", () => {
     const markup = renderCities([]);
 
     expect(featured(markup)).toBe("");
-    expect(count(markup)).toBe("0 Städte gesamt");
+    expect(count(markup)).toBe("");
     expect(count(markup)).not.toMatch(/weitere|\bund\b|-\d/);
   });
 
-  it("zeigt eine einzelne, auch doppelt angelieferte Stadt mit korrekter Einzahl ohne Resttext", () => {
+  it("zeigt eine einzelne, auch doppelt angelieferte Stadt mit leerem Count-Span ohne Resttext", () => {
     for (const cities of [["Berlin"], ["Bonn", "Bonn"]]) {
       const markup = renderCities(cities);
       expect(featured(markup)).toBe(cities[0]);
-      expect(count(markup)).toBe("1 Stadt gesamt");
+      expect(count(markup)).toBe("");
       expect(count(markup)).not.toMatch(/Städte|weitere|\bund\b|-\d/);
     }
   });

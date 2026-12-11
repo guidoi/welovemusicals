@@ -34,12 +34,14 @@ function freezeDeep(value: unknown): void {
 }
 
 describe("HomeShowCarousel: kompakte Aschenbrödel-Ortszeile per SSR", () => {
-  it("zeigt auf Mobil und Desktop nur die vier größten Städte, 71 weitere und 75 gesamt statt der alten 13er-Liste", () => {
+  it("zeigt auf Mobil und Desktop nur die vier größten Städte und 71 weitere statt der alten 13er-Liste", () => {
     const markup = renderShow(musical);
     const locations = locationsIn(markup);
 
     expect(spanText(locations, "hero-featured-cities")).toBe("Berlin, Wien, Hamburg, München");
-    expect(spanText(locations, "hero-city-count")).toBe("und 71 weitere Städte · 75 Städte gesamt");
+    expect(spanText(locations, "hero-city-count")).toBe("und 71 weitere Städte");
+    expect(locations).not.toContain("gesamt");
+    expect(locations).not.toMatch(/·\s*75/);
     expect(markup.match(/data-testid="home-show-locations"/g)).toHaveLength(1);
     expect(locations.match(/data-testid="aschenbroedel-hero-cities"/g)).toHaveLength(1);
     expect(locations.match(/data-testid="hero-featured-cities"/g)).toHaveLength(1);
@@ -62,7 +64,7 @@ describe("HomeShowCarousel: kompakte Aschenbrödel-Ortszeile per SSR", () => {
     const locations = locationsIn(renderShow(show));
 
     expect(spanText(locations, "hero-featured-cities")).toBe("Berlin, Wien, Hamburg, München");
-    expect(spanText(locations, "hero-city-count")).toBe("und 2 weitere Städte · 6 Städte gesamt");
+    expect(spanText(locations, "hero-city-count")).toBe("und 2 weitere Städte");
     expect(text(locations)).not.toMatch(/Bonn|Graz|9 Städte|75 Städte/);
   });
 
@@ -77,8 +79,18 @@ describe("HomeShowCarousel: kompakte Aschenbrödel-Ortszeile per SSR", () => {
       const locations = locationsIn(renderShow(show));
 
       expect(spanText(locations, "hero-featured-cities")).toBe("Berlin, Wien, Hamburg, München");
-      expect(spanText(locations, "hero-city-count")).toBe("und 1 weitere Stadt · 5 Städte gesamt");
+      expect(spanText(locations, "hero-city-count")).toBe("und 1 weitere Stadt");
       expect(text(locations)).not.toMatch(/Dresden|Leipzig|75 Städte/);
+    }
+  });
+
+  it("behält bei ein bis vier Städten den Count-Span mit leerem Inhalt ohne Resttext bei", () => {
+    for (const cities of [["Berlin"], ["Berlin", "Wien"], ["Berlin", "Wien", "Hamburg"], preferredCities]) {
+      const locations = locationsIn(renderShow({ ...musical, tourDates: [], cities }));
+
+      expect(spanText(locations, "hero-featured-cities")).toBe(cities.join(", "));
+      expect(spanText(locations, "hero-city-count")).toBe("");
+      expect(text(locations)).not.toMatch(/weitere|gesamt|·\s*75/);
     }
   });
 

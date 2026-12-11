@@ -18,8 +18,7 @@ export default function AschenbroedelHeroCities({ cities }: { cities: readonly s
         {featuredCities.join(", ")}
       </span>
       <span data-testid="hero-city-count" className="block whitespace-nowrap text-sm text-gold">
-        {remainingCount > 0 && <>und {remainingCount} weitere {remainingCount === 1 ? "Stadt" : "Städte"} · </>}
-        {uniqueCities.length} {uniqueCities.length === 1 ? "Stadt" : "Städte"} gesamt
+        {remainingCount > 0 && <>und {remainingCount} weitere {remainingCount === 1 ? "Stadt" : "Städte"}</>}
       </span>
     </span>
   );
