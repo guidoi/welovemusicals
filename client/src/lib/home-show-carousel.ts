@@ -4,7 +4,7 @@ export const HOME_SHOW_SLIDE_DURATION_MS = 5_000;
 
 /** User-supplied 2048 × 1365 WebP; deliberately independent of the detail gallery. */
 export const HOME_KDL_RAFIKI_PHOTO = {
-  src: "/manus-storage/public/kdl-rafiki-0459-2048_6e7b1786.webp",
+  src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/RMDBEhHgvmvGGyNH.webp",
   alt: "Rafiki vor der Sonne – Der König der Löwen Hamburg (c) Stage Entertainment",
 } as const;
 

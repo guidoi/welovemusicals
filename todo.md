@@ -1732,3 +1732,18 @@ MittelfristigerNutzerwunsch08:31:58: neuesHeaderkonzept mit klarerTrennungBildmo
 - [x] Geschützte Browser-QA 320/393/1440px PASS: kein Home-Newsticker/keine Erwartungsbox, neue Rafiki-Fotoquelle, erhaltenes 48/56px-Textpadding, erster Blockbuster-Artworkanker und News-Menülink funktionieren; keine JS-Fehler. Partner-/Tracking-/Nicht-GET-Requests blockiert, keine Affiliate-Testklicks.
 - [x] Produktionsdiff exakt vier entfernte Zeilen in Home.tsx gegen ba1e25ad. Header, Detailseiten, Daten, CSS, Fotoquellen, Ankerhelper, Google-Titel/Meta/initiales NoJS-HTML, Preise/Tourdaten/Reiseangebote und Affiliate/Consent/Converter bytegleich; TARZAN weiterhin deaktiviert. Historische offene Themen unberührt.
 - [x] Neue Endversion auf Baseline/Rollback ba1e25ad sichern; Veröffentlichung über bestehendes Auto-Publish.
+
+## 11.12.2026 – KDL-Detailbild und verpixelten Live-Fallback korrigieren
+
+- [x] Nutzer 01:04–01:05: nach Fotoklick fehlt Rafiki bzw. altes gelbes Bild, Desktop verpixelt. Auf welovemusicals.com bestätigt: neue relative /manus-storage-URL liefert HTML200 statt Bild; Home fällt auf alte Datei676×496 zurück, Detailimg naturalWidth0.
+- [x] Dasselbe gelieferte WebP2048×1365 unverändert unter direkter files.manuscdn.com-URL RMDBEhHgvmvGGyNH.webp hochgeladen. HTTP200/image-webp/172108Bytes/Abmessungen undSHA256-Originalgleichheit bestätigt. Exakt zweiProduktions-URL-Ersetzungen: KDLheroImage indata.ts undHOME_KDL_RAFIKI_PHOTO imSliderhelper. Keine neueFotoauswahl/Komprimierung, Galerie7 undübrigeDaten unverändert.
+- [x] HarteFoto-URL-Regression sowie ausschließlich freigegebeneKDL-Datei-/Objekthashes aktualisiert. Final162Dateien/1325Tests, TypeScript, Build/Gates50Routen unddiff PASS.
+- [x] GeschützteChromiumQA393/1920px beiDPR2 PASS: Start/Detailidentisch2048×1365, echterFotoklick, DetailReload, Startohne/DetailmitVerlauf, keineJSFehler/Overflow. DesktopStart/Detail undMobileDetail visuellgeprüft. KeineAffiliateTestklicks; Tracking/Partner/NichtGET blockiert.
+- [x] Schutzdiff gegen9c06d3b9 bestätigt exakt zweiURL-Ersetzungen imProduktionscode; HomeJSX/Newsentfernung/Navi/DetailJSX/CSS/Fotos/Crops/Meta/NoJS/Preise/Tourdaten/Reiseangebote/Affiliate/Consent/Converter unverändert. TARZANdeaktiviert, historischeoffeneThemenunberührt.
+
+## 11.12.2026 – Ort finden auf Desktop links unter die Länder
+
+- [x] Nutzer 01:09:57: bestehende Ortsauswahl inMusicalFilters ablg unterLänderbuttons linkspositioniert (lg:col-start-1/lg:justify-self-start). DasselbePopup ablg linksamButton ausgerichtet; mobilright-0 undbisherigeDarstellungunverändert. ExaktzweiKlassenänderungen, keinDuplikat/Callback-/Optionen-/Filterlogikwechsel.
+- [x] GezielteLayoutregression ergänzt. GemeinsameEndfassunginklKDL:162Testdateien/1326Tests, TypeScript, ProductionBuild mitAffiliate-/Bild-/SEO-Gates50Routen unddiff PASS.
+- [x] GeschützteBrowserQA393/1024/1440/1920 PASS: OrtsbuttonunterLändern/linksbündig, PopupimFenster, Hamburgsuche/Auswahl/Reset, keinOverflow/JSFehler. FinaleKDLQA393/1920 mitFotoklick/ReloaderneutPASS. Desktop1440 undMobile393Filteransichtenvisuellgeprüft.
+- [x] Home/Navi/DetailJSX/CSS/Meta/NoJS/Erlebnisanker/Newsentfernung/Preise/Tourdaten/Affiliate/Consent/Converter erhalten. HistorischeoffeneThemenunberührt; TARZANdeaktiviert. GemeinsamenCheckpoint aufBaseline/Rollback9c06d3b9 sichern, bestehendesAutoPublish.

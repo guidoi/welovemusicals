@@ -138,4 +138,12 @@ describe("Startseiten-Erlebnisfilter", () => {
     expect(filterSource).toContain('rounded-xl border border-gold/20 bg-transparent');
   });
 
+  it("ordnet den bestehenden Ortsfinder auf Desktop unter den Länderbuttons links an", () => {
+    expect(filterSource).toContain('className="relative lg:col-start-1 lg:justify-self-start"');
+    expect(filterSource).not.toContain("lg:justify-self-end");
+    expect(filterSource).toContain('className="grid gap-4 border-t border-gold/15 pt-5 lg:grid-cols-[auto,minmax(0,1fr)] lg:items-start"');
+    expect(filterSource).toContain('absolute right-0 z-50');
+    expect(filterSource).toContain('sm:w-[26rem] lg:left-0 lg:right-auto');
+  });
+
 });

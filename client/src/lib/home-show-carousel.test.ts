@@ -124,7 +124,8 @@ describe("Spielort- und Bildsicherheit", () => {
     const show = getFeaturedMusicals().find(show => show.id === "koenig-der-loewen")!;
     const rafiki = show.gallery!.find(image => /Rafiki/i.test(image.alt))!;
     expect(getHomeShowPhoto(show)).toEqual(HOME_KDL_RAFIKI_PHOTO);
-    expect(HOME_KDL_RAFIKI_PHOTO.src).toBe("/manus-storage/public/kdl-rafiki-0459-2048_6e7b1786.webp");
+    expect(HOME_KDL_RAFIKI_PHOTO.src).toBe("https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/RMDBEhHgvmvGGyNH.webp");
+    expect(new URL(HOME_KDL_RAFIKI_PHOTO.src).hostname).toBe("files.manuscdn.com");
     expect(HOME_KDL_RAFIKI_PHOTO.src).not.toBe(rafiki.url);
     expect(HOME_KDL_RAFIKI_PHOTO.alt).toContain("Rafiki");
   });

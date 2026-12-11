@@ -29,7 +29,8 @@ const protectedSources = [
     // Rafiki bleibt im Startslider. Sämtliche übrigen Daten bleiben unverändert.
     // Nutzer 11.12.2026 00:35: gleiches hochauflösendes Rafiki-Foto auch im Detailheader;
     // exakt heroImage/heroImageAlt ersetzt, sämtliche übrigen Dateibytes unverändert.
-    sha256: "8175af39e40c5512b83d21b14c53ef660d991d785c403d71ef154965851ead05",
+    // Nutzer 01:04–01:05: defekte Live-Storage-Route nur durch direkte CDN-URL desselben 2048×1365-WebP ersetzen.
+    sha256: "e3b95076e9c595b6aafa0ad0e86160fe2daac1d4932d5e2af106dc4e1bf40e35",
   },
   {
     path: "client/src/contexts/ConsentContext.tsx",

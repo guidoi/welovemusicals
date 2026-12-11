@@ -1406,7 +1406,7 @@ export const musicals: Musical[] = [
     image: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/wWzMwXauelLXwePU.webp",
     homepageArtworkImage: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/JibeHjKrGppDdBZn.webp",
     homepageArtworkObjectPosition: "center center",
-    heroImage: "/manus-storage/public/kdl-rafiki-0459-2048_6e7b1786.webp",
+    heroImage: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/RMDBEhHgvmvGGyNH.webp",
     heroImageAlt: "Rafiki vor der Sonne – Der König der Löwen Hamburg (c) Stage Entertainment",
     keyvisual: "/images/kdl/kdl-logo-1080x1080.webp",
     keyvisualLink: KOENIG_DER_LOEWEN_STAGE_SHOW_PAGE_URL,

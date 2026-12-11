@@ -142,7 +142,7 @@ export default function MusicalFilters({
           </div>
         </div>
 
-        <div className="relative lg:justify-self-end">
+        <div className="relative lg:col-start-1 lg:justify-self-start">
           <p className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">Ort</p>
           <button
             type="button"
@@ -159,7 +159,7 @@ export default function MusicalFilters({
           </button>
 
           {cityPanelOpen && (
-            <div id="city-finder-panel" className="absolute right-0 z-50 mt-2 w-full min-w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-gold/35 bg-card p-4 shadow-2xl shadow-black/45 sm:w-[26rem]" data-testid="city-finder-panel">
+            <div id="city-finder-panel" className="absolute right-0 z-50 mt-2 w-full min-w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-gold/35 bg-card p-4 shadow-2xl shadow-black/45 sm:w-[26rem] lg:left-0 lg:right-auto" data-testid="city-finder-panel">
               <label className="sr-only" htmlFor="city-finder-search">Stadt eingeben</label>
               <div className="flex items-center gap-2 rounded-xl border border-border bg-background/60 px-3 focus-within:border-gold">
                 <Search className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />

@@ -182,7 +182,8 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
         "und-julia": "8b07a81c1059c3ea6664224d1c142476c6c778fe9566e423b2c4a793f028ec7e",
         // Nutzerfreigabe 10.12.2026: KDL-Detailheader Galerie-Foto 7 samt Bildnachweis, übrige Felder unverändert.
         // Nutzerfreigabe 11.12.2026 00:35: nur heroImage/heroImageAlt auf das neue Startslider-Rafiki-Motiv angleichen.
-        "koenig-der-loewen": "648a73e6e3fb6a8ab5f77c2c0999fcf28d59de367b00040b76a5c66c175daf5e",
+        // Nutzer 01:04–01:05: nur heroImage-URL desselben Rafiki-WebP direkt über CDN ausliefern.
+        "koenig-der-loewen": "549753f90bb6aff5e9c2ef496d8567a45ee2e5e57c432de77e96b02eaf8422f6",
         // Nutzerfreigabe 25.11.2026: Moulin-Rouge-Spielort in Fakten/FAQ nur Hamburg,
         // ohne Zukunfts-/Premierenhinweis. Historische Quellfixture bleibt unverändert.
         // Nutzerfreigabe 28.11.2026 02:07/02:08: Startseiten-Artwork Moulin Rouge und Starlight Express.
