@@ -24,4 +24,12 @@ Die Titel aller zwölf Startslides erhalten auf Wunsch eine dezente halbtranspar
 
 ## Kopfbereich-Werkzeuge
 
-Menü, Standort-/Umkreissuche und Lupe verwenden einheitlich ausgefüllte Kreise im bestehenden Website-Gold mit kräftigen, nahezu schwarzen Symbolen (#111111). Keine dekorativen Ränder, Schatten oder Sprungbewegungen; Tastaturfokus bleibt sichtbar. Das gilt für Mobil und Desktop sowie die Schließen-Symbole im aktiven Zustand. Headerhöhe, Logo, Navigation, Such- und Standortfunktionen bleiben unverändert.
+Menü, Standort-/Umkreissuche und Lupe verwenden einheitlich ausgefüllte Kreise im bestehenden Website-Gold mit kräftigen, nahezu schwarzen Symbolen (#111111). Keine dekorativen Ränder, Schatten oder Sprungbewegungen; Tastaturfokus bleibt sichtbar. Das gilt für Mobil und Desktop sowie die Schließen-Symbole im aktiven Zustand. Zwischen den mobilen Kreisen liegen 12px Abstand, unter 360px 8px; dort beträgt der horizontale Header-Innenabstand 12px, damit Logo und Kreise unverändert groß nebeneinander passen. Desktop-Abstände, Headerhöhe, Logo, Navigation, Such- und Standortfunktionen bleiben unverändert.
+
+## Zurück zur Übersicht auf Musical-Detailseiten
+
+Der Zurückbutton oben links bleibt ein interner Link zur Startseite. Er verwendet wie die weißen Startslider-Pfeile ein ChevronLeft-Symbol in einem transparenten Kreis mit weißer Kontur und weißem Symbol, ohne schwarze Füllung, Blur oder Schatten. Größe44px mobil/56px Desktop und Symbol24/32px entsprechen den Sliderpfeilen; Hover und sichtbarer Tastaturfokus bleiben konsistent. Dies ist die ausdrücklich autorisierte Ausnahme vom unveränderten übrigen Detailseitenaufbau.
+
+## Aschenbrödel-Terminabgleich
+
+Auf ausdrücklichen Auftrag werden die zentralen Aschenbrödel-Tourtermine mit allen Ergebnisseiten der offiziellen Showslot-Ticketliste abgeglichen. Nur belegte fehlende Städte, Gastspiele und Zusatztermine werden ergänzt oder bestehende Zeiträume nachvollziehbar erweitert; getrennte Gastspiele werden nicht zu langen Sammelfenstern zusammengezogen. Bereits bestätigte künftige Termine anderer Tourveranstalter bleiben erhalten. Bestehende Affiliate-URLs werden beibehalten, neue Links folgen der vorhandenen Awin-Struktur. Keine Preise, Bilder oder Google-Suchtexte nebenbei ändern. Bereits abgespielte Termine dürfen entfernt werden; zukünftige Stationen bleiben geschützt.

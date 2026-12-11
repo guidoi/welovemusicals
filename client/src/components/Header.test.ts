@@ -147,13 +147,14 @@ describe("Header-Hauptnavigation", () => {
     // Offline-Hash von git show 310ed40:client/src/components/Header.tsx.
     // Nur die gemeinsame Buttonklasse sowie die Klassen/Symbolstärke der fünf
     // Topbarbuttons werden normalisiert, nicht Handler, Bedingungen oder Panels.
-    const normalizedTopbar = topbarSource.replace(/<button\n[\s\S]*?<\/button>/g, (button) => button
+    const normalizedTopbar = topbarSource.replace("md:hidden flex shrink-0 items-center gap-2 min-[360px]:gap-3", "md:hidden flex items-center gap-1").replace(/<button\n[\s\S]*?<\/button>/g, (button) => button
       .replace(/^([ \t]*)className=.*$/m, '$1className="/* freigegebener Buttonstil */"')
       .replace(/<(?:MapPin|Search|X|Menu)\b[^>]*?\/>/g, (icon) => icon
         .replace(/className="[^"]*"/, 'className="/* freigegebene Symbolgröße */"')
         .replace(/ strokeWidth=\{2\.75\}/, "")));
     const normalized = headerSource
       .replace(topbarSource, normalizedTopbar)
+      .replace("h-16 md:h-20 max-[359px]:px-3", "h-16 md:h-20")
       .replace(/(const roundUtilityButtonClass =\n\s*)"[^"\n]*";/, '$1"/* freigegebener Buttonstil */";');
     expect(createHash("sha256").update(normalized).digest("hex"))
       .toBe("b55e2ea9b81216aa492ab23b346e901ef4766aa9b723a123928622099d200bed");
@@ -163,6 +164,12 @@ describe("Header-Hauptnavigation", () => {
     expect(markup).toContain('href="/news"');
     expect(markup).not.toContain("Musical, Stadt oder Kategorie suchen...");
     expect(markup).not.toContain("PLZ eingeben oder Standort verwenden");
+  });
+
+  it("gibt den mobilen Navi-Kreisen 12px Luft, unter 360px 8px bei unverändertem Logo", () => {
+    expect(topbarSource).toContain("md:hidden flex shrink-0 items-center gap-2 min-[360px]:gap-3");
+    expect(headerSource).toContain("h-16 md:h-20 max-[359px]:px-3");
+    expect(headerSource).toContain("text-xl md:text-2xl font-extrabold tracking-[0.15em]");
   });
 
   it("hält Logo und Burger-Menü auch auf der Startseite mobil dauerhaft fixiert", () => {

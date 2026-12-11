@@ -33,7 +33,7 @@ describe("Dezenter Header-Farbwechsel ohne Unterstrich", () => {
 
   it("belässt Headerposition, Höhe und nahezu schwarze Deckfläche unverändert", () => {
     expect(source).toContain('className="fixed inset-x-0 top-0 z-50 border-b border-gold/10 bg-[#111111]"');
-    expect(source).toContain('className="container flex items-center justify-between h-16 md:h-20"');
+    expect(source).toContain('className="container flex items-center justify-between h-16 md:h-20 max-[359px]:px-3"');
     expect(css).not.toMatch(/(?:^|\n)\s*(?:header|body|html|a|nav)\s*\{/);
     expect(css).not.toContain("width:");
     expect(css).not.toContain("height:");

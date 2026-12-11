@@ -23,3 +23,7 @@ Ein Inline-Span innerhalb der bestehenden H1 erhält ausschließlich unter `data
 Die fünf Werkzeugbuttons (zwei Desktop, drei Mobil) teilen eine gemeinsame Klasse: ausgefülltes Website-Gold, dunkle Symbole #111111, 20px und Strichstärke2.75. Keine dekorativen Ränder oder Schatten; Fokusmarkierung bleibt. Kreisdurchmesser36px, nur unter360px32px und nicht schrumpfbar, damit sehr schmale Mobilansichten keine Ellipsen erzeugen. Öffnungszustände bleiben leicht heller; Such-/Standort-Panels und ihre Logik werden nicht geändert.
 
 HomeShowCarousel zeigt unter der bestehenden Titelhinterlegung keine Orts-/Theater-Unterzeile mehr. Der zuvor dafür verwendete AschenbroedelHeroCities-Zweig ist nur aus dem Startslider entfernt; dieselbe Komponente bleibt unverändert für die Detailseite erhalten. Fotos, Crops, Höhen, Außenabstände, zwölf Shows, 5000ms, Pfeile und die vorhandenen Erlebniswelteinstiege bleiben unverändert.
+
+Mobile Iconreihe: gap12px ab360px, sonst8px; shrink-0 hält die Kreise unverformt. Unter360px reduziert sich nur der horizontale Headercontainer-Innenabstand auf12px. Logo-/Symbolgrößen, Desktopabstände und Headerhöhe bleiben gleich.
+
+MusicalDetail: Der bestehende interne Floating-Back-Link erhält ausschließlich den weißen transparenten Sliderpfeil-Stil mit ChevronLeft (44/56px-Kreis,24/32px-Symbol), gleicher Hover-/Fokuslogik und ohne schwarze Fläche/Blur/Schatten. Keine Änderung an Routing, Hero, Fotos, Daten oder Ticketlinks.

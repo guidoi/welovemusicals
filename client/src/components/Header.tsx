@@ -206,7 +206,7 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/10 bg-[#111111]">
-      <div className="container flex items-center justify-between h-16 md:h-20">
+      <div className="container flex items-center justify-between h-16 md:h-20 max-[359px]:px-3">
         {/* Logo */}
         <a href="/" className="flex items-center gap-2 group">
           <span className="text-xl md:text-2xl font-extrabold tracking-[0.15em] flex items-center gap-1 uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
@@ -267,7 +267,7 @@ export default function Header() {
         </nav>
 
         {/* Mobile Right: PLZ + Search + Hamburger */}
-        <div className="md:hidden flex items-center gap-1">
+        <div className="md:hidden flex shrink-0 items-center gap-2 min-[360px]:gap-3">
           <button
             onClick={() => { setPlzOpen(!plzOpen); setSearchOpen(false); setMobileOpen(false); }}
             className={`relative ${roundUtilityButtonClass} ${plzActive || plzOpen ? "bg-gold-light" : ""}`}

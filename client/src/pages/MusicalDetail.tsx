@@ -6,7 +6,7 @@ import { useParams, Link } from "wouter";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowLeft,
+  ChevronLeft,
   MapPin,
   Ticket,
   ExternalLink,
@@ -295,10 +295,11 @@ export default function MusicalDetail() {
       {/* Floating Back Button */}
       <Link
         href="/"
-        className="fixed top-20 left-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-gold/35 bg-black/60 text-gold backdrop-blur-sm shadow-lg transition-all duration-200 hover:bg-black/80 hover:text-gold-light"
+        className="fixed top-20 left-4 z-50 inline-flex min-h-11 min-w-11 h-11 w-11 items-center justify-center rounded-full border border-white/45 bg-transparent text-white transition-colors duration-150 hover:border-gold hover:bg-white/10 hover:text-gold motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:h-14 md:w-14"
         aria-label="Zurück zur Übersicht"
+        data-testid="detail-back-control"
       >
-        <ArrowLeft className="w-5 h-5" />
+        <ChevronLeft className="h-6 w-6 md:h-8 md:w-8" aria-hidden="true" />
       </Link>
 
       {/* Hero */}

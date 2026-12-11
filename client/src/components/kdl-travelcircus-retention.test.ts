@@ -89,7 +89,7 @@ const protectedSources = [
     // nahezu schwarze 20px-Symbole mit 2.75 Strichstärke inklusive Close-X.
     // 36px bleiben Standard; unter 360px echte 32px-Kreise statt Flex-Ellipsen.
     // Header.test.ts schützt alle übrigen Bytes/Funktionen/Panels offline gegen 310ed40.
-    sha256: "d38468f8ffb512470e0436f723d527067155e6013b8d82ead146ed3b965e73f6",
+    sha256: "9c501377df6a3ffc21dbe059fa3cde04c9f07e0f765ee99155feae39e535276e",
   },
   {
     path: "client/index.html",
