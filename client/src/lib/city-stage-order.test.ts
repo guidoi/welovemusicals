@@ -24,7 +24,7 @@ describe("Städteseiten: Stage Entertainment zuerst in Startseitenreihenfolge", 
   it("Hamburg und Stuttgart konkret", () => {
     expect(getActiveMusicalsByCity("Hamburg").map((m) => m.id)).toEqual([
       "koenig-der-loewen", "mj-musical", "teufel-traegt-prada", "ziz", "weihnachten-mit-bibi-tina", "tina-das-musical",
-      "moulinrouge", "dracula", "dreihaselnuesse",
+      "dreihaselnuesse", "moulinrouge", "dracula",
     ]);
     expect(getActiveMusicalsByCity("Stuttgart").slice(0, 3).map((m) => m.id)).toEqual(["eiskoenigin", "tanz-der-vampire", "und-julia"]);
   });

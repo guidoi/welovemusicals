@@ -30,7 +30,9 @@ const protectedSources = [
     // Nutzer 11.12.2026 00:35: gleiches hochauflösendes Rafiki-Foto auch im Detailheader;
     // exakt heroImage/heroImageAlt ersetzt, sämtliche übrigen Dateibytes unverändert.
     // Nutzer 01:04–01:05: defekte Live-Storage-Route nur durch direkte CDN-URL desselben 2048×1365-WebP ersetzen.
-    sha256: "e3b95076e9c595b6aafa0ad0e86160fe2daac1d4932d5e2af106dc4e1bf40e35",
+    // Nutzer 08:09–08:10: Drei Haselnüsse nach MJ in die festen Tops; übrige Shows alphabetisch,
+    // inklusive Restteil gefilterter Übersichten. Nur featured-Flag, Top-ID und Sortierhelper geändert.
+    sha256: "825aac59dcb47ee688cf4d8c57d45c6c9f82c9c05af63abbdd2892aa81f48779",
   },
   {
     path: "client/src/contexts/ConsentContext.tsx",

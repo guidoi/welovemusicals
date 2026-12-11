@@ -172,6 +172,9 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     expect(musicals.map(({ id }) => id)).toEqual(fixture.baseline.musicalIds);
     const otherMusicals = musicals.filter(({ id }) => id !== "dracula");
     expect(otherMusicals).toHaveLength(24);
+    // Nutzer 11.12.2026 08:09: nur Aschenbrödels featured-Flag für Top-Platz 3 geändert.
+    const aschenbroedel = otherMusicals.find(({ id }) => id === "dreihaselnuesse")!;
+    expect(stableHash({ ...aschenbroedel, featured: false })).toBe("fc0b1bf1a74bcb78c2f6bf5a7a9ddaa03b9d99e4ec4ff01674f767d8370b72e4");
     expect(Object.fromEntries(otherMusicals.map((musical) => [musical.id, stableHash(musical)])))
       .toEqual({
         ...fixture.baseline.otherHashes,
@@ -192,7 +195,8 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
         // Nutzerfreigabe 28.11.2026 02:16: Startseiten-Artwork Der kleine Lord.
         "der-kleine-lord": "c0558f890afc430b85b93502e4afdb2cb75774e56fae18bc7aeabfe776e90c2a",
         // Nutzerfreigabe 28.11.2026 02:19: Startseiten-Artwork.
-        "dreihaselnuesse": "fc0b1bf1a74bcb78c2f6bf5a7a9ddaa03b9d99e4ec4ff01674f767d8370b72e4",
+        // Nutzer 11.12.2026 08:09: ausschließlich featured:true, übrige Felder oben gegen alten Hash geschützt.
+        "dreihaselnuesse": "2013a1fef2ad7bc0616acabb437dbb4645d629a3b7e8e1acf9fce11fd3903dbb",
         // Nutzerfreigabe 28.11.2026 02:19: Startseiten-Artwork.
         "rapunzel": "8375f7e99a9f55188295c28eb91c06fe2e3d95e2b7d1fe632468cba8ebc9b082",
         // Nutzerfreigabe 28.11.2026 02:19: Startseiten-Artwork.

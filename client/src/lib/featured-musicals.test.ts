@@ -13,18 +13,19 @@ import {
 } from "./data";
 
 describe("Top-Musicals auf der Startseite", () => {
-  it("Nutzer 28.11.2026: Phantom nach Moulin Rouge in den Tops, Glöckner neben Dracula", () => {
+  it("behält Phantom nach Moulin Rouge in den Tops und Glöckner ausschließlich im alphabetischen Restkatalog", () => {
     const ids = FEATURED_MUSICAL_IDS as readonly string[];
     expect(ids.indexOf("phantom-der-oper")).toBe(ids.indexOf("moulinrouge") + 1);
     expect(ids).not.toContain("gloeckner-von-notre-dame");
     const rest = getAdditionalMusicals().map((musical) => musical.id);
-    expect(rest.indexOf("gloeckner-von-notre-dame")).toBe(rest.indexOf("dracula") + 1);
+    expect(rest).toContain("gloeckner-von-notre-dame");
     expect(rest).not.toContain("phantom-der-oper");
   });
-  it("führt MJ auf Platz 2, Prada auf Platz 3, WBT unter den Top-Empfehlungen und & JULIA zuletzt", () => {
+  it("führt Drei Haselnüsse direkt nach MJ, alle bisherigen Tops in ihrer Reihenfolge und & JULIA zuletzt", () => {
     expect(FEATURED_MUSICAL_IDS).toEqual([
       "koenig-der-loewen",
       "mj-musical",
+      "dreihaselnuesse",
       "teufel-traegt-prada",
       "starlight-express",
       "moulinrouge",
@@ -36,11 +37,12 @@ describe("Top-Musicals auf der Startseite", () => {
       "und-julia",
     ]);
     expect(getFeaturedMusicals().map((musical) => musical.id)).toEqual(FEATURED_MUSICAL_IDS);
-    expect(getFeaturedMusicals()).toHaveLength(11);
+    expect(getFeaturedMusicals()).toHaveLength(12);
+    expect(getFeaturedMusicals()[2].featured).toBe(true);
   });
 
-  it("führt Tarzan, Dracula und Drei Haselnüsse nicht als Highlights", () => {
-    for (const id of ["tarzan", "dracula", "dreihaselnuesse"]) {
+  it("führt Tarzan und Dracula weiterhin nicht als Highlights", () => {
+    for (const id of ["tarzan", "dracula"]) {
       expect(FEATURED_MUSICAL_IDS).not.toContain(id);
       expect(musicals.find((musical) => musical.id === id)?.featured).toBe(false);
     }
@@ -53,8 +55,8 @@ describe("Top-Musicals auf der Startseite", () => {
     expect(julia?.featured).toBe(true);
     expect(wbt?.featured).toBe(true);
     expect(getFeaturedMusicals().at(-1)).toBe(julia);
-    expect(getFeaturedMusicals()[9]).toBe(wbt);
-    for (const id of ["und-julia", "weihnachten-mit-bibi-tina", "teufel-traegt-prada"]) {
+    expect(getFeaturedMusicals()[10]).toBe(wbt);
+    for (const id of ["und-julia", "weihnachten-mit-bibi-tina", "teufel-traegt-prada", "dreihaselnuesse"]) {
       expect(getAdditionalMusicals().filter((musical) => musical.id === id)).toHaveLength(0);
       expect(getEditorialOverviewMusicals(false).filter((musical) => musical.id === id)).toHaveLength(0);
     }
@@ -93,7 +95,7 @@ describe("Top-Musicals auf der Startseite", () => {
     }
   });
 
-  it("liefert in der allgemeinen weiteren Musical-Liste alle aktiven Produktionen ohne die elf Highlights", () => {
+  it("liefert in der allgemeinen weiteren Musical-Liste alle aktiven Produktionen ohne die zwölf Highlights", () => {
     const additionalMusicals = getAdditionalMusicals();
     expect(additionalMusicals).toHaveLength(ACTIVE_MUSICAL_IDS.length - FEATURED_MUSICAL_IDS.length);
     expect(additionalMusicals.map((musical) => musical.id)).not.toEqual(expect.arrayContaining([...FEATURED_MUSICAL_IDS]));
@@ -108,6 +110,27 @@ describe("Top-Musicals auf der Startseite", () => {
     expect(getEditorialOverviewMusicals(false)).toEqual(getAdditionalMusicals(getHomepageMusicals()));
     expect(filteredOverviewMusicals).toHaveLength(getHomepageMusicals().length);
     expect(new Set(filteredOverviewMusicals.map((musical) => musical.id)).size).toBe(filteredOverviewMusicals.length);
+    expect(filteredOverviewMusicals.slice(FEATURED_MUSICAL_IDS.length)).toEqual(getAdditionalMusicals());
+  });
+
+  it("sortiert nur die restlichen neun Shows alphabetisch nach deutschem Anzeigenamen", () => {
+    const additional = getAdditionalMusicals();
+    expect(additional.map(show => show.id)).toEqual([
+      "der-kleine-lord", "schoene-und-das-biest", "gloeckner-von-notre-dame", "dracula",
+      "fackjugoehte", "rapunzel", "salon-rosie", "tina-das-musical", "wir-sind-am-leben",
+    ]);
+    const titles = additional.map(show => show.title);
+    expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b, "de")));
+    expect(getFeaturedMusicals().map(show => show.title)).not.toEqual(getFeaturedMusicals().map(show => show.title).sort((a, b) => a.localeCompare(b, "de")));
+  });
+
+  it("behält die neue Reihenfolge auch bei umgekehrten verwalteten Daten ohne das Eingabearray zu verändern", () => {
+    const catalog = [...musicals].reverse();
+    const original = [...catalog];
+    expect(getAdditionalMusicals(catalog)).toEqual(getAdditionalMusicals());
+    expect(getFeaturedMusicals(catalog)).toEqual(getFeaturedMusicals());
+    expect(getEditorialOverviewMusicals(true, catalog)).toEqual(getEditorialOverviewMusicals(true));
+    expect(catalog).toEqual(original);
   });
 
   it("führt Zurück in die Zukunft mit einer separaten Versalien-Subline", () => {

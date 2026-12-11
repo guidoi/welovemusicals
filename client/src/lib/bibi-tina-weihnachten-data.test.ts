@@ -24,12 +24,12 @@ const canonicalUrl = `https://welovemusicals.com/musical/${id}`;
 afterEach(() => vi.useRealTimers());
 
 describe("WEIHNACHTEN MIT BIBI & TINA – aktive Produktionsdaten", () => {
-  it("aktiviert genau einen kanonischen Eintrag als zehnte Top-Empfehlung ohne Duplikat weiter unten", () => {
+  it("aktiviert genau einen kanonischen Eintrag als vorletzte Top-Empfehlung ohne Duplikat weiter unten", () => {
     const musical = getMusicalBySlug(id);
     expect(musical).toMatchObject({ id, slug: id, title: "WEIHNACHTEN MIT BIBI & TINA", provider: "Stage Entertainment", featured: true });
     expect(ACTIVE_MUSICAL_IDS).toContain(id);
     expect(musicals.filter((show) => show.id === id)).toHaveLength(1);
-    expect(getFeaturedMusicals()[9]).toBe(musical);
+    expect(getFeaturedMusicals().at(-2)).toBe(musical);
     expect(getAdditionalMusicals().map((show) => show.id)).not.toContain(id);
     expect(musical?.headerCities).toBeUndefined();
     expect(musical?.priceFrom).toBe("12,50");

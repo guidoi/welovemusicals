@@ -908,7 +908,7 @@ export const musicals: Musical[] = [
     awinHeroUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=3hn-hero&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdrei-haselnuesse-fuer-aschenbroedel-das-musical%2F",
     awinStickyUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=3hn-sticky&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdrei-haselnuesse-fuer-aschenbroedel-das-musical%2F",
     awinBoxUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=3hn-box&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdrei-haselnuesse-fuer-aschenbroedel-das-musical%2F",
-    featured: false,
+    featured: true,
     tags: ["Tournee", "Familie", "Märchen"],
     uspItems: [
       { icon: "Snowflake", title: "Zwei Tourneen 2026–2028", text: "Nikolaus-Tour in Metropolen und Rosalie-Tour in deiner Nähe" },
@@ -2644,6 +2644,7 @@ export function getProviderBySlug(slug: string): Provider | undefined {
 export const FEATURED_MUSICAL_IDS = [
   "koenig-der-loewen",
   "mj-musical",
+  "dreihaselnuesse",
   "teufel-traegt-prada",
   "starlight-express",
   "moulinrouge",
@@ -2665,13 +2666,8 @@ export function getFeaturedMusicals(catalog: Musical[] = musicals): Musical[] {
 export function getAdditionalMusicals(catalog: Musical[] = musicals): Musical[] {
   const featuredMusicalIds = new Set<string>(FEATURED_MUSICAL_IDS);
   const additional = getActiveMusicals(catalog).filter((musical) => !featuredMusicalIds.has(musical.id));
-  // Nutzerwunsch 28.11.2026: Glöckner steht in der weiteren Übersicht direkt neben Dracula.
-  const gloeckner = additional.find((musical) => musical.id === "gloeckner-von-notre-dame");
-  const draculaIndex = additional.findIndex((musical) => musical.id === "dracula");
-  if (!gloeckner || draculaIndex < 0) return additional;
-  const rest = additional.filter((musical) => musical !== gloeckner);
-  rest.splice(rest.findIndex((musical) => musical.id === "dracula") + 1, 0, gloeckner);
-  return rest;
+  // Nutzer 11.12.2026: nur die übrigen Shows alphabetisch, die Tops bleiben redaktionell sortiert.
+  return additional.sort((a, b) => a.title.localeCompare(b.title, "de"));
 }
 
 export function getEditorialOverviewMusicals(includeHighlights: boolean, catalog: Musical[] = musicals): Musical[] {
@@ -2681,11 +2677,10 @@ export function getEditorialOverviewMusicals(includeHighlights: boolean, catalog
   const activeMusicals = homepageMusicals;
   const activeIds = new Set(activeMusicals.map((musical) => musical.id));
   const featuredMusicals = getFeaturedMusicals(homepageMusicals).filter((musical) => activeIds.has(musical.id));
-  const featuredIds = new Set(featuredMusicals.map((musical) => musical.id));
 
   // Bei einer bewussten Auswahl folgen die stärksten, passenden Top-Musicals zuerst.
   // Ohne Auswahl bleibt die Übersicht darunter doppelfrei.
-  return [...featuredMusicals, ...activeMusicals.filter((musical) => !featuredIds.has(musical.id))];
+  return [...featuredMusicals, ...getAdditionalMusicals(homepageMusicals)];
 }
 
 /** Die wichtigsten verlinkbaren Musical-Städte im deutschsprachigen Raum für den Footer. */

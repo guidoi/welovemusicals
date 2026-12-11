@@ -14,7 +14,7 @@ import {
 } from "./home-show-carousel";
 
 const running: HomeShowRotationState = {
-  count: 11,
+  count: FEATURED_MUSICAL_IDS.length,
   paused: false,
   hovered: false,
   focused: false,
@@ -27,25 +27,27 @@ const running: HomeShowRotationState = {
 afterEach(() => vi.useRealTimers());
 
 describe("Startseiten-Show-Auswahl", () => {
-  it("zeigt genau alle elf Empfehlungen in getFeaturedMusicals-Reihenfolge", () => {
+  it("zeigt genau alle Empfehlungen in getFeaturedMusicals-Reihenfolge", () => {
     const catalogue = Object.freeze([...musicals].reverse());
     const result = getHomeShowSlides(catalogue);
     expect(result).toEqual(getFeaturedMusicals());
     expect(result.map(show => show.id)).toEqual(FEATURED_MUSICAL_IDS);
-    expect(result).toHaveLength(11);
+    expect(result).toHaveLength(FEATURED_MUSICAL_IDS.length);
     expect(catalogue[0]).toBe(musicals.at(-1));
   });
 
   it("ignoriert andere Shows und toleriert unvollständige verwaltete Daten", () => {
     expect(getHomeShowSlides([])).toEqual([]);
     const featured = getFeaturedMusicals();
-    expect(getHomeShowSlides([featured[10], featured[0]])).toEqual([featured[0], featured[10]]);
+    const last = featured[featured.length - 1];
+    expect(getHomeShowSlides([last, featured[0]])).toEqual([featured[0], last]);
   });
 
   it("navigiert vorwärts und rückwärts endlos ohne ungültige Indizes", () => {
-    expect(getHomeShowSlideIndex(11, 11)).toBe(0);
-    expect(getHomeShowSlideIndex(-1, 11)).toBe(10);
-    expect(getHomeShowSlideIndex(22, 11)).toBe(0);
+    const count = FEATURED_MUSICAL_IDS.length;
+    expect(getHomeShowSlideIndex(count, count)).toBe(0);
+    expect(getHomeShowSlideIndex(-1, count)).toBe(count - 1);
+    expect(getHomeShowSlideIndex(count * 2, count)).toBe(0);
     expect(getHomeShowSlideIndex(4, 0)).toBe(0);
   });
 });
@@ -66,7 +68,7 @@ describe("Startseiten-Autoplay-Scheduler", () => {
     cleanup();
   });
 
-  it("durchläuft alle elf Shows und beginnt erneut beim König der Löwen", () => {
+  it("durchläuft alle empfohlenen Shows und beginnt erneut beim König der Löwen", () => {
     vi.useFakeTimers();
     let index = 0;
     const visited = [index];
@@ -76,8 +78,8 @@ describe("Startseiten-Autoplay-Scheduler", () => {
       scheduleHomeShowAdvance(advance, running);
     };
     scheduleHomeShowAdvance(advance, running);
-    vi.advanceTimersByTime(55_000);
-    expect(visited).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0]);
+    vi.advanceTimersByTime(running.count * 5000);
+    expect(visited).toEqual([...Array.from({ length: running.count }, (_, slideIndex) => slideIndex), 0]);
     vi.clearAllTimers();
   });
 

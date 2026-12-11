@@ -2,7 +2,7 @@ import React from "react";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { getFeaturedMusicals, musicals } from "@/lib/data";
+import { FEATURED_MUSICAL_IDS, getFeaturedMusicals, musicals } from "@/lib/data";
 import { getHomeShowPhoto } from "@/lib/home-show-carousel";
 import HomeShowCarousel from "./HomeShowCarousel";
 
@@ -78,16 +78,16 @@ describe("HomeShowCarousel SSR", () => {
     expect(markup).not.toContain('data-testid="musical-detail-page"');
   });
 
-  it("rendert zwei vertikal zentrierte Pfeile und alle elf auswählbaren Positionsstriche ohne Pause oder Counter", () => {
+  it("rendert zwei vertikal zentrierte Pfeile und alle auswählbaren Positionsstriche ohne Pause oder Counter", () => {
     const markup = renderToStaticMarkup(<HomeShowCarousel musicals={musicals} />);
     expect(markup).toContain('aria-roledescription="Karussell"');
     expect(markup).toContain('aria-label="Vorherige Empfehlung"');
     expect(markup).toContain('aria-label="Nächste Empfehlung"');
     expect(markup).toContain('role="group" aria-label="Empfehlung auswählen"');
     expect(markup).toContain('data-testid="home-show-dot-koenig-der-loewen"');
-    expect(markup).toContain('aria-label="Empfehlung 1 von 11: DISNEYS DER KÖNIG DER LÖWEN"');
+    expect(markup).toContain(`aria-label="Empfehlung 1 von ${FEATURED_MUSICAL_IDS.length}: DISNEYS DER KÖNIG DER LÖWEN"`);
     expect(markup).toContain('aria-current="true"');
-    expect(markup.match(/data-testid="home-show-dot-[^"]+"/g)).toHaveLength(11);
+    expect(markup.match(/data-testid="home-show-dot-[^"]+"/g)).toHaveLength(FEATURED_MUSICAL_IDS.length);
     expect(markup.match(/aria-current="true"/g)).toHaveLength(1);
     expect(markup).toContain("h-6 w-6 md:h-8 md:w-8");
     expect(markup).toMatch(/h-\[3px\] w-4[^"]*md:w-6 bg-gold/);
@@ -97,11 +97,11 @@ describe("HomeShowCarousel SSR", () => {
     expect(markup).toContain("top-1/2");
     expect(markup).toContain("left-2 md:left-4");
     expect(markup).toContain("right-2 md:right-4");
-    expect(markup.match(/<button\b/g)).toHaveLength(13);
+    expect(markup.match(/<button\b/g)).toHaveLength(FEATURED_MUSICAL_IDS.length + 2);
     expect(markup).not.toContain("Pause");
     expect(markup).not.toContain("Fortsetzen");
     expect(markup).not.toContain("Automatischen Wechsel");
-    expect(markup).not.toContain("1 / 11");
+    expect(markup).not.toContain(`1 / ${FEATURED_MUSICAL_IDS.length}`);
     const anchor = markup.match(/<a\b[\s\S]*?<\/a>/)?.[0] ?? "";
     expect(anchor).not.toContain("<button");
   });
@@ -111,13 +111,13 @@ describe("HomeShowCarousel SSR", () => {
     const markup = renderToStaticMarkup(<HomeShowCarousel musicals={musicals} onExperienceNavigate={callback} />);
     expect(markup).not.toContain('aria-label="Erlebniswelt');
     expect(markup).not.toContain('data-experience-category=');
-    expect(markup.match(/<button\b/g)).toHaveLength(13);
+    expect(markup.match(/<button\b/g)).toHaveLength(FEATURED_MUSICAL_IDS.length + 2);
     const anchor = markup.match(/<a\b[\s\S]*?<\/a>/)?.[0] ?? "";
     expect(anchor).not.toContain("<button");
     expect(callback).not.toHaveBeenCalled();
   });
 
-  it("erhält bei jeder der elf Shows Bild und Link, zeigt aber keinen Erlebniswelt-Tag im Startheader", () => {
+  it("erhält bei jeder empfohlenen Show Bild und Link, zeigt aber keinen Erlebniswelt-Tag im Startheader", () => {
     for (const show of getFeaturedMusicals()) {
       const photo = getHomeShowPhoto(show);
       const markup = renderToStaticMarkup(<HomeShowCarousel musicals={[show]} />);
