@@ -38,10 +38,12 @@ describe("MusicalDetail: Aschenbrödel-Hero bleibt der einzige Cover-Override", 
     expect(kdl).toContain('heroImageFit: "contain"');
   });
 
-  it("lässt HomeShowCarousel musical.heroImageFit weiterhin unverändert respektieren", () => {
+  it("belässt den Home-Inline-Fit unverändert; der Cover-Ausschnitt wird ausschließlich per CSS gesteuert", () => {
     expect(homeCarousel).toContain("heroImageFit: musical.heroImageFit");
     expect(homeCarousel).toContain("...(musical.heroImageFit ? { objectFit: musical.heroImageFit } : {})");
-    expect(homeCarousel).not.toContain('musical.id === "dreihaselnuesse"');
+    const homeImage = homeCarousel.match(/<img\s+key=\{imageKey\}[\s\S]*?\/>/)?.[0] ?? "";
+    expect(homeImage).toContain('data-testid="home-show-image"');
+    expect(homeImage).not.toContain('musical.id === "dreihaselnuesse"');
   });
 
   it("behält die Aschenbrödel-Vier-Städtekomponente und ihre Verlinkung unverändert", () => {

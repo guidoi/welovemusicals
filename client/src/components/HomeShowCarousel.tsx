@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { Link } from "wouter";
+import AschenbroedelHeroCities from "@/components/AschenbroedelHeroCities";
 import type { Musical } from "@/lib/data";
 import type { ExperienceCategoryId } from "@/lib/experience-categories";
 import { getMusicalVisualThemeStyle } from "@/lib/musical-visual-theme";
@@ -253,12 +254,14 @@ export default function HomeShowCarousel({ musicals }: HomeShowCarouselProps) {
           {locations.length > 0 && (
             <div data-testid="home-show-locations" className="flex items-center gap-2 text-white/90">
               <MapPin className="w-4 h-4 shrink-0 text-current" aria-hidden="true" />
-              <span>{locations.map((location, locationIndex) => (
+              {musical.id === "dreihaselnuesse" ? (
+                <AschenbroedelHeroCities cities={musical.tourDates?.length ? musical.tourDates.map(({ city }) => city) : musical.cities ?? []} />
+              ) : <span>{locations.map((location, locationIndex) => (
                 <React.Fragment key={location}>
                   {locationIndex > 0 && <span> &amp; </span>}
                   {location}
                 </React.Fragment>
-              ))}</span>
+              ))}</span>}
             </div>
           )}
         </div>

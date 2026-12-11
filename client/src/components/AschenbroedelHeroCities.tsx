@@ -1,6 +1,8 @@
+import React from "react";
+
 const LARGEST_TOUR_CITIES = ["Berlin", "Wien", "Hamburg", "München"] as const;
 
-/** Detail-only summary; the full tour list and homepage locations stay untouched. */
+/** Shared header summary; the complete tour list remains unchanged. */
 export default function AschenbroedelHeroCities({ cities }: { cities: readonly string[] }) {
   const uniqueCities = Array.from(new Set(cities));
   const featuredCities: string[] = LARGEST_TOUR_CITIES.filter((city) => uniqueCities.includes(city));
