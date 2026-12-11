@@ -75,7 +75,8 @@ const protectedSources = [
     // 00:48: mehr Abstand nach Bildheader zum Top-Text, keine globale Reloadkorrektur.
     // Zweite Kartenreihe ohne Motion-Transforms erkennen, damit die Leiste nicht vorzeitig verdeckt.
     // Nutzer 11.12.2026 00:58: ausschließlich den Home-Newsticker und seine beiden Imports wieder entfernen.
-    sha256: "b33a9c6a721be97a0b632fb97fb7322bd2b123fd2c3eab94a6019fee84df31e6",
+    // 18:01: Neue Top-3-Marquee-Laufschrift ausdrücklich unter dem Fotoslider gewünscht; nur zwei Imports und Einbindung.
+    sha256: "c52bd55e20cfbd86c776b4a19b2af338821c58e088c198a8b280ab0ceca30387",
   },
   {
     // Nutzerfreigabe 28.11.2026 01:23: Menüpunkt News (Links ohne Anker navigieren normal).

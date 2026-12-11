@@ -1,0 +1,13 @@
+{
+  "routes": [
+    { "path": "/", "title": "We Love Musicals" },
+    { "path": "/musical/:slug", "title": "Musical-Details" },
+    { "path": "/stadt/:slug", "title": "Musical-Städte" },
+    { "path": "/impressum", "title": "Impressum" },
+    { "path": "/datenschutz", "title": "Datenschutz" },
+    { "path": "/news", "title": "Musical-News" },
+    { "path": "/news/:slug", "title": "Newsartikel" },
+    { "path": "/verwaltung/preise", "title": "Preisverwaltung" },
+    { "path": "/verwaltung/affiliate-links", "title": "Affiliate-Linkverwaltung" }
+  ]
+}

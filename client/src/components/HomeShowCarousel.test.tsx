@@ -162,3 +162,24 @@ describe("HomeShowCarousel SSR", () => {
     expect(renderToStaticMarkup(<HomeShowCarousel musicals={[]} />)).toBe("");
   });
 });
+
+describe("abgerundete Titelhinterlegung ausschließlich im Startslider", () => {
+  it("legt hinter jeden der zwölf Titel eine einzelne dunkle Fläche ohne Textschatten", () => {
+    for (const show of getFeaturedMusicals()) {
+      const markup = renderToStaticMarkup(<HomeShowCarousel musicals={[show]} />);
+      expect(markup).toContain(`<span class="home-show-title-backdrop" data-testid="home-show-title-backdrop">${escaped(show.title)}</span>`);
+      expect(markup.match(/data-testid="home-show-title-backdrop"/g)).toHaveLength(1);
+      expect(markup).toContain("background:none");
+      expect(markup).not.toContain("text-shadow:");
+    }
+  });
+
+  it("rundet die Fläche je Titelzeile und lässt Fotooverlay und Detailheader unberührt", () => {
+    expect(css).toContain('[data-testid="home-show-carousel"] .home-show-title-backdrop {');
+    expect(css).toContain("background: rgb(10 10 10 / 46%);");
+    expect(css).toContain("border-radius: 0.2em;");
+    expect(css).toContain("box-decoration-break: clone;");
+    const detail = readFileSync(new URL("../pages/MusicalDetail.tsx", import.meta.url), "utf8");
+    expect(detail).not.toContain("home-show-title-backdrop");
+  });
+});

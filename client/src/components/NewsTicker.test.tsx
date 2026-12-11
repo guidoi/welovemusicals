@@ -2,14 +2,12 @@ import { readFileSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { NewsArticle } from "@/lib/news";
+import { getLatestNews, getNewsUrl, type NewsArticle } from "@/lib/news";
 import NewsTicker from "./NewsTicker";
 
 vi.mock("wouter", () => ({
   Link: ({ children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props}>{children}</a>,
 }));
-
-// Vitest nutzt hier den klassischen JSX-Transform statt des Vite-React-Plugins.
 beforeEach(() => vi.stubGlobal("React", React));
 afterEach(() => vi.unstubAllGlobals());
 
@@ -19,89 +17,91 @@ const article = (number: number): NewsArticle => ({
   teaser: `Dieser Teaser ${number} gehört nicht in den Ticker.`,
   body: [`Dieser Artikeltext ${number} gehört nur auf die Newsseite.`],
   publishedAt: "2026-12-11",
-  musicalIds: [],
-  cities: ["Hamburg"],
-  image: `https://example.com/ticker-bild-${number}.webp`,
-  imageAlt: `Testbild ${number}`,
+  musicalIds: [], cities: ["Hamburg"],
+  image: `https://example.com/ticker-bild-${number}.webp`, imageAlt: `Testbild ${number}`,
 });
-
 const articles = [article(1), article(2), article(3), article(4), article(5)];
 const anchors = (markup: string) => markup.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
-const headlineLinks = (markup: string) => anchors(markup).filter((link) => !link.includes("Alle News"));
-const classesOf = (tag: string) => tag.match(/class="([^"]*)"/)?.[1] ?? "";
 
-// Tailwind 11 = 2.75rem (44px); auch explizite oder größere Touch-Ziele sind zulässig.
-const touchTargetClass = /(?:^|\s)(?:min-h|h)-(?:11|12|14|16|\[(?:44|48|56|64)px\])(?=\s|$)/;
-
-describe("NewsTicker SSR", () => {
-  it("rendert bei leerer Artikelliste nichts", () => {
+ describe("NewsTicker – endlose Top-3-Laufschrift", () => {
+  it("rendert ohne Meldungen nichts", () => {
     expect(renderToStaticMarkup(<NewsTicker articles={[]} />)).toBe("");
   });
 
-  it("begrenzt auch eine längere Artikelliste auf die ersten drei Meldungen", () => {
+  it("zeigt nur die ersten drei Meldungen mit einer identischen Wiederholung", () => {
     const markup = renderToStaticMarkup(<NewsTicker articles={articles} />);
-    for (const item of articles.slice(0, 3)) expect(markup).toContain(item.title);
+    for (const item of articles.slice(0, 3)) {
+      expect(markup.split(item.title)).toHaveLength(3);
+    }
     for (const item of articles.slice(3)) expect(markup).not.toContain(item.title);
-    expect(markup.match(/<li\b/g)).toHaveLength(3);
-    expect(headlineLinks(markup)).toHaveLength(3);
+    expect(anchors(markup)).toHaveLength(6);
+    expect(markup.match(/class="news-marquee__star"/g)).toHaveLength(6);
+    expect(markup).toContain("✦");
   });
 
-  it("zeigt eine beschriftete Navigation mit drei Schlagzeilen und responsiven Alle-News-Links zur Newsseite", () => {
-    const markup = renderToStaticMarkup(<NewsTicker articles={articles.slice(0, 3)} />);
-    expect(markup).toMatch(/<nav\b[^>]*aria-label="Backstage-Ticker"/);
-    expect(markup).toContain('data-testid="home-news-ticker"');
-    expect(markup).toContain("Backstage-Ticker");
-    const links = anchors(markup);
-    const allNews = links.filter((link) => link.includes("Alle News"));
-    expect(allNews).toHaveLength(2);
-    expect(allNews.some((link) => /\binline-flex\b.*\blg:hidden\b/.test(classesOf(link)))).toBe(true);
-    expect(allNews.some((link) => /(?:^|\s)hidden\s+lg:inline-flex\b/.test(classesOf(link)))).toBe(true);
-    const headlines = headlineLinks(markup);
-    expect(headlines).toHaveLength(3);
-    headlines.forEach((link, index) => {
-      expect(link).toContain(articles[index].title);
-      expect(link).toContain('href="/news"');
+  it("verlinkt jede Schlagzeile einschließlich Wiederholung intern auf ihren Artikel", () => {
+    const markup = renderToStaticMarkup(<NewsTicker articles={articles} />);
+    anchors(markup).forEach((link, index) => {
+      const item = articles[index % 3];
+      expect(link).toContain(item.title);
+      expect(link).toContain(`href="${getNewsUrl(item)}"`);
+      expect(link).not.toContain("target=");
     });
-    expect(links.every((link) => link.includes('href="/news"'))).toBe(true);
-    expect(markup).not.toContain('href="/news/');
   });
 
-  it("bleibt text-only ohne Fotos, Teaser, Artikeltexte oder große Überschrift", () => {
-    const markup = renderToStaticMarkup(<NewsTicker articles={articles.slice(0, 3)} />);
+  it("versteckt nur die Wiederholung vor assistiver Technik und Tab-Navigation", () => {
+    const markup = renderToStaticMarkup(<NewsTicker articles={articles} />);
+    expect(markup).toMatch(/<nav\b[^>]*aria-label="Musical-News"/);
+    expect(markup).toContain('data-testid="home-news-ticker"');
+    expect(markup).toMatch(/class="news-marquee__group" aria-hidden="true"/);
+    anchors(markup).forEach((link, index) => {
+      if (index >= 3) expect(link).toContain('tabindex="-1"');
+      else expect(link).not.toContain("tabindex=");
+    });
+    // Die sichtbare Wiederholung muss weiterhin mit Maus/Touch anklickbar bleiben.
+    expect(markup).not.toContain("inert");
+    expect(markup).not.toContain("aria-live");
+  });
+
+  it("bietet eine beschriftete Pausentaste und bleibt text-only", () => {
+    const markup = renderToStaticMarkup(<NewsTicker articles={articles} />);
+    expect(markup).toContain('aria-label="Newsticker pausieren"');
+    expect(markup).toContain('aria-pressed="false"');
+    expect(markup).toContain('data-paused="false"');
     expect(markup).not.toMatch(/<(?:img|picture|h[1-6])\b/);
     for (const item of articles) {
       expect(markup).not.toContain(item.image);
-      expect(markup).not.toContain(item.imageAlt);
       expect(markup).not.toContain(item.teaser);
-      for (const paragraph of item.body) expect(markup).not.toContain(paragraph);
+      for (const text of item.body) expect(markup).not.toContain(text);
     }
   });
 
-  it("bietet mobil horizontales Scroll-Snapping, drei gleichbreite Desktop-Einträge und mindestens 44px hohe Links", () => {
-    const markup = renderToStaticMarkup(<NewsTicker articles={articles.slice(0, 3)} />);
-    const list = markup.match(/<(?:ol|ul)\b[^>]*>/)?.[0] ?? "";
-    const listClasses = classesOf(list);
-    expect(listClasses.split(/\s+/)).toContain("overflow-x-auto");
-    expect(listClasses.split(/\s+/)).toContain("snap-x");
-    const items = markup.match(/<li\b[^>]*>/g) ?? [];
-    expect(items).toHaveLength(3);
-    for (const item of items) {
-      const itemClasses = classesOf(item);
-      expect(itemClasses.split(/\s+/)).toContain("snap-start");
-      expect(itemClasses.split(/\s+/)).toContain("w-[75vw]");
-      expect(itemClasses.split(/\s+/)).toContain("lg:w-0");
-      expect(itemClasses.split(/\s+/)).toContain("lg:flex-1");
-    }
-    expect(markup).toContain("lg:flex-nowrap");
-    for (const link of anchors(markup)) expect(classesOf(link)).toMatch(touchTargetClass);
+  it("nutzt die bestehenden aktuellen Top-News ohne neue Texte oder veränderte Reihenfolge", () => {
+    const headlines = getLatestNews(3);
+    const markup = renderToStaticMarkup(<NewsTicker articles={headlines} />);
+    expect(anchors(markup).slice(0, 3).map((link) => headlines.find((item) => link.includes(item.title))?.slug))
+      .toEqual(headlines.map((item) => item.slug));
   });
-});
 
-describe("NewsTicker ohne automatische Lauf- oder Wechselanimation", () => {
-  it("verwendet das explizite Top-3-Limit ohne Timer, Animationskomponenten oder Laufschrift", () => {
+  it("bleibt auch mit nur einer oder zwei Meldungen funktionsfähig", () => {
+    for (const count of [1, 2]) {
+      const markup = renderToStaticMarkup(<NewsTicker articles={articles.slice(0, count)} />);
+      expect(anchors(markup)).toHaveLength(count * 2);
+      expect(markup).not.toContain("undefined");
+    }
+  });
+
+  it("kapselt Animation, Hoverpause, Tastaturmodus und reduzierte Bewegung im Ticker", () => {
     const source = readFileSync(new URL("./NewsTicker.tsx", import.meta.url), "utf8");
-    expect(source).toMatch(/articles\.slice\(\s*0\s*,\s*3\s*\)/);
-    expect(source).not.toMatch(/\b(?:setInterval|setTimeout|requestAnimationFrame|useEffect|AnimatePresence)\b/);
-    expect(source).not.toMatch(/motion\.|<marquee\b|animate-(?:marquee|scroll|ticker)/);
+    const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
+    expect(source).toMatch(/articles\.slice\(0, 3\)/);
+    expect(source).not.toMatch(/\b(?:setInterval|setTimeout|requestAnimationFrame)\b|<marquee\b/);
+    expect(css).toContain("@keyframes home-news-marquee");
+    expect(css).toContain("transform: translateX(-50%)");
+    expect(css).toContain('.news-marquee[data-paused="true"] .news-marquee__track');
+    expect(css).toContain(".news-marquee__viewport:hover .news-marquee__track");
+    expect(css).toContain(".news-marquee__track:has(.news-marquee__link:focus-visible)");
+    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(css).toContain("min-height: 44px;");
   });
 });

@@ -17,12 +17,12 @@ describe("kompakte Startseite ohne Erwartungsbox und große News-Section", () =>
     expect(homeSource).not.toContain("Aktuelle Musical-News");
   });
 
-  it("bindet keinen Newsticker ein und zeigt den Featured-Block direkt nach dem HomeShowCarousel", () => {
-    expect(homeSource).not.toContain('import NewsTicker from "@/components/NewsTicker";');
-    expect(homeSource).not.toContain("getLatestNews");
-    expect(homeSource).not.toMatch(/<NewsTicker\b/);
+  it("bindet die gewünschte Top-3-Laufschrift zwischen HomeShowCarousel und Featured-Block ein", () => {
+    expect(homeSource).toContain('import NewsTicker from "@/components/NewsTicker";');
+    expect(homeSource).toContain('import { getLatestNews } from "@/lib/news";');
+    expect(homeSource).toContain('<NewsTicker articles={getLatestNews(3)} />');
     expect(homeSource).toMatch(
-      /<HomeShowCarousel\b[\s\S]*?\/>\s*\{\s*\/\* ===== FEATURED MUSICALS ===== \*\/\s*\}/,
+      /<HomeShowCarousel\b[\s\S]*?\/>\s*<NewsTicker articles=\{getLatestNews\(3\)\} \/>\s*\{\s*\/\* ===== FEATURED MUSICALS ===== \*\/\s*\}/,
     );
     const featured = homeSource.indexOf("/* ===== FEATURED MUSICALS ===== */");
     const catalog = homeSource.indexOf("/* ===== ALL MUSICALS ===== */");

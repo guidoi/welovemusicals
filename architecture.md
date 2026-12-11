@@ -1,0 +1,19 @@
+# We Love Musicals – Architektur
+
+Die bestehende Website verwendet React 19, TypeScript, Tailwind 4, Vite, Wouter, Vitest und Express/tRPC. Die vorhandenen Abhängigkeiten, Serverstruktur, Datenbank und Git-Historie werden beibehalten. Der verwaltete Entwicklungsprozess läuft mit `pnpm dev` auf Port 3000 aus dem Projektverzeichnis.
+
+## Gestaltung
+
+Die vorhandene Theatrical-Noir-/Art-Deco-Gestaltung mit nahezu schwarzem Header, dunklen Grauflächen, goldenen Akzenten und kräftigen showbezogenen Detailfarben bleibt erhalten. Die neue Newsleiste nimmt das bestehende Gold als Hintergrund auf und verwendet dunkle, gut lesbare Schrift sowie kleine vierzackige Sterne als Trenner. Sie ist eine einzelne schmale Zeile, kein weiterer großflächiger Inhaltsblock.
+
+## Newsleiste
+
+`Home.tsx` bindet unmittelbar nach `HomeShowCarousel` die bestehende Komponente `NewsTicker` mit `getLatestNews(3)` ein. Die vorhandenen Newsdaten und ihre Sortierung bleiben die einzige Inhaltsquelle. Links nutzen `getNewsUrl` und Wouter.
+
+Eine auf die Newsleiste beschränkte CSS-Animation verschiebt zwei identische Gruppen um genau eine Gruppenbreite. Die zweite Gruppe ist für assistive Technik und Tastaturnavigation verborgen. Keine Timer, neue Bibliotheken oder Änderungen am Fotoslider. Der einzige lokale React-State steuert Pause/Fortsetzen. Hover pausiert; Tastaturfokus und reduzierte Bewegung schalten auf einen statischen, zugänglichen Lesemodus um.
+
+Die Leiste bleibt im normalen Dokumentfluss zwischen Fotoslider und Top-Empfehlungen. Die bestehenden Header- und Contentabstände werden nicht überschrieben. Tests prüfen Top-3-Begrenzung, interne Links, Wiederholung, Barrierefreiheit und Einfügeposition; Browser-QA prüft Bewegung, Pause, Tastatur, reduzierte Bewegung, Mobil/Desktop und Seitenüberlauf.
+
+## Abgerundete Startslider-Titelfläche
+
+Ein Inline-Span innerhalb der bestehenden H1 erhält ausschließlich unter `data-testid="home-show-carousel"` einen dunklen Hintergrund mit 46 Prozent Deckkraft, em-basierten runden Ecken und einer schwachen weichen Flächenkante. `box-decoration-break: clone` übernimmt Hintergrund und Rundung je Textzeile. Die H1-Klassen, Schriftgrößen, Zeilenhöhe und Ortsschrift bleiben unverändert. Der CSS-Scope schließt Detailseiten aus; das vollflächige Fotooverlay bleibt `background: none`.

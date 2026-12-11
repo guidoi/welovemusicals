@@ -422,3 +422,138 @@ html {
   animation: pulse-once 0.9s ease-in-out 1 forwards;
   box-shadow: 0 0 18px rgba(184,148,74,0.40);
 }
+
+/* Startseiten-News: eine schlanke Laufschrift, ohne Eingriff in den Fotoslider. */
+.news-marquee {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  background: var(--color-gold);
+  color: #171717;
+}
+
+.news-marquee__viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.news-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: home-news-marquee var(--news-ticker-duration, 48s) linear infinite;
+}
+
+.news-marquee__group {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-shrink: 0;
+  min-width: 100vw;
+}
+
+.news-marquee__item {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 0.75rem;
+  white-space: nowrap;
+}
+
+.news-marquee__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.news-marquee__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.news-marquee__link:focus-visible,
+.news-marquee__toggle:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: -4px;
+  border-radius: 2px;
+}
+
+.news-marquee__star {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.news-marquee__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  min-height: 44px;
+  border-left: 1px solid rgb(23 23 23 / 20%);
+  cursor: pointer;
+}
+
+.news-marquee__toggle:hover {
+  background: rgb(23 23 23 / 8%);
+}
+
+.news-marquee[data-paused="true"] .news-marquee__track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .news-marquee__viewport:hover .news-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+/* Beim Tabben bleiben alle drei Originalmeldungen erreichbar und sichtbar. */
+.news-marquee__viewport:has(.news-marquee__link:focus-visible) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.news-marquee__track:has(.news-marquee__link:focus-visible) {
+  animation: none;
+  transform: none;
+}
+
+.news-marquee__track:has(.news-marquee__link:focus-visible) .news-marquee__group[aria-hidden="true"] {
+  display: none;
+}
+
+@keyframes home-news-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (min-width: 768px) {
+  .news-marquee__link { min-height: 48px; font-size: 15px; }
+  .news-marquee__toggle { min-height: 48px; width: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-marquee__track { width: 100%; animation: none; transform: none; }
+  .news-marquee__group { min-width: 0; width: 100%; flex-wrap: wrap; justify-content: flex-start; }
+  .news-marquee__group[aria-hidden="true"], .news-marquee__toggle { display: none; }
+  .news-marquee__item { max-width: 100%; white-space: normal; }
+  .news-marquee__link { padding: 8px 0; }
+  .news-marquee__star { flex-shrink: 0; }
+}
+
+/* Nutzerwunsch: Semmel-artige Titelhinterlegung, weich und rund statt Buchstabenschatten. */
+[data-testid="home-show-carousel"] .home-show-title-backdrop {
+  padding: 0.08em 0.22em;
+  border-radius: 0.2em;
+  background: rgb(10 10 10 / 46%);
+  box-shadow: 0 2px 14px rgb(0 0 0 / 16%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-shadow: none;
+}

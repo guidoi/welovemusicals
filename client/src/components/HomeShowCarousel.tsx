@@ -249,7 +249,7 @@ export default function HomeShowCarousel({ musicals }: HomeShowCarouselProps) {
             className="font-display text-3xl md:text-[clamp(3.5rem,5.2vw,6.5rem)] font-bold text-white mb-2 leading-tight"
             style={{ color: "#FFFFFF" }}
           >
-            {musical.title}
+            <span className="home-show-title-backdrop" data-testid="home-show-title-backdrop">{musical.title}</span>
           </h1>
           {locations.length > 0 && (
             <div data-testid="home-show-locations" className="flex items-center gap-2 text-white/90">

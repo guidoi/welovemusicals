@@ -15,6 +15,7 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HomeShowCarousel from "@/components/HomeShowCarousel";
+import NewsTicker from "@/components/NewsTicker";
 import ExperienceSliderNavigation from "@/components/ExperienceSliderNavigation";
 import MusicalCard from "@/components/MusicalCard";
 import BlackSaleNotice from "@/components/BlackSaleNotice";
@@ -52,6 +53,7 @@ import {
 import { getDiscoveryResultHint } from "@/lib/discovery-result-hint";
 import { getBlackSaleCampaign } from "@/lib/black-sale";
 import { getExperienceResultsScrollOptions } from "@/lib/experience-results-scroll";
+import { getLatestNews } from "@/lib/news";
 
 const ATMOSPHERE_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/musical-atmosphere-4CsbZ3XqCMsoLK2mN9oi9f.webp";
 
@@ -527,6 +529,8 @@ export default function Home() {
           if (item) handleHeroNavigation(item, window.matchMedia("(min-width: 768px)").matches ? "hero-desktop" : "hero-mobile");
         }}
       />
+
+      <NewsTicker articles={getLatestNews(3)} />
 
       {/* ===== FEATURED MUSICALS ===== */}
       <section id="musicals" className="pt-12 pb-16 md:pt-14 md:pb-24 scroll-mt-24">
