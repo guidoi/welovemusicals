@@ -17,9 +17,11 @@ export function getHomeShowSlideIndex(index: number, count: number): number {
   return count > 0 ? ((index % count) + count) % count : 0;
 }
 
-/** Home-only selection: KDL uses the user's high-resolution Rafiki photo, detail data stays untouched. */
+/** Home-only selections; the existing detail header images stay untouched. */
 export function getHomeShowPhoto(musical: Musical): { src: string; alt: string } {
   if (musical.id === "koenig-der-loewen") return HOME_KDL_RAFIKI_PHOTO;
+  const phantomPhoto = musical.id === "phantom-der-oper" ? musical.gallery?.[7] : undefined;
+  if (phantomPhoto) return { src: phantomPhoto.url, alt: phantomPhoto.alt };
   return {
     src: musical.heroImage || musical.image,
     alt: musical.heroImageAlt || musical.title,

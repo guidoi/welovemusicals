@@ -585,12 +585,17 @@ export const musicals: Musical[] = [
       { city: "Köln", venue: "Musical Dome Köln", startDate: "2026-11-05", premiereDate: "2026-11-15", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.phantomDerOper, "phantom-der-oper-koeln-dates") },
     ],
     // quotes: [] – vorübergehend ausgeblendet, bis Pressestimmen vorliegen
+    galleryPreserveAspectRatio: true,
     gallery: [
-      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/foto-treppe_a010547a.webp", alt: "Das Phantom der Oper – Das Phantom und Christine auf der Treppe" },
-      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/foto-02_5b3f764b.webp", alt: "Das Phantom der Oper – Das Phantom und Christine" },
-      { url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/gaVbqTUmOTTxzdfL.webp", alt: "Das Phantom der Oper – Maskenball-Szene" },
-      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/foto-03_0b90820e.webp", alt: "Das Phantom der Oper – Dramatische Szene im Regen" },
-      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/foto-05_26c485e8.webp", alt: "Das Phantom der Oper – Christine und Raoul" },
+      { url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/lKnceScuMLUSeKNo.webp", alt: "Das Phantom der Oper – Die Generalprobe von Hannibal (Foto 01) © Brinkhoff/Mögenburg" },
+      { url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/PcehAxXaszOSzwcN.webp", alt: "Das Phantom der Oper – Maskenball (Foto 02) © Brinkhoff/Mögenburg" },
+      { url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/IOEBtvPChumWGtNm.webp", alt: "Das Phantom der Oper – Don Juan, der Sieger (Foto 03) © Brinkhoff/Mögenburg" },
+      { url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/dIFWdwTxbTcczPfh.webp", alt: "Das Phantom der Oper – Der Spiegel (Foto 04) © Brinkhoff/Mögenburg" },
+      { url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/pCncqFWlpIVUoSMc.webp", alt: "Das Phantom der Oper – Das Dach des Opernhauses mit dem Phantom (Foto 05) © Brinkhoff/Mögenburg" },
+      { url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/cxZRpQOfnbxCZVCL.webp", alt: "Das Phantom der Oper – Christine auf dem Friedhof von Perros (Foto 06) © Brinkhoff/Mögenburg" },
+      { url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/LIOCqeQwScqddZzs.webp", alt: "Das Phantom der Oper – Christine und Raoul auf dem Dach des Opernhauses (Foto 07) © Julian Huke Photography" },
+      { url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/tbtGIwcJwWJQDtge.webp", alt: "Das Phantom der Oper – Christine und das maskierte Phantom im Versteck (Foto 08) © Julian Huke Photography" },
+      { url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/khLGiWWGctoJeSgD.webp", alt: "Das Phantom der Oper – Das unterirdische Labyrinth (Foto 09) © Brinkhoff/Mögenburg" },
     ],
     showFacts: [
       { label: "Showdauer", value: "Ca. 2,5 Stunden (inkl. Pause)" },

@@ -32,7 +32,10 @@ const protectedSources = [
     // Nutzer 01:04–01:05: defekte Live-Storage-Route nur durch direkte CDN-URL desselben 2048×1365-WebP ersetzen.
     // Nutzer 08:09–08:10: Drei Haselnüsse nach MJ in die festen Tops; übrige Shows alphabetisch,
     // inklusive Restteil gefilterter Übersichten. Nur featured-Flag, Top-ID und Sortierhelper geändert.
-    sha256: "825aac59dcb47ee688cf4d8c57d45c6c9f82c9c05af63abbdd2892aa81f48779",
+    // Nutzer 11.12.2026 09:55: ausschließlich Phantom-Galerie 01–09 und galleryPreserveAspectRatio:true.
+    // Bytegleichheit außerhalb exakt dieser Galerie zur Baseline 5683d3dd wird zusätzlich
+    // in phantom-photos-2026-12-11.test.tsx gesichert; keine anderen Schutzwerte geändert.
+    sha256: "6d4061f74c3ac701e91ea959eacbcf2b38f10091322f514bd204ae828c95b04d",
   },
   {
     path: "client/src/contexts/ConsentContext.tsx",
