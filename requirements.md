@@ -16,7 +16,7 @@ Top-Shows werden nicht alphabetisch sortiert; alle übrigen Shows bleiben alphab
 
 TARZAN bleibt überall deaktiviert. Affiliate-Links, Partnerbanner, Travelcircus-Reiseangebote, Consent und Linkconverter bleiben aktiv und unverändert. Keine Partner- oder Trackingklicks bei QA, keine Schreibzugriffe auf die gemeinsame Datenbank.
 
-Google-Titles, Meta-Descriptions, bestehendes crawlerlesbares HTML, Musicaldaten, Preise, Tourtermine, Stadtseiten, Newsartikel und Detailseiten werden für diesen Auftrag nicht geändert. Stadtseiten behalten Stage-Shows zuerst in Startseitenreihenfolge. Historische offene Punkte zur ZIZ-Zuordnung und echten iPhone-Pull-to-Refresh-Prüfung gehören nicht zu diesem Auftrag.
+Google-Titles, Meta-Descriptions, bestehendes crawlerlesbares HTML, Musicaldaten, Preise, Tourtermine, Stadtseiten und Detailseiten bleiben geschützt. Redaktionell ausdrücklich autorisierte Ausnahme: Die Dracula-Newsüberschrift lautet „DRACULA – Das Musical: Auch 2027/2028 auf Tour“ und wird aus der zentralen Newsquelle in Ticker, Newsübersicht, Show-News, Artikel und abgeleiteten Artikelmetadaten übernommen. Die frühere geografische Überschrift wird nicht mehr verwendet. Teaser, Artikeltext, URL und tatsächliche Tourtermine bleiben unverändert. Stadtseiten behalten Stage-Shows zuerst in Startseitenreihenfolge. Historische offene Punkte zur ZIZ-Zuordnung und echten iPhone-Pull-to-Refresh-Prüfung gehören nicht zu diesem Auftrag.
 
 ## Titelhinterlegung im Startslider
 

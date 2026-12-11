@@ -64,7 +64,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   },
   {
     slug: "dracula-musical-tour-2027-2028-termine",
-    title: "DRACULA: Tourtermine 2027/2028 von Berlin bis Hamburg",
+    title: "DRACULA – Das Musical: Auch 2027/2028 auf Tour",
     teaser: "Das Dracula-Musical ist 2027/2028 in 18 Städten zu sehen – mit langen Spielzeiten in Berlin und München und Stationen bis Februar 2028 in Hamburg.",
     body: [
       "DRACULA – Das Musical tourt 2027 und 2028 durch Deutschland und Österreich. Längere Spielzeiten gibt es im BlueMax Theater Berlin (10. September bis 3. Oktober 2027) und im Deutschen Theater München (5. bis 24. Oktober 2027).",
