@@ -244,12 +244,12 @@ export default function HomeShowCarousel({ musicals }: HomeShowCarouselProps) {
           <h1
             id={headingId}
             className="font-display text-3xl md:text-[clamp(3.5rem,5.2vw,6.5rem)] font-bold text-white mb-2 leading-tight"
-            style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.75)" }}
+            style={{ color: "#FFFFFF" }}
           >
             {musical.title}
           </h1>
           {locations.length > 0 && (
-            <div data-testid="home-show-locations" className="flex items-center gap-2 text-white/90" style={{ textShadow: "0 1px 3px rgba(0, 0, 0, 0.9)" }}>
+            <div data-testid="home-show-locations" className="flex items-center gap-2 text-white/90">
               <MapPin className="w-4 h-4 shrink-0 text-current" aria-hidden="true" />
               <span>{locations.map((location, locationIndex) => (
                 <React.Fragment key={location}>

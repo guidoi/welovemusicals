@@ -61,9 +61,9 @@ describe("HomeShowCarousel SSR", () => {
     expect(markup).toContain('decoding="async"');
     const heading = markup.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
     expect(heading).toContain("color:#FFFFFF");
-    expect(heading).toContain("text-shadow:0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.75)");
+    expect(heading).not.toContain("text-shadow:");
     const locations = markup.match(/<div data-testid="home-show-locations"[\s\S]*?<\/div>/)?.[0] ?? "";
-    expect(locations).toContain("text-shadow:0 1px 3px rgba(0, 0, 0, 0.9)");
+    expect(locations).not.toContain("text-shadow:");
     expect(markup).toContain("object-position:100% top");
     expect(markup).not.toContain("home-show-text-scrim");
     expect(markup).toContain("background:none");
@@ -118,7 +118,9 @@ describe("HomeShowCarousel SSR", () => {
   });
 
   it("erhält bei jeder empfohlenen Show Bild und Link, zeigt aber keinen Erlebniswelt-Tag im Startheader", () => {
-    for (const show of getFeaturedMusicals()) {
+    const featuredShows = getFeaturedMusicals();
+    expect(featuredShows).toHaveLength(12);
+    for (const show of featuredShows) {
       const photo = getHomeShowPhoto(show);
       const markup = renderToStaticMarkup(<HomeShowCarousel musicals={[show]} />);
       expect(markup).toContain(`<h1`);
@@ -130,9 +132,9 @@ describe("HomeShowCarousel SSR", () => {
       expect(markup).not.toContain('data-experience-category=');
       expect(markup).toContain("text-3xl md:text-[clamp(3.5rem,5.2vw,6.5rem)]");
       const heading = markup.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
-      expect(heading).toContain("text-shadow:0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.75)");
+      expect(heading).not.toContain("text-shadow:");
       const locations = markup.match(/<div data-testid="home-show-locations"[\s\S]*?<\/div>/)?.[0] ?? "";
-      expect(locations).toContain("text-shadow:0 1px 3px rgba(0, 0, 0, 0.9)");
+      expect(locations).not.toContain("text-shadow:");
       if (show.subtitle) expect(markup).not.toContain(`<p>${escaped(show.subtitle)}</p>`);
     }
   });
