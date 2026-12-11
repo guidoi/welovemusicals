@@ -92,7 +92,8 @@ const protectedSources = [
     // Header.test.ts schützt alle übrigen Headerbytes außerhalb der freigegebenen Suchfenster offline gegen ac2363e.
     // Nutzer 11.12.2026 20:14: geöffnetes Burger-Menü mit identischem bg-gold-light wie Suche/Standort.
     // Nutzer 20:22/20:24: nur Such-/Standortfenster neu gestalten und Texte kürzen; Handler bleiben erhalten.
-    sha256: "814c37da8072481f755cd2468c96a3d18188fa7fef2062bf10e32c7135ac4439",
+    // Nutzer 20:32: Logo intern navigieren und bei derselben Startseite nach oben, ohne Dokument-Reload.
+    sha256: "1beb7599cbd37bbcac54fdc0a7c8da87ba935c1307b70b32b328e8d4aafd4419",
   },
   {
     path: "client/index.html",

@@ -5,8 +5,9 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { primaryNavigationItems } from "@/lib/header-navigation";
 import Header from "./Header";
+import { Router } from "wouter";
 
-vi.mock("wouter", () => ({ useLocation: () => ["/", vi.fn()] }));
+vi.mock("wouter", async (importOriginal) => ({ ...(await importOriginal<typeof import("wouter")>()), useLocation: () => ["/", vi.fn()] }));
 beforeEach(() => vi.stubGlobal("React", React));
 afterEach(() => vi.unstubAllGlobals());
 
@@ -29,6 +30,18 @@ function utilityButtons(markup: string) {
 }
 
 describe("Header-Hauptnavigation", () => {
+  it("rendert das Logo als echten internen Router-Link und scrollt ohne Reload zur Startseite", () => {
+    const markup = renderToStaticMarkup(React.createElement(Router, { ssrPath: "/", children: React.createElement(Header) }));
+    const logo = markup.match(/<a[^>]*data-testid="header-logo"[^>]*>/)?.[0];
+    expect(logo).toContain('href="/"');
+    expect(headerSource).toContain('<Link href="/" onClick={handleLogoClick}');
+    const handler = headerSource.match(/const handleLogoClick =[\s\S]*?\n  \};/)![0];
+    expect(handler).toContain('event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey');
+    expect(handler).toContain('if (location === "/") resetScrollToTop((options) => window.scrollTo(options));');
+    for (const setter of ["setMobileOpen", "setSearchOpen", "setPlzOpen"]) expect(handler).toContain(`${setter}(false)`);
+    expect(handler).not.toMatch(/window\.location|location\.reload|preventDefault/);
+  });
+
   it("verwendet die abgestimmten Beschriftungen in Desktop- und Burger-Menü", () => {
     expect(primaryNavigationItems).toEqual([
       { label: "Musicals & Shows", href: "/#musicals" },
@@ -113,7 +126,7 @@ describe("Header-Hauptnavigation", () => {
   });
 
   it.each(utilityControls)("rendert %s als 36px-Goldkreis (32px unter 360px) mit schwarzem 20px-Symbol", (testId, label, icon) => {
-    const markup = renderToStaticMarkup(React.createElement(Header));
+    const markup = renderToStaticMarkup(React.createElement(Router, { ssrPath: "/", children: React.createElement(Header) }));
     const buttons = utilityButtons(markup);
     expect(buttons).toHaveLength(5);
     const button = buttons.find((item) => item.includes(`data-testid="${testId}"`));
@@ -145,19 +158,24 @@ describe("Header-Hauptnavigation", () => {
     expect(topbarSource).toContain("mobileOpen ? <X");
   });
 
-  it("belässt Headerlogik, Topbar und Burger-Menü außerhalb der freigegebenen Suchfenster bytegleich", () => {
+  it("belässt Headerlogik, Topbar und Burger-Menü außerhalb freigegebener Suchfenster und Logo-Navigation bytegleich", () => {
     // Offline-Baseline ac2363e: Nur die zwei freigegebenen Panel-Markups
-    // und ihr neuer CSS-Import werden ausgenommen, nicht State oder Handler.
+    // und ihr CSS-Import werden ausgenommen. Nutzer 20:32 erlaubt zusätzlich
+    // exakt den Logo-Link, seinen Handler und den bestehenden Scrollhelper-Import.
     const panelsStart = headerSource.indexOf("      {/* PLZ-Overlay */}");
     const panelsEnd = headerSource.indexOf("      {/* Mobile Menu */}");
     expect(panelsStart).toBeGreaterThan(0);
     expect(panelsEnd).toBeGreaterThan(panelsStart);
     const normalized = (headerSource.slice(0, panelsStart) + headerSource.slice(panelsEnd))
-      .replace('import "./Header.search.css";\n', "");
+      .replace('import "./Header.search.css";\n', "")
+      .replace('import { resetScrollToTop } from "@/lib/route-scroll";\n', "")
+      .replace(/  const handleLogoClick = \(event: React.MouseEvent<HTMLAnchorElement>\) => \{[\s\S]*?\n  \};\n\n/, "")
+      .replace('<Link href="/" onClick={handleLogoClick} className="flex items-center gap-2 group" data-testid="header-logo">', '<a href="/" className="flex items-center gap-2 group">')
+      .replace('        </Link>', '        </a>');
     expect(createHash("sha256").update(normalized).digest("hex"))
       .toBe("bf1ee43d2693537d15e02021a1b03fde75e77db8c356f7ec85c065eda0aba5b9");
 
-    const markup = renderToStaticMarkup(React.createElement(Header));
+    const markup = renderToStaticMarkup(React.createElement(Router, { ssrPath: "/", children: React.createElement(Header) }));
     expect(markup).toContain('href="/#more-musicals"');
     expect(markup).toContain('href="/news"');
     expect(markup).not.toContain("Musical, Stadt oder Kategorie suchen...");

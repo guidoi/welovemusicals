@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { getActiveMusicals, type Musical } from "@/lib/data";
 import { primaryNavigationItems } from "@/lib/header-navigation";
 import { searchByPlz, RADIUS_OPTIONS, type PlzSearchState } from "@/components/PlzSearch";
+import { resetScrollToTop } from "@/lib/route-scroll";
 import "./Header.navigation.css";
 import "./Header.search.css";
 
@@ -191,6 +192,15 @@ export default function Header() {
     }
   };
 
+  const handleLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    // Modified clicks retain their native new-tab/window behavior.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    setMobileOpen(false);
+    setSearchOpen(false);
+    setPlzOpen(false);
+    if (location === "/") resetScrollToTop((options) => window.scrollTo(options));
+  };
+
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.slice(1);
@@ -209,7 +219,7 @@ export default function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/10 bg-[#111111]">
       <div className="container flex items-center justify-between h-16 md:h-20 max-[359px]:px-3">
         {/* Logo */}
-        <a href="/" className="flex items-center gap-2 group">
+        <Link href="/" onClick={handleLogoClick} className="flex items-center gap-2 group" data-testid="header-logo">
           <span className="text-xl md:text-2xl font-extrabold tracking-[0.15em] flex items-center gap-1 uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
             <span className="text-gold">We</span>
             <Heart
@@ -220,7 +230,7 @@ export default function Header() {
             />
             <span className="text-foreground">Musicals</span>
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex shrink-0 items-center gap-3 lg:gap-6 xl:gap-8">
