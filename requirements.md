@@ -24,7 +24,7 @@ Die Titel aller zwölf Startslides erhalten auf Wunsch eine dezente halbtranspar
 
 ## Kopfbereich-Werkzeuge
 
-Menü, Standort-/Umkreissuche und Lupe verwenden einheitlich ausgefüllte Kreise im bestehenden Website-Gold mit kräftigen, nahezu schwarzen Symbolen (#111111). Keine dekorativen Ränder, Schatten oder Sprungbewegungen; Tastaturfokus bleibt sichtbar. Das gilt für Mobil und Desktop sowie die Schließen-Symbole im aktiven Zustand. Zwischen den mobilen Kreisen liegen 12px Abstand, unter 360px 8px; dort beträgt der horizontale Header-Innenabstand 12px, damit Logo und Kreise unverändert groß nebeneinander passen. Desktop-Abstände, Headerhöhe, Logo, Navigation, Such- und Standortfunktionen bleiben unverändert.
+Menü, Standort-/Umkreissuche und Lupe verwenden einheitlich ausgefüllte Kreise im bestehenden Website-Gold mit kräftigen, nahezu schwarzen Symbolen (#111111). Keine dekorativen Ränder, Schatten oder Sprungbewegungen; Tastaturfokus bleibt sichtbar. Das gilt für Mobil und Desktop sowie die Schließen-Symbole im aktiven Zustand. Geöffnete beziehungsweise aktive Bedienelemente verwenden dieselbe etwas hellere Goldfüllung; dies gilt ausdrücklich auch für das geöffnete Burger-Menü. Die Symbole bleiben nahezu schwarz. Zwischen den mobilen Kreisen liegen 12px Abstand, unter 360px 8px; dort beträgt der horizontale Header-Innenabstand 12px, damit Logo und Kreise unverändert groß nebeneinander passen. Desktop-Abstände, Headerhöhe, Logo, Navigation, Such- und Standortfunktionen bleiben unverändert.
 
 ## Zurück zur Übersicht auf Musical-Detailseiten
 

@@ -289,7 +289,7 @@ export default function Header() {
           </button>
           <button
             onClick={() => { setMobileOpen(!mobileOpen); setSearchOpen(false); setPlzOpen(false); }}
-            className={roundUtilityButtonClass}
+            className={`${roundUtilityButtonClass} ${mobileOpen ? "bg-gold-light" : ""}`}
             aria-label="Menü"
             data-testid="header-menu-control-mobile"
           >

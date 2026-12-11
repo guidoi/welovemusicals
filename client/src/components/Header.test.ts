@@ -103,9 +103,10 @@ describe("Header-Hauptnavigation", () => {
     });
   });
 
-  it("variiert offene/aktive Suche nur in der Goldfüllung und erhält die PLZ-Aktivmarkierung", () => {
+  it("variiert offene/aktive Suche und das Menü nur in der Goldfüllung und erhält die PLZ-Aktivmarkierung", () => {
     expect(topbarSource.match(/plzActive \|\| plzOpen \? "bg-gold-light" : ""/g)).toHaveLength(2);
     expect(topbarSource.match(/searchOpen \? "bg-gold-light" : ""/g)).toHaveLength(2);
+    expect(topbarSource.match(/mobileOpen \? "bg-gold-light" : ""/g)).toHaveLength(1);
     expect(topbarSource.match(/\{plzActive && \(/g)).toHaveLength(2);
     expect(topbarSource.match(/absolute -top-0\.5 -right-0\.5 w-2 h-2 rounded-full border border-gold bg-background/g)).toHaveLength(2);
   });

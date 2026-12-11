@@ -90,7 +90,8 @@ const protectedSources = [
     // nahezu schwarze 20px-Symbole mit 2.75 Strichstärke inklusive Close-X.
     // 36px bleiben Standard; unter 360px echte 32px-Kreise statt Flex-Ellipsen.
     // Header.test.ts schützt alle übrigen Bytes/Funktionen/Panels offline gegen 310ed40.
-    sha256: "9c501377df6a3ffc21dbe059fa3cde04c9f07e0f765ee99155feae39e535276e",
+    // Nutzer 11.12.2026 20:14: geöffnetes Burger-Menü mit identischem bg-gold-light wie Suche/Standort.
+    sha256: "6e2537c12fec92cbc29fa2d5b68e59c79c488864f08046cb5dfacf25545d2751",
   },
   {
     path: "client/index.html",
