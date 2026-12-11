@@ -1,3 +1,4 @@
+import aschenbroedelUpdate from "./__fixtures__/aschenbroedel-showslot-update-2026-12-11.json";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
@@ -174,13 +175,14 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     expect(otherMusicals).toHaveLength(24);
     // Nutzer 11.12.2026 08:09: nur Aschenbrödels featured-Flag für Top-Platz 3 geändert.
     const aschenbroedel = otherMusicals.find(({ id }) => id === "dreihaselnuesse")!;
-    expect(stableHash({ ...aschenbroedel, featured: false })).toBe("fc0b1bf1a74bcb78c2f6bf5a7a9ddaa03b9d99e4ec4ff01674f767d8370b72e4");
+    const aschenbroedelOriginalTour = { ...aschenbroedel, cities: [...new Set(aschenbroedelUpdate.baselineStops.map(d => d.city))], tourDates: aschenbroedelUpdate.baselineStops };
+    expect(stableHash({ ...aschenbroedelOriginalTour, featured: false })).toBe("fc0b1bf1a74bcb78c2f6bf5a7a9ddaa03b9d99e4ec4ff01674f767d8370b72e4");
     // Nutzer 11.12.2026 09:55: nur Phantom-Galerie 01–09 und Originalformat-Opt-in.
     // Alle übrigen Phantom-Felder gegen Baseline 5683d3dd zusätzlich schützen.
     const { gallery: _phantomGallery, galleryPreserveAspectRatio: _phantomPreserve, ...phantomUnchanged } =
       otherMusicals.find(({ id }) => id === "phantom-der-oper")!;
     expect(stableHash(phantomUnchanged)).toBe("8e385f004645d5e751b6c18bce2b60600cf626034e3be442e093a3d1aef758e2");
-    expect(Object.fromEntries(otherMusicals.map((musical) => [musical.id, stableHash(musical)])))
+    expect(Object.fromEntries(otherMusicals.map((musical) => [musical.id, stableHash(musical.id === "dreihaselnuesse" ? aschenbroedelOriginalTour : musical)])))
       .toEqual({
         ...fixture.baseline.otherHashes,
         // Nutzerfreigabe 04.12.2026: nur explizite Termin-/Redaktionskorrekturen;

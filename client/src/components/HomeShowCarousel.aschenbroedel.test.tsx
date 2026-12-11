@@ -95,7 +95,7 @@ describe("HomeShowCarousel: Aschenbrödel ohne Ortsunterzeile per SSR", () => {
 
     expect(JSON.stringify(show)).toBe(before);
     expect(JSON.stringify(musical)).toBe(catalogueBefore);
-    expect(show.tourDates).toHaveLength(88);
+    expect(show.tourDates).toHaveLength(86);
     expect(show.cities).toHaveLength(75);
     expect(show.headerCities).toHaveLength(13);
   });

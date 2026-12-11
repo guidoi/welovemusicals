@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getMusicalBySlug, type MusicalTourDate } from "@/lib/data";
-import fixture from "@/lib/__fixtures__/aschenbroedel-showslot-tour-2026-2028.json";
+import fixture from "@/lib/__fixtures__/aschenbroedel-showslot-update-2026-12-11.json";
 import AschenbroedelHeroCities from "./AschenbroedelHeroCities";
 
 // Vitest verwendet hier den klassischen JSX-Transform, auch für die Komponente.
@@ -28,9 +28,9 @@ const sortedStops = (dates: MusicalTourDate[]) => [...dates].sort((a, b) => stop
 // Dieselbe eingecheckte Originalquelle wie bei den bestehenden Tourdatentests;
 // der autorisierte Bereinigungsstichtag bleibt unabhängig vom heutigen Datum.
 const expectedStops = [
-  ...fixture.retainedFutureStops
-    .filter((date) => (date.endDate ?? date.startDate) >= "2026-12-04")
-    .map((date) => fixture.extensions.find((extension) => stopKey(extension.before) === stopKey(date))?.after ?? date),
+  ...fixture.baselineStops
+    .filter((date) => (date.endDate ?? date.startDate) >= "2026-12-11")
+    .map((date) => fixture.changes.find((extension) => stopKey(extension.before) === stopKey(date))?.after ?? date),
   ...fixture.newStops,
 ];
 
@@ -136,12 +136,12 @@ describe("AschenbroedelHeroCities SSR", () => {
     }
   });
 
-  it("belässt alle 88 Originaltourblöcke samt Links, die 75 Katalogstädte und die 13 bisherigen headerCities unverändert", () => {
+  it("belässt alle 86 aktuellen Tourblöcke samt Links, die 75 Katalogstädte und die 13 bisherigen headerCities unverändert", () => {
     const before = JSON.stringify(musical);
     renderCities(musical.tourDates!.map((date) => date.city));
     renderCities(musical.cities!);
 
-    expect(musical.tourDates).toHaveLength(88);
+    expect(musical.tourDates).toHaveLength(86);
     expect(sortedStops(musical.tourDates!)).toEqual(sortedStops(expectedStops));
     const expectedCities = Array.from(new Set(expectedStops.map((date) => date.city))).sort();
     expect(expectedCities).toHaveLength(75);

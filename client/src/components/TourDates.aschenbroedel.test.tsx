@@ -7,7 +7,7 @@ import TourDates from "./TourDates";
 
 beforeEach(() => {
   vi.useFakeTimers();
-  vi.setSystemTime(new Date("2026-12-04T12:00:00"));
+  vi.setSystemTime(new Date("2026-12-11T12:00:00"));
 });
 afterEach(() => vi.useRealTimers());
 
@@ -26,8 +26,8 @@ function cityBox(markup: string, city: string): string {
   return markup.slice(start, next === -1 ? undefined : next);
 }
 
-describe("Aschenbrödel: TourDates-Rendering nach freigegebener Bereinigung am 04.12.2026", () => {
-  it("rendert genau eine Box je 75 aktuellen Städten und alle 88 Blöcke chronologisch, auch bei umgekehrter Eingabe", () => {
+describe("Aschenbrödel: TourDates-Rendering nach freigegebener Bereinigung am 11.12.2026", () => {
+  it("rendert genau eine Box je 75 aktuellen Städten und alle 86 Blöcke chronologisch, auch bei umgekehrter Eingabe", () => {
     const musical = getMusicalBySlug("drei-haselnuesse-fuer-aschenbroedel")!;
     const dates = musical.tourDates!;
     const originalOrder = dates.map((date) => `${date.city}|${date.startDate}`);
@@ -44,8 +44,8 @@ describe("Aschenbrödel: TourDates-Rendering nach freigegebener Bereinigung am 0
     expect(renderedCities).toHaveLength(75);
     expect(new Set(renderedCities).size).toBe(75);
     expect(renderedCities).toEqual([...(musical.cities ?? [])].sort((a, b) => a.localeCompare(b, "de")));
-    expect(markup.match(/>Tickets sichern<\/a>/g)).toHaveLength(88);
-    expect(markup.match(/rel="noopener sponsored"/g)).toHaveLength(88);
+    expect(markup.match(/>Tickets sichern<\/a>/g)).toHaveLength(86);
+    expect(markup.match(/rel="noopener sponsored"/g)).toHaveLength(86);
     expect(markup).not.toContain("combobox");
     expect(markup).not.toContain("<button");
 
@@ -79,7 +79,7 @@ describe("Aschenbrödel: TourDates-Rendering nach freigegebener Bereinigung am 0
       />,
     );
     expect(citiesIn(markup)).toHaveLength(75);
-    expect(markup.match(/>Tickets sichern<\/a>/g)).toHaveLength(88);
+    expect(markup.match(/>Tickets sichern<\/a>/g)).toHaveLength(86);
     for (const city of ["Dresden", "Frankfurt am Main", "Ravensburg", "Zwickau", "Deggendorf",
       ...fixture.resolvedAggregates.map((aggregate) => aggregate.city)]) {
       const box = cityBox(markup, city);

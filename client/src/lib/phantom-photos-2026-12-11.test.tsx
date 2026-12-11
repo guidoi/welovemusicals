@@ -167,8 +167,17 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
     const normalizedBlock = block
       .replace(/\n    galleryPreserveAspectRatio: true,(?=\n    gallery:)/, "")
       .replace(/\n    gallery: \[[\s\S]*?\n    \],/, "\n    gallery: [/* autorisierte Phantom-Galerie */],");
-    expect(sha256(dataSource.slice(0, start) + normalizedBlock + dataSource.slice(end)))
-      .toBe("df453d252d869a2abee5cdedb4eb2451fb9fffac35c8f9005b0244aea64ed8bb");
+    const normalizedPhantom = dataSource.slice(0, start) + normalizedBlock + dataSource.slice(end);
+    // Nutzer 11.12.: nur die zwei 3HN-Tourfelder; deren Werte separat exakt geprüft.
+    const aschStart = normalizedPhantom.indexOf('\n  {\n    id: "dreihaselnuesse",');
+    const aschEnd = normalizedPhantom.indexOf('\n  {\n    id:', aschStart + 1);
+    expect(aschStart).toBeGreaterThan(0);
+    expect(aschEnd).toBeGreaterThan(aschStart);
+    const aschBlock = normalizedPhantom.slice(aschStart, aschEnd)
+      .replace(/    cities: \[[^\n]*\],/, '    cities: [/* autorisierter Tourabgleich 11.12.2026 */],')
+      .replace(/    tourDates: \[[\s\S]*?\n    \],/, '    tourDates: [/* autorisierter Tourabgleich 11.12.2026 */],');
+    expect(sha256(normalizedPhantom.slice(0, aschStart) + aschBlock + normalizedPhantom.slice(aschEnd)))
+      .toBe("44750eda258825db5a7f4b722f9046ba5768b28221a5ad99db7df75a1379be89");
   });
 
   it("begrenzt den 62%/27%-Crop auf aktive und retained Home-Fotos und erhält 5000 ms sowie die Top-Reihenfolge", () => {
