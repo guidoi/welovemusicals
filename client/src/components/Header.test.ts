@@ -51,14 +51,15 @@ describe("Header-Hauptnavigation", () => {
     expect(mobile).not.toContain("lg:text-lg");
   });
 
-  it("bezeichnet die Geo-Suche als Musicals und Shows in der Nähe", () => {
+  it("fasst die Geo-Suche ohne erklärende zweite Zeile zusammen", () => {
     const headerSource = readFileSync(
       "client/src/components/Header.tsx",
       "utf8",
     );
 
-    expect(headerSource).toContain("Musicals &amp; Shows in deiner Nähe");
-    expect(headerSource).toContain("PLZ eingeben oder Standort verwenden");
+    expect(headerSource).toContain("Musicals in deiner Nähe");
+    expect(headerSource).not.toContain("PLZ eingeben oder Standort verwenden");
+    expect(headerSource).toContain('placeholder="Postleitzahl"');
     expect(headerSource).not.toContain("5-stellig DE · 4-stellig AT/CH");
   });
 
@@ -68,11 +69,11 @@ describe("Header-Hauptnavigation", () => {
       "utf8",
     );
 
-    expect(headerSource).toContain('text-base font-semibold text-foreground md:text-sm');
-    expect(headerSource).toContain('py-3.5 pl-12 pr-11 text-base');
-    expect(headerSource).toContain("Meinen Standort verwenden");
-    expect(headerSource).toContain('className="mb-5 flex w-full items-center justify-center gap-2');
-    expect(headerSource).toContain('min-h-10 rounded-sm border px-3 text-sm');
+    expect(headerSource).toContain('className="header-panel-title"');
+    expect(headerSource).toContain('className="header-panel-input"');
+    expect(headerSource).toContain("Standort verwenden");
+    expect(headerSource).toContain('className="header-panel-location"');
+    expect(headerSource).toContain('header-panel-radius-option');
     expect(headerSource).toContain("Finden");
   });
 
@@ -144,21 +145,17 @@ describe("Header-Hauptnavigation", () => {
     expect(topbarSource).toContain("mobileOpen ? <X");
   });
 
-  it("belässt Funktionen, Panelinhalte und übrige Headerbytes unverändert gegenüber 310ed40", () => {
-    // Offline-Hash von git show 310ed40:client/src/components/Header.tsx.
-    // Nur die gemeinsame Buttonklasse sowie die Klassen/Symbolstärke der fünf
-    // Topbarbuttons werden normalisiert, nicht Handler, Bedingungen oder Panels.
-    const normalizedTopbar = topbarSource.replace("md:hidden flex shrink-0 items-center gap-2 min-[360px]:gap-3", "md:hidden flex items-center gap-1").replace(/<button\n[\s\S]*?<\/button>/g, (button) => button
-      .replace(/^([ \t]*)className=.*$/m, '$1className="/* freigegebener Buttonstil */"')
-      .replace(/<(?:MapPin|Search|X|Menu)\b[^>]*?\/>/g, (icon) => icon
-        .replace(/className="[^"]*"/, 'className="/* freigegebene Symbolgröße */"')
-        .replace(/ strokeWidth=\{2\.75\}/, "")));
-    const normalized = headerSource
-      .replace(topbarSource, normalizedTopbar)
-      .replace("h-16 md:h-20 max-[359px]:px-3", "h-16 md:h-20")
-      .replace(/(const roundUtilityButtonClass =\n\s*)"[^"\n]*";/, '$1"/* freigegebener Buttonstil */";');
+  it("belässt Headerlogik, Topbar und Burger-Menü außerhalb der freigegebenen Suchfenster bytegleich", () => {
+    // Offline-Baseline ac2363e: Nur die zwei freigegebenen Panel-Markups
+    // und ihr neuer CSS-Import werden ausgenommen, nicht State oder Handler.
+    const panelsStart = headerSource.indexOf("      {/* PLZ-Overlay */}");
+    const panelsEnd = headerSource.indexOf("      {/* Mobile Menu */}");
+    expect(panelsStart).toBeGreaterThan(0);
+    expect(panelsEnd).toBeGreaterThan(panelsStart);
+    const normalized = (headerSource.slice(0, panelsStart) + headerSource.slice(panelsEnd))
+      .replace('import "./Header.search.css";\n', "");
     expect(createHash("sha256").update(normalized).digest("hex"))
-      .toBe("b55e2ea9b81216aa492ab23b346e901ef4766aa9b723a123928622099d200bed");
+      .toBe("bf1ee43d2693537d15e02021a1b03fde75e77db8c356f7ec85c065eda0aba5b9");
 
     const markup = renderToStaticMarkup(React.createElement(Header));
     expect(markup).toContain('href="/#more-musicals"');

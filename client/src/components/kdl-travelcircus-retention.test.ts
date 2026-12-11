@@ -89,9 +89,10 @@ const protectedSources = [
     // Nutzer 11.12.2026: fünf goldgefüllte Topbar-Kreise ohne Zierrand/Schatten,
     // nahezu schwarze 20px-Symbole mit 2.75 Strichstärke inklusive Close-X.
     // 36px bleiben Standard; unter 360px echte 32px-Kreise statt Flex-Ellipsen.
-    // Header.test.ts schützt alle übrigen Bytes/Funktionen/Panels offline gegen 310ed40.
+    // Header.test.ts schützt alle übrigen Headerbytes außerhalb der freigegebenen Suchfenster offline gegen ac2363e.
     // Nutzer 11.12.2026 20:14: geöffnetes Burger-Menü mit identischem bg-gold-light wie Suche/Standort.
-    sha256: "6e2537c12fec92cbc29fa2d5b68e59c79c488864f08046cb5dfacf25545d2751",
+    // Nutzer 20:22/20:24: nur Such-/Standortfenster neu gestalten und Texte kürzen; Handler bleiben erhalten.
+    sha256: "814c37da8072481f755cd2468c96a3d18188fa7fef2062bf10e32c7135ac4439",
   },
   {
     path: "client/index.html",

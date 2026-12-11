@@ -20,10 +20,16 @@ Ein Inline-Span innerhalb der bestehenden H1 erhält ausschließlich unter `data
 
 ## Kopfbereich-Icons und reduzierte Startslide-Beschriftung
 
-Die fünf Werkzeugbuttons (zwei Desktop, drei Mobil) teilen eine gemeinsame Klasse: ausgefülltes Website-Gold, dunkle Symbole #111111, 20px und Strichstärke2.75. Keine dekorativen Ränder oder Schatten; Fokusmarkierung bleibt. Kreisdurchmesser36px, nur unter360px32px und nicht schrumpfbar, damit sehr schmale Mobilansichten keine Ellipsen erzeugen. Öffnungszustände bleiben leicht heller; Such-/Standort-Panels und ihre Logik werden nicht geändert.
+Die fünf Werkzeugbuttons (zwei Desktop, drei Mobil) teilen eine gemeinsame Klasse: ausgefülltes Website-Gold, dunkle Symbole #111111, 20px und Strichstärke2.75. Keine dekorativen Ränder oder Schatten; Fokusmarkierung bleibt. Kreisdurchmesser36px, nur unter360px32px und nicht schrumpfbar, damit sehr schmale Mobilansichten keine Ellipsen erzeugen. Öffnungszustände bleiben leicht heller. Die Logik der Such-/Standort-Panels bleibt erhalten; deren Gestaltung wird gemäß dem folgenden Abschnitt modernisiert.
 
 HomeShowCarousel zeigt unter der bestehenden Titelhinterlegung keine Orts-/Theater-Unterzeile mehr. Der zuvor dafür verwendete AschenbroedelHeroCities-Zweig ist nur aus dem Startslider entfernt; dieselbe Komponente bleibt unverändert für die Detailseite erhalten. Fotos, Crops, Höhen, Außenabstände, zwölf Shows, 5000ms, Pfeile und die vorhandenen Erlebniswelteinstiege bleiben unverändert.
 
 Mobile Iconreihe: gap12px ab360px, sonst8px; shrink-0 hält die Kreise unverformt. Unter360px reduziert sich nur der horizontale Headercontainer-Innenabstand auf12px. Logo-/Symbolgrößen, Desktopabstände und Headerhöhe bleiben gleich.
 
 MusicalDetail: Der bestehende interne Floating-Back-Link erhält ausschließlich den weißen transparenten Sliderpfeil-Stil mit ChevronLeft (44/56px-Kreis,24/32px-Symbol), gleicher Hover-/Fokuslogik und ohne schwarze Fläche/Blur/Schatten. Keine Änderung an Routing, Hero, Fotos, Daten oder Ticketlinks.
+
+## Such- und Standortfenster
+
+Header.tsx behält sämtliche Such-/PLZ-Zustände und Handler. Eine eigene Header.search.css kapselt die Präsentation unter .header-search-panel: warmer dunkler Fond, gefüllte Eingabeflächen, gerundete Buttons, klare weiße Texte und Gold für Aktion, Auswahl und Fokus. Mobil steht das Fenster mit kleinem Seitenabstand unter dem unveränderten Header, ab 768px als rechts ausgerichtete Fläche mit maximal 640px Breite. Die Fensterhöhe ist auf den sichtbaren Viewport begrenzt, längere Ergebnislisten scrollen intern. Keine globalen Farb-, Hero- oder Layoutregeln werden überschrieben.
+
+Die Umkreisüberschrift und Eingabe werden auf „Musicals in deiner Nähe“ und „Postleitzahl“ reduziert; die Erklärungssubline entfällt. Die kurze Alternative lautet „Standort verwenden“. Die Lupe erhält „Musical finden“, eine klar beschriftete Eingabe und einen sichtbaren Schließenbutton. Tastaturfokus, Schließen mit Escape, gegenseitiger Fensterausschluss, Umkreisoptionen und Ergebnisrouting bleiben erhalten. Ausschließlich Präsentation und zugängliche Beschriftungen ändern sich.

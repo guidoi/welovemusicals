@@ -11,6 +11,7 @@ import { getActiveMusicals, type Musical } from "@/lib/data";
 import { primaryNavigationItems } from "@/lib/header-navigation";
 import { searchByPlz, RADIUS_OPTIONS, type PlzSearchState } from "@/components/PlzSearch";
 import "./Header.navigation.css";
+import "./Header.search.css";
 
 // Globaler PLZ-State – wird von Home.tsx über Context oder Props gesteuert.
 // Da Header keinen direkten Zugriff auf Home-State hat, verwenden wir ein
@@ -306,29 +307,31 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="absolute left-0 right-0 bg-background/98 backdrop-blur-xl border-b border-gold/20 shadow-2xl"
+            className="header-search-panel"
+            data-testid="header-location-panel"
+            role="region"
+            aria-labelledby="header-location-title"
           >
-            <div className="container py-6 md:py-5">
+            <div className="header-panel-inner">
               {/* Header */}
-              <div className="flex items-center gap-3 mb-5 md:mb-4">
-                <MapPin className="h-6 w-6 shrink-0 text-gold md:h-5 md:w-5" />
+              <div className="header-panel-heading">
+                <MapPin className="header-panel-heading-icon" aria-hidden="true" />
                 <div>
-                  <p className="text-base font-semibold text-foreground md:text-sm">Musicals &amp; Shows in deiner Nähe</p>
-                  <p className="text-sm text-muted-foreground md:text-xs">PLZ eingeben oder Standort verwenden</p>
+                  <h2 id="header-location-title" className="header-panel-title">Musicals in deiner Nähe</h2>
                 </div>
                 <button
                   onClick={() => setPlzOpen(false)}
-                  className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white/5 hover:text-gold md:h-auto md:w-auto"
+                  className="header-panel-close"
                   aria-label="Umkreissuche schließen"
                 >
-                  <X className="h-5 w-5 md:h-4 md:w-4" />
+                  <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
               {/* Input Row */}
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 md:mb-3 md:flex">
-                <div className="relative flex-1">
-                  <MapPin className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gold/50 md:h-4 md:w-4" />
+              <div className="header-panel-form">
+                <div className="header-panel-input-wrap">
+                  <MapPin className="header-panel-input-icon" aria-hidden="true" />
                   <input
                     ref={plzInputRef}
                     type="text"
@@ -340,13 +343,16 @@ export default function Header() {
                       setPlzError(null);
                     }}
                     onKeyDown={(e) => { if (e.key === "Enter") handlePlzSearch(); }}
-                    placeholder="z.B. 20095 (Hamburg), 1010 (Wien), 8001 (Zürich)…"
-                    className="w-full rounded-sm border border-gold/20 bg-white/5 py-3.5 pl-12 pr-11 text-base text-foreground placeholder:text-muted-foreground/50 focus:border-gold/50 focus:outline-none md:py-3 md:pl-11 md:pr-10 md:text-sm"
+                    placeholder="Postleitzahl"
+                    aria-label="Postleitzahl"
+                    autoComplete="postal-code"
+                    className="header-panel-input"
                   />
                   {plzInput && (
                     <button
                       onClick={() => { setPlzInput(""); setPlzError(null); }}
-                      className="absolute right-3 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white/5 hover:text-gold"
+                      className="header-panel-input-clear"
+                      aria-label="Postleitzahl löschen"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -355,40 +361,31 @@ export default function Header() {
                 <button
                   onClick={handlePlzSearch}
                   disabled={plzLoading || plzInput.length < 4}
-                  className="flex items-center gap-2 rounded-sm bg-gold px-4 py-3.5 text-sm font-semibold text-background transition-all hover:bg-gold-light disabled:opacity-40 md:px-5 md:py-3"
+                  className="header-panel-submit"
                 >
                   {plzLoading ? <Loader2 className="h-5 w-5 animate-spin md:h-4 md:w-4" /> : <Search className="h-5 w-5 md:h-4 md:w-4" />}
                   <span>Finden</span>
-                </button>
-                <button
-                  onClick={handleGeolocate}
-                  disabled={plzLoading}
-                  title="Meinen Standort verwenden"
-                  className="hidden rounded-sm border border-gold/20 bg-white/5 px-3 py-3 text-sm text-gold/70 transition-all hover:border-gold/40 hover:text-gold disabled:opacity-40 md:block"
-                >
-                  <Navigation className="w-4 h-4" />
                 </button>
               </div>
 
               <button
                 onClick={handleGeolocate}
                 disabled={plzLoading}
-                className="mb-5 flex w-full items-center justify-center gap-2 rounded-sm border border-gold/30 bg-white/5 py-3 text-sm font-semibold text-gold transition-colors hover:border-gold/60 hover:bg-gold/10 disabled:opacity-40 md:hidden"
+                className="header-panel-location"
               >
                 <Navigation className="h-5 w-5" />
-                Meinen Standort verwenden
+                Standort verwenden
               </button>
 
               {/* Radius-Chips */}
-              <div className="mb-4 flex flex-wrap gap-2 md:mb-3 md:gap-1.5">
-                <span className="mr-1 self-center text-sm text-muted-foreground/90 md:text-xs">Umkreis:</span>
+              <div className="header-panel-radius">
+                <span className="header-panel-label">Umkreis</span>
                 {RADIUS_OPTIONS.map((r) => (
                   <button
                     key={r}
                     onClick={() => setPlzRadius(r)}
-                    className={`min-h-10 rounded-sm border px-3 text-sm transition-all md:min-h-0 md:px-2.5 md:py-1 md:text-xs ${plzRadius === r
-                      ? "border-gold/70 bg-gold/20 text-gold"
-                      : "border-white/28 bg-transparent text-cream/65"}`}
+                    aria-pressed={plzRadius === r}
+                    className={`header-panel-radius-option ${plzRadius === r ? "is-selected" : ""}`}
                   >
                     {r} km
                   </button>
@@ -396,16 +393,17 @@ export default function Header() {
               </div>
 
               {/* Error */}
-              {plzError && <p className="mb-3 text-sm text-red-400 md:mb-2 md:text-xs">{plzError}</p>}
+              {plzError && <p className="header-panel-error" role="alert">{plzError}</p>}
 
               {/* Aktive Suche anzeigen */}
               {plzActive && plzLabel && (
-                <div className="flex items-center gap-2 rounded-sm border border-gold/15 bg-gold/5 px-3 py-3 text-sm text-gold/80 md:py-2 md:text-xs">
+                <div className="header-panel-active">
                   <MapPin className="h-4 w-4 shrink-0 md:h-3 md:w-3" />
                   <span>Aktiv: {plzLabel}</span>
                   <button
                     onClick={handlePlzClear}
-                    className="ml-auto text-muted-foreground hover:text-gold transition-colors"
+                    className="header-panel-reset"
+                    aria-label="Umkreissuche zurücksetzen"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -424,24 +422,40 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="absolute left-0 right-0 bg-background/98 backdrop-blur-xl border-b border-gold/20 shadow-2xl"
+            className="header-search-panel"
+            data-testid="header-search-panel"
+            role="region"
+            aria-labelledby="header-search-title"
           >
-            <div className="container py-4">
+            <div className="header-panel-inner">
+              <div className="header-panel-heading">
+                <Search className="header-panel-heading-icon" aria-hidden="true" />
+                <h2 id="header-search-title" className="header-panel-title">Musical finden</h2>
+                <button
+                  onClick={() => setSearchOpen(false)}
+                  className="header-panel-close"
+                  aria-label="Suche schließen"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
               {/* Search Input */}
-              <div className="relative flex items-center">
-                <Search className="absolute left-4 w-5 h-5 text-gold/60 pointer-events-none" />
+              <div className="header-panel-input-wrap">
+                <Search className="header-panel-input-icon" aria-hidden="true" />
                 <input
                   ref={searchInputRef}
                   type="search"
                   value={searchQuery}
                   onChange={(e) => handleSearch(e.target.value)}
-                  placeholder="Musical, Stadt oder Kategorie suchen..."
-                  className="w-full pl-12 pr-12 py-3 bg-white/5 border border-gold/20 rounded-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-gold/50 text-base"
+                  placeholder="Musical oder Stadt"
+                  aria-label="Musical suchen"
+                  className="header-panel-input"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => { setSearchQuery(""); setSearchResults([]); searchInputRef.current?.focus(); }}
-                    className="absolute right-4 text-muted-foreground hover:text-gold transition-colors"
+                    className="header-panel-input-clear"
+                    aria-label="Suchbegriff löschen"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -455,26 +469,26 @@ export default function Header() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 pb-2"
+                    className="header-panel-results"
                   >
                     {searchResults.map((musical) => (
                       <button
                         key={musical.id}
                         onClick={() => handleResultClick(musical)}
-                        className="flex items-center gap-3 p-3 rounded-sm bg-white/5 hover:bg-gold/10 border border-transparent hover:border-gold/20 transition-all text-left group"
+                        className="header-panel-result"
                       >
-                        <div className="w-12 h-12 rounded-sm overflow-hidden flex-shrink-0 bg-muted">
+                        <div className="header-panel-result-image">
                           <img
                             src={musical.image}
                             alt={musical.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-semibold text-sm text-foreground group-hover:text-gold transition-colors truncate">
+                          <p className="header-panel-result-title">
                             {musical.title}
                           </p>
-                          <p className="text-xs text-muted-foreground truncate">
+                          <p className="header-panel-result-meta">
                             {musical.city || (musical.cities && musical.cities.slice(0, 2).join(", ")) || (musical.tourDates && musical.tourDates[0]?.city) || ""}
                           </p>
                         </div>
@@ -486,7 +500,7 @@ export default function Header() {
                   <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="mt-3 text-sm text-muted-foreground py-2"
+                    className="header-panel-empty"
                   >
                     Keine Musicals für „{searchQuery}" gefunden.
                   </motion.p>
