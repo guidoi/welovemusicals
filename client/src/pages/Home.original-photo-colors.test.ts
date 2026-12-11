@@ -21,10 +21,9 @@ describe("Show-Fotos und Farbverläufe im Startseiten-Slider", () => {
     expect(carousel).toContain("musical-hero-overlay");
     // Nur Text bekommt Lesbarkeitsschatten; das Foto wird weder gefiltert noch abgedunkelt.
     const heading = carousel.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
-    expect(heading).toContain('style={{ color: "#FFFFFF", ...(useTextShadow ? { textShadow:');
-    expect(carousel).toContain('const useTextShadow = musical?.id !== "koenig-der-loewen" && musical?.id !== "der-kleine-lord";');
+    expect(heading).toContain('style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.75)" }}');
     const locations = carousel.match(/<div data-testid="home-show-locations"[\s\S]*?<\/div>/)?.[0] ?? "";
-    expect(locations).toContain("style={useTextShadow ?");
+    expect(locations).toContain('style={{ textShadow: "0 1px 3px rgba(0, 0, 0, 0.9)" }}');
     expect(carousel.replace(heading, "").replace(locations, "")).not.toContain("textShadow:");
     expect(carousel).not.toContain("drop-shadow(");
   });

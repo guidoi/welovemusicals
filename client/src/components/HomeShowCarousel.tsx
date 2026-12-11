@@ -49,7 +49,6 @@ export default function HomeShowCarousel({ musicals }: HomeShowCarouselProps) {
   const photo = musical ? getHomeShowPhoto(musical) : undefined;
   const originalSource = photo?.src || "";
   const objectPosition = musical?.id === "koenig-der-loewen" ? "100% top" : undefined;
-  const useTextShadow = musical?.id !== "koenig-der-loewen" && musical?.id !== "der-kleine-lord";
   const next = slides[getHomeShowSlideIndex(activeIndex + 1, slides.length)];
   const nextPhotoSource = next ? getHomeShowPhoto(next).src : "";
   const originalKey = `${musical?.id}:${originalSource}`;
@@ -245,12 +244,12 @@ export default function HomeShowCarousel({ musicals }: HomeShowCarouselProps) {
           <h1
             id={headingId}
             className="font-display text-3xl md:text-[clamp(3.5rem,5.2vw,6.5rem)] font-bold text-white mb-2 leading-[1.05]"
-            style={{ color: "#FFFFFF", ...(useTextShadow ? { textShadow: "0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.75)" } : {}) }}
+            style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.75)" }}
           >
             {musical.title}
           </h1>
           {locations.length > 0 && (
-            <div data-testid="home-show-locations" className="flex items-center gap-2 text-white/90" style={useTextShadow ? { textShadow: "0 1px 3px rgba(0, 0, 0, 0.9)" } : undefined}>
+            <div data-testid="home-show-locations" className="flex items-center gap-2 text-white/90" style={{ textShadow: "0 1px 3px rgba(0, 0, 0, 0.9)" }}>
               <MapPin className="w-4 h-4 shrink-0 text-current" aria-hidden="true" />
               <span>{locations.map((location, locationIndex) => (
                 <React.Fragment key={location}>
