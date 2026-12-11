@@ -34,6 +34,7 @@ import MusicalCard from "@/components/MusicalCard";
 import MusicalKeyVisual from "@/components/MusicalKeyVisual";
 import { getCityTicketSelection } from "@/lib/city-ticket-links";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
+import AschenbroedelHeroCities from "@/components/AschenbroedelHeroCities";
 import MusicalQuotes from "@/components/MusicalQuotes";
 import MusicalGallery from "@/components/MusicalGallery";
 import NewsTeaserSection from "@/components/NewsTeaserSection";
@@ -351,7 +352,9 @@ export default function MusicalDetail() {
 
             <div className="flex items-center gap-2 text-cream/70">
               <MapPin className="w-4 h-4 shrink-0 text-gold" />
-              {musical.id === "der-kleine-lord" && musical.headerCities && musical.cities && musical.headerCities.length < musical.cities.length ? (
+              {musical.id === "dreihaselnuesse" ? (
+                <AschenbroedelHeroCities cities={musical.tourDates?.length ? musical.tourDates.map(({ city }) => city) : musical.cities ?? []} />
+              ) : musical.id === "der-kleine-lord" && musical.headerCities && musical.cities && musical.headerCities.length < musical.cities.length ? (
                 <span>
                   {musical.headerCities.map((city, index) => (
                     <span key={city}>
