@@ -10,21 +10,19 @@ vi.mock("wouter", () => ({
 }));
 
 const musical = getMusicalBySlug("drei-haselnuesse-fuer-aschenbroedel")!;
-const preferredCities = ["Berlin", "Wien", "Hamburg", "München"];
 const renderShow = (show: Musical) => renderToStaticMarkup(<HomeShowCarousel musicals={[show]} />);
 const escaped = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 const text = (markup: string) => markup.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 
-function locationsIn(markup: string): string {
-  const match = markup.match(/<div\b[^>]*data-testid="home-show-locations"[^>]*>([\s\S]*?)<\/div>/);
-  expect(match, "Ortszeile des aktiven Home-Headers").not.toBeNull();
-  return match![1];
-}
-
-function spanText(markup: string, testId: string): string {
-  const match = markup.match(new RegExp(`<span\\b[^>]*data-testid="${testId}"[^>]*>([\\s\\S]*?)<\\/span>`));
-  expect(match, testId).not.toBeNull();
-  return text(match![1]);
+function expectNoLocationSubline(markup: string, title: string): void {
+  expect(markup).not.toContain('data-testid="home-show-locations"');
+  expect(markup).not.toContain('data-testid="aschenbroedel-hero-cities"');
+  expect(markup).not.toContain('data-testid="hero-featured-cities"');
+  expect(markup).not.toContain('data-testid="hero-city-count"');
+  expect(markup).not.toContain("lucide-map-pin");
+  const slideCopy = markup.match(/<div\b[^>]*aria-roledescription="Folie"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  expect(slideCopy, "Aktiver Home-Slide behält ausschließlich seinen Titel").toBeDefined();
+  expect(text(slideCopy!)).toBe(escaped(title));
 }
 
 function freezeDeep(value: unknown): void {
@@ -33,27 +31,20 @@ function freezeDeep(value: unknown): void {
   Object.freeze(value);
 }
 
-describe("HomeShowCarousel: kompakte Aschenbrödel-Ortszeile per SSR", () => {
-  it("zeigt auf Mobil und Desktop nur die vier größten Städte und 71 weitere statt der alten 13er-Liste", () => {
+describe("HomeShowCarousel: Aschenbrödel ohne Ortsunterzeile per SSR", () => {
+  it("zeigt auf Mobil und Desktop nur den Titel statt der vier Städte, weiterer Städte oder der alten 13er-Liste", () => {
     const markup = renderShow(musical);
-    const locations = locationsIn(markup);
 
-    expect(spanText(locations, "hero-featured-cities")).toBe("Berlin, Wien, Hamburg, München");
-    expect(spanText(locations, "hero-city-count")).toBe("und 71 weitere Städte");
-    expect(locations).not.toContain("gesamt");
-    expect(locations).not.toMatch(/·\s*75/);
-    expect(markup.match(/data-testid="home-show-locations"/g)).toHaveLength(1);
-    expect(locations.match(/data-testid="aschenbroedel-hero-cities"/g)).toHaveLength(1);
-    expect(locations.match(/data-testid="hero-featured-cities"/g)).toHaveLength(1);
-    expect(locations.match(/data-testid="hero-city-count"/g)).toHaveLength(1);
-    expect(locations).not.toMatch(/(?:^|[\s"])(?:[\w-]+:)*hidden(?:[\s"]|$)/);
-    for (const city of musical.headerCities!.filter((city) => !preferredCities.includes(city))) {
-      expect(text(locations), `Kein alter zusätzlicher Header-Ort: ${city}`).not.toContain(city);
+    expectNoLocationSubline(markup, musical.title);
+    expect(markup).not.toContain("Berlin, Wien, Hamburg, München");
+    expect(markup).not.toContain("und 71 weitere Städte");
+    expect(markup).not.toContain("weitere Tourneestädte");
+    for (const city of musical.headerCities!) {
+      expect(text(markup), `Kein alter zusätzlicher Header-Ort: ${city}`).not.toContain(city);
     }
-    expect(locations).not.toContain("weitere Tourneestädte");
   });
 
-  it("verwendet vorrangig die Tourtermine und zählt wiederholte Städte nur einmal", () => {
+  it("rendert auch bei mehrfach vorkommenden Tourstädten keine Städteauswahl oder Zählung", () => {
     const cities = ["München", "Köln", "Berlin", "Wien", "Berlin", "Hamburg", "Köln", "Dresden", "Wien"];
     const show: Musical = {
       ...musical,
@@ -61,14 +52,13 @@ describe("HomeShowCarousel: kompakte Aschenbrödel-Ortszeile per SSR", () => {
       headerCities: ["Bonn"],
       tourDates: cities.map((city) => ({ ...musical.tourDates![0], city })),
     };
-    const locations = locationsIn(renderShow(show));
+    const markup = renderShow(show);
 
-    expect(spanText(locations, "hero-featured-cities")).toBe("Berlin, Wien, Hamburg, München");
-    expect(spanText(locations, "hero-city-count")).toBe("und 2 weitere Städte");
-    expect(text(locations)).not.toMatch(/Bonn|Graz|9 Städte|75 Städte/);
+    expectNoLocationSubline(markup, show.title);
+    expect(text(markup)).not.toMatch(/Berlin|Wien|Hamburg|München|Köln|Dresden|Bonn|Graz|weitere Städte|9 Städte|75 Städte/);
   });
 
-  it("fällt bei fehlenden oder leeren Tourterminen auf cities zurück und ignoriert headerCities", () => {
+  it("zeigt auch bei fehlenden oder leeren Tourterminen weder cities noch headerCities", () => {
     for (const tourDates of [undefined, []]) {
       const show: Musical = {
         ...musical,
@@ -76,21 +66,19 @@ describe("HomeShowCarousel: kompakte Aschenbrödel-Ortszeile per SSR", () => {
         cities: ["Bonn", "Hamburg", "Wien", "Berlin", "München", "Bonn"],
         headerCities: ["Dresden", "Leipzig"],
       };
-      const locations = locationsIn(renderShow(show));
+      const markup = renderShow(show);
 
-      expect(spanText(locations, "hero-featured-cities")).toBe("Berlin, Wien, Hamburg, München");
-      expect(spanText(locations, "hero-city-count")).toBe("und 1 weitere Stadt");
-      expect(text(locations)).not.toMatch(/Dresden|Leipzig|75 Städte/);
+      expectNoLocationSubline(markup, show.title);
+      expect(text(markup)).not.toMatch(/Bonn|Hamburg|Wien|Berlin|München|Dresden|Leipzig|75 Städte/);
     }
   });
 
-  it("behält bei ein bis vier Städten den Count-Span mit leerem Inhalt ohne Resttext bei", () => {
-    for (const cities of [["Berlin"], ["Berlin", "Wien"], ["Berlin", "Wien", "Hamburg"], preferredCities]) {
-      const locations = locationsIn(renderShow({ ...musical, tourDates: [], cities }));
+  it("rendert bei ein bis vier Städten weder Ortszeile noch leeren Count-Span", () => {
+    for (const cities of [["Berlin"], ["Berlin", "Wien"], ["Berlin", "Wien", "Hamburg"], ["Berlin", "Wien", "Hamburg", "München"]]) {
+      const markup = renderShow({ ...musical, tourDates: [], cities });
 
-      expect(spanText(locations, "hero-featured-cities")).toBe(cities.join(", "));
-      expect(spanText(locations, "hero-city-count")).toBe("");
-      expect(text(locations)).not.toMatch(/weitere|gesamt|·\s*75/);
+      expectNoLocationSubline(markup, musical.title);
+      expect(text(markup)).not.toMatch(/Berlin|Wien|Hamburg|München|weitere|gesamt|·\s*75/);
     }
   });
 
@@ -102,8 +90,8 @@ describe("HomeShowCarousel: kompakte Aschenbrödel-Ortszeile per SSR", () => {
     const before = JSON.stringify(show);
     freezeDeep(show);
 
-    renderShow(show);
-    renderShow({ ...show, tourDates: [] });
+    expectNoLocationSubline(renderShow(show), show.title);
+    expectNoLocationSubline(renderShow({ ...show, tourDates: [] }), show.title);
 
     expect(JSON.stringify(show)).toBe(before);
     expect(JSON.stringify(musical)).toBe(catalogueBefore);
@@ -129,17 +117,18 @@ describe("HomeShowCarousel: kompakte Aschenbrödel-Ortszeile per SSR", () => {
     expect(markup.match(/<img\b/g)).toHaveLength(1);
     expect(markup.match(/<a\b/g)).toHaveLength(1);
     expect(markup).not.toContain(escaped(musical.homepageArtworkImage!));
+    expectNoLocationSubline(markup, musical.title);
   });
 
-  it("belässt WBT bei beiden Städten samt Venues, Foto und Link ohne Aschenbrödel-Kurzfassung", () => {
+  it("bewahrt bei WBT Foto, Titel, Link und Daten, zeigt aber keine Städte oder Venues", () => {
     const wbt = getMusicalBySlug("weihnachten-mit-bibi-tina")!;
     const before = JSON.stringify(wbt);
     const markup = renderShow(wbt);
     const photo = getHomeShowPhoto(wbt);
 
-    expect(text(locationsIn(markup))).toBe("Berlin (Stage Theater des Westens) &amp; Hamburg (Stage Operettenhaus)");
-    expect(markup).not.toContain('data-testid="aschenbroedel-hero-cities"');
-    expect(markup).not.toContain('data-testid="hero-city-count"');
+    expectNoLocationSubline(markup, wbt.title);
+    expect(markup).not.toContain("Berlin (Stage Theater des Westens)");
+    expect(markup).not.toContain("Hamburg (Stage Operettenhaus)");
     expect(markup).not.toContain("Städte gesamt");
     expect(markup).toContain(`src="${escaped(photo.src)}"`);
     expect(markup).toContain(`alt="${escaped(photo.alt)}"`);

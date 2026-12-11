@@ -85,7 +85,11 @@ const protectedSources = [
     // mobile Navigation, Links, Hoverfarben, Suche und Fixheader-Geometrie unverändert.
     // Responsive 12/24/32px-Abstände verhindern Zusammendrücken bei schmalem Desktop.
     // Kein Zeilenumbruch; zusätzlicher Desktop-Ticketbutton erst ab 1024px, mobile CTA unverändert.
-    sha256: "f30f638b69a2c29c3d5135bfa8654399a1252aa94f73afa9773c2fa1e0dc0a80",
+    // Nutzer 11.12.2026: fünf goldgefüllte Topbar-Kreise ohne Zierrand/Schatten,
+    // nahezu schwarze 20px-Symbole mit 2.75 Strichstärke inklusive Close-X.
+    // 36px bleiben Standard; unter 360px echte 32px-Kreise statt Flex-Ellipsen.
+    // Header.test.ts schützt alle übrigen Bytes/Funktionen/Panels offline gegen 310ed40.
+    sha256: "d38468f8ffb512470e0436f723d527067155e6013b8d82ead146ed3b965e73f6",
   },
   {
     path: "client/index.html",

@@ -1,14 +1,12 @@
 import React, { useEffect, useId, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
-import AschenbroedelHeroCities from "@/components/AschenbroedelHeroCities";
 import type { Musical } from "@/lib/data";
 import type { ExperienceCategoryId } from "@/lib/experience-categories";
 import { getMusicalVisualThemeStyle } from "@/lib/musical-visual-theme";
 import {
   canRotateHomeShows,
   getHomeShowFallbackImage,
-  getHomeShowLocations,
   getHomeShowPhoto,
   getHomeShowSlideIndex,
   getHomeShowSlides,
@@ -122,7 +120,6 @@ export default function HomeShowCarousel({ musicals }: HomeShowCarouselProps) {
 
   if (!musical) return null;
 
-  const locations = getHomeShowLocations(musical);
   const retainPreviousPhoto = imagePending && loadedPhoto && loadedPhoto.key !== imageKey;
   const arrowTone = musical.id === "koenig-der-loewen"
     ? "border-black/40 text-black hover:border-black/70 hover:bg-black/10"
@@ -251,19 +248,7 @@ export default function HomeShowCarousel({ musicals }: HomeShowCarouselProps) {
           >
             <span className="home-show-title-backdrop" data-testid="home-show-title-backdrop">{musical.title}</span>
           </h1>
-          {locations.length > 0 && (
-            <div data-testid="home-show-locations" className="flex items-center gap-2 text-white/90">
-              <MapPin className="w-4 h-4 shrink-0 text-current" aria-hidden="true" />
-              {musical.id === "dreihaselnuesse" ? (
-                <AschenbroedelHeroCities cities={musical.tourDates?.length ? musical.tourDates.map(({ city }) => city) : musical.cities ?? []} />
-              ) : <span>{locations.map((location, locationIndex) => (
-                <React.Fragment key={location}>
-                  {locationIndex > 0 && <span> &amp; </span>}
-                  {location}
-                </React.Fragment>
-              ))}</span>}
-            </div>
-          )}
+
         </div>
 
         <button type="button" className={`${controlClasses} ${arrowTone} left-2 md:left-4`} onClick={() => move(-1)} disabled={slides.length < 2} aria-label="Vorherige Empfehlung" aria-controls={slideId}>

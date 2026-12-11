@@ -23,8 +23,7 @@ describe("Show-Fotos und Farbverläufe im Startseiten-Slider", () => {
     const heading = carousel.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
     expect(heading).toContain('style={{ color: "#FFFFFF" }}');
     expect(heading).not.toContain("textShadow");
-    const locations = carousel.match(/<div data-testid="home-show-locations"[\s\S]*?<\/div>/)?.[0] ?? "";
-    expect(locations).not.toContain("textShadow");
+    expect(carousel).not.toContain('data-testid="home-show-locations"');
     expect(carousel).not.toContain("text-shadow:");
     expect(carousel).not.toContain("drop-shadow(");
   });

@@ -19,7 +19,7 @@ const detailPaddingSelector = '.musical-detail-page[data-testid="musical-detail-
 const legacyPaddingSelector = '.musical-detail-page[data-musical-id="koenig-der-loewen"] .musical-detail-hero > .container';
 
 describe("HomeShowCarousel SSR", () => {
-  it("zeigt zuerst ausschließlich Rafiki-Foto, großen KDL-Titel und Spielort ohne Erlebniswelt-Tag", () => {
+  it("zeigt zuerst ausschließlich Rafiki-Foto und großen KDL-Titel ohne Ortsunterzeile oder Erlebniswelt-Tag", () => {
     const first = getFeaturedMusicals()[0];
     const photo = getHomeShowPhoto(first);
     const markup = renderToStaticMarkup(<HomeShowCarousel musicals={musicals} />);
@@ -27,7 +27,8 @@ describe("HomeShowCarousel SSR", () => {
     expect(markup).toContain(`src="${escaped(photo.src)}"`);
     expect(markup).toContain(`alt="${escaped(photo.alt)}"`);
     expect(markup).toContain(`href="/musical/${first.slug}"`);
-    expect(markup).toContain("Hamburg (Stage Theater im Hafen)");
+    expect(markup).not.toContain("Hamburg (Stage Theater im Hafen)");
+    expect(markup).not.toContain('data-testid="home-show-locations"');
     expect(markup).not.toContain(">Blockbuster<");
     expect(markup).not.toContain("home-show-experience-categories");
     expect(markup).not.toContain("data-experience-category");
@@ -62,12 +63,10 @@ describe("HomeShowCarousel SSR", () => {
     const heading = markup.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
     expect(heading).toContain("color:#FFFFFF");
     expect(heading).not.toContain("text-shadow:");
-    const locations = markup.match(/<div data-testid="home-show-locations"[\s\S]*?<\/div>/)?.[0] ?? "";
-    expect(locations).not.toContain("text-shadow:");
+    expect(markup).not.toContain('data-testid="home-show-locations"');
     expect(markup).toContain("object-position:100% top");
     expect(markup).not.toContain("home-show-text-scrim");
     expect(markup).toContain("background:none");
-    expect(markup).toContain("text-white/90");
   });
 
   it("wendet KDL-Fade-Padding nur auf die Detailseite, nicht auf den Home-Slider an", () => {
@@ -88,6 +87,7 @@ describe("HomeShowCarousel SSR", () => {
     expect(markup).toContain(`aria-label="Empfehlung 1 von ${FEATURED_MUSICAL_IDS.length}: DISNEYS DER KÖNIG DER LÖWEN"`);
     expect(markup).toContain('aria-current="true"');
     expect(markup.match(/data-testid="home-show-dot-[^"]+"/g)).toHaveLength(FEATURED_MUSICAL_IDS.length);
+    expect(Array.from(markup.matchAll(/data-testid="home-show-dot-([^"]+)"/g), match => match[1])).toEqual(FEATURED_MUSICAL_IDS);
     expect(markup.match(/aria-current="true"/g)).toHaveLength(1);
     expect(markup).toContain("h-6 w-6 md:h-8 md:w-8");
     expect(markup).toMatch(/h-\[3px\] w-4[^"]*md:w-6 bg-gold/);
@@ -117,10 +117,11 @@ describe("HomeShowCarousel SSR", () => {
     expect(callback).not.toHaveBeenCalled();
   });
 
-  it("erhält bei jeder empfohlenen Show Bild und Link, zeigt aber keinen Erlebniswelt-Tag im Startheader", () => {
+  it("erhält bei allen zwölf Shows Foto, Titel und Link ohne Orts-/Theaterunterzeile oder Erlebniswelt-Tag", () => {
     const featuredShows = getFeaturedMusicals();
     expect(featuredShows).toHaveLength(12);
     for (const show of featuredShows) {
+      const before = JSON.stringify(show);
       const photo = getHomeShowPhoto(show);
       const markup = renderToStaticMarkup(<HomeShowCarousel musicals={[show]} />);
       expect(markup).toContain(`<h1`);
@@ -129,21 +130,31 @@ describe("HomeShowCarousel SSR", () => {
       expect(markup).toContain(`alt="${escaped(photo.alt)}"`);
       expect(markup).toContain(`href="/musical/${show.slug}"`);
       expect(markup.match(/<h1\b/g)).toHaveLength(1);
+      expect(markup.match(/<img\b/g)).toHaveLength(1);
+      expect(markup.match(/<a\b/g)).toHaveLength(1);
       expect(markup).not.toContain('data-experience-category=');
       expect(markup).toContain("text-3xl md:text-[clamp(3.5rem,5.2vw,6.5rem)]");
       const heading = markup.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
       expect(heading).not.toContain("text-shadow:");
-      const locations = markup.match(/<div data-testid="home-show-locations"[\s\S]*?<\/div>/)?.[0] ?? "";
-      expect(locations).not.toContain("text-shadow:");
+      expect(markup, show.id).not.toContain('data-testid="home-show-locations"');
+      expect(markup, show.id).not.toContain('data-testid="aschenbroedel-hero-cities"');
+      expect(markup, show.id).not.toContain('data-testid="hero-featured-cities"');
+      expect(markup, show.id).not.toContain('data-testid="hero-city-count"');
+      expect(markup, show.id).not.toContain("lucide-map-pin");
+      const slideCopy = markup.match(/<div\b[^>]*aria-roledescription="Folie"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+      expect(slideCopy, show.id).toBeDefined();
+      expect(slideCopy!.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(), show.id).toBe(escaped(show.title));
       if (show.subtitle) expect(markup).not.toContain(`<p>${escaped(show.subtitle)}</p>`);
+      expect(JSON.stringify(show), show.id).toBe(before);
     }
   });
 
-  it("zeigt WBT-Mehrstadtzuordnung und korrekten contain-fit ohne erfundene Venues", () => {
+  it("bewahrt bei WBT den contain-fit und Alternativtext ohne Städte oder Theaterunterzeile", () => {
     const wbt = getFeaturedMusicals().find(show => show.id === "weihnachten-mit-bibi-tina")!;
     const markup = renderToStaticMarkup(<HomeShowCarousel musicals={[{ ...wbt, heroImageFit: "contain", heroImageAlt: "Bibi und Tina auf der Bühne" }]} />);
-    expect(markup).toContain("Berlin (Stage Theater des Westens)");
-    expect(markup).toContain("Hamburg (Stage Operettenhaus)");
+    expect(markup).not.toContain("Berlin (Stage Theater des Westens)");
+    expect(markup).not.toContain("Hamburg (Stage Operettenhaus)");
+    expect(markup).not.toContain('data-testid="home-show-locations"');
     expect(markup).toContain("object-fit:contain");
     expect(markup).toContain('alt="Bibi und Tina auf der Bühne"');
     expect(markup).not.toContain("undefined");

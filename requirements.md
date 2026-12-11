@@ -4,7 +4,7 @@ Die bestehende deutschsprachige Musical- und Affiliate-Website bleibt in ihrer I
 
 ## Startseite
 
-Der Fotoslider zeigt die zwölf Top-Shows in der bestehenden redaktionellen Reihenfolge, mit fünf Sekunden pro Show und internen Links zu den Detailseiten. Fotoquellen, Ausschnitte, schattenlose Headertexte, Höhen und Abstände bleiben unverändert. Phantom verwendet ausschließlich im Startslider Foto 08; die vollständige Galerie enthält Fotos 01–09 im Originalseitenverhältnis.
+Der Fotoslider zeigt die zwölf Top-Shows in der bestehenden redaktionellen Reihenfolge, mit fünf Sekunden pro Show und internen Links zu den Detailseiten. Unter den Musicaltiteln werden keine Orts- oder Theaterzeilen mehr angezeigt, auch nicht bei Tourshows. Die vorhandenen Erlebniswelt-Buttons bleiben unverändert; die Orts- und Theaterangaben auf Detailseiten bleiben erhalten. Fotoquellen, Ausschnitte, schattenlose Titel, Sliderhöhen und äußere Abstände bleiben unverändert. Phantom verwendet ausschließlich im Startslider Foto 08; die vollständige Galerie enthält Fotos 01–09 im Originalseitenverhältnis.
 
 Direkt nach dem Fotoslider und vor den Top Musical-Empfehlungen steht eine schlanke, vollbreite News-Laufschrift. Sie zeigt die drei neuesten vorhandenen redaktionellen Schlagzeilen als durchgehende Zeile, getrennt durch kleine offene Herz-Linienicons, dunkel auf Gold, ohne Emoji-Look. Der frühere vierzackige Stern wird nicht mehr verwendet. Es gibt keine Fotos, Teaserabsätze, große Newsbox oder zusätzliche Überschrift. Die neue Laufschrift ersetzt die frühere Vorgabe, keinen Startseiten-Ticker einzubinden.
 
@@ -20,4 +20,8 @@ Google-Titles, Meta-Descriptions, bestehendes crawlerlesbares HTML, Musicaldaten
 
 ## Titelhinterlegung im Startslider
 
-Die Titel aller zwölf Startslides erhalten auf Wunsch eine dezente halbtransparente dunkle Hinterlegung mit abgerundeten Ecken, ähnlich der Semmel-Referenz, aber ohne harte Ecken. Die Fläche liegt ausschließlich hinter den Titelzeilen und wird bei Zeilenumbrüchen sauber fortgesetzt. Kein Buchstabenschatten, kein flächiges Fotooverlay und kein neuer unterer Bildverlauf. Schriftgrößen, weißer Text, Zeilenabstand, Ortszeile, Fotos, Sliderhöhe und Detailheader bleiben erhalten. Diese explizite Freigabe ergänzt die bisherige schattenlose Typografie, ohne sie durch einen Textschatten zu ersetzen.
+Die Titel aller zwölf Startslides erhalten auf Wunsch eine dezente halbtransparente dunkle Hinterlegung mit abgerundeten Ecken, ähnlich der Semmel-Referenz, aber ohne harte Ecken. Die Fläche liegt ausschließlich hinter den Titelzeilen und wird bei Zeilenumbrüchen sauber fortgesetzt. Kein Buchstabenschatten, kein flächiges Fotooverlay und kein neuer unterer Bildverlauf. Schriftgrößen, weißer Text, Zeilenabstand, Fotos, Sliderhöhe und Detailheader bleiben erhalten. Die Ortszeile entfällt gemäß dem aktuellen Startseitenwunsch. Diese explizite Freigabe ergänzt die bisherige schattenlose Typografie, ohne sie durch einen Textschatten zu ersetzen.
+
+## Kopfbereich-Werkzeuge
+
+Menü, Standort-/Umkreissuche und Lupe verwenden einheitlich ausgefüllte Kreise im bestehenden Website-Gold mit kräftigen, nahezu schwarzen Symbolen (#111111). Keine dekorativen Ränder, Schatten oder Sprungbewegungen; Tastaturfokus bleibt sichtbar. Das gilt für Mobil und Desktop sowie die Schließen-Symbole im aktiven Zustand. Headerhöhe, Logo, Navigation, Such- und Standortfunktionen bleiben unverändert.

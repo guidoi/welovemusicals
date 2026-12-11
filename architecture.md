@@ -17,3 +17,9 @@ Die Leiste bleibt im normalen Dokumentfluss zwischen Fotoslider und Top-Empfehlu
 ## Abgerundete Startslider-Titelfläche
 
 Ein Inline-Span innerhalb der bestehenden H1 erhält ausschließlich unter `data-testid="home-show-carousel"` einen dunklen Hintergrund mit 46 Prozent Deckkraft, em-basierten runden Ecken und einer schwachen weichen Flächenkante. `box-decoration-break: clone` übernimmt Hintergrund und Rundung je Textzeile. Die H1-Klassen, Schriftgrößen, Zeilenhöhe und Ortsschrift bleiben unverändert. Der CSS-Scope schließt Detailseiten aus; das vollflächige Fotooverlay bleibt `background: none`.
+
+## Kopfbereich-Icons und reduzierte Startslide-Beschriftung
+
+Die fünf Werkzeugbuttons (zwei Desktop, drei Mobil) teilen eine gemeinsame Klasse: ausgefülltes Website-Gold, dunkle Symbole #111111, 20px und Strichstärke2.75. Keine dekorativen Ränder oder Schatten; Fokusmarkierung bleibt. Kreisdurchmesser36px, nur unter360px32px und nicht schrumpfbar, damit sehr schmale Mobilansichten keine Ellipsen erzeugen. Öffnungszustände bleiben leicht heller; Such-/Standort-Panels und ihre Logik werden nicht geändert.
+
+HomeShowCarousel zeigt unter der bestehenden Titelhinterlegung keine Orts-/Theater-Unterzeile mehr. Der zuvor dafür verwendete AschenbroedelHeroCities-Zweig ist nur aus dem Startslider entfernt; dieselbe Komponente bleibt unverändert für die Detailseite erhalten. Fotos, Crops, Höhen, Außenabstände, zwölf Shows, 5000ms, Pfeile und die vorhandenen Erlebniswelteinstiege bleiben unverändert.
