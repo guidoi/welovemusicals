@@ -251,6 +251,13 @@
     }
   }
 
+  /* Aschenbrödel: auch im Desktop-Startslider die ganze Headerfläche ausfüllen. */
+  @media (min-width: 768px) {
+    .musical-detail-page[data-testid="home-show-carousel"] .musical-detail-hero img[data-photo-musical-id="dreihaselnuesse"] {
+      object-fit: cover !important;
+    }
+  }
+
   /* Wide desktops: preserve a recognizable subject instead of a shallow, top-cropped strip. */
   @media (max-width: 1279px) {
     .musical-detail-page[data-musical-id="koenig-der-loewen"] .musical-detail-hero img {

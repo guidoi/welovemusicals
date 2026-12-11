@@ -191,6 +191,7 @@ export default function HomeShowCarousel({ musicals }: HomeShowCarouselProps) {
           {retainPreviousPhoto && (
             <img
               src={loadedPhoto.src}
+              data-photo-musical-id={loadedPhoto.key.split(":")[0]}
               alt=""
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover object-top"
@@ -202,6 +203,7 @@ export default function HomeShowCarousel({ musicals }: HomeShowCarouselProps) {
             key={imageKey}
             ref={imageRef}
             data-testid="home-show-image"
+            data-photo-musical-id={musical.id}
             src={imageSource}
             alt={photo?.alt || musical.title}
             className="absolute inset-0 w-full h-full object-cover object-top"
