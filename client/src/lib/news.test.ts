@@ -100,15 +100,15 @@ describe("News-Einbindung", () => {
     expect(detail).toContain("if (showNews.length === 0) return null;");
     expect(detail).not.toContain("isFallback");
   });
-  it("zeigt die drei neuesten News als Ticker auf der Startseite nach dem Hero und vor den Top-Musicals", () => {
+  it("zeigt keinen News-Ticker auf der Startseite; der Featured-Block folgt direkt auf den Hero", () => {
     const home = read("client/src/pages/Home.tsx");
     const hero = home.indexOf("<HomeShowCarousel");
     const tops = home.indexOf('id="musicals"');
-    const news = home.indexOf("<NewsTicker");
-    expect(home).toContain("<NewsTicker articles={getLatestNews(3)} />");
+    expect(home).not.toContain("NewsTicker");
+    expect(home).not.toContain("getLatestNews");
     expect(hero).toBeGreaterThanOrEqual(0);
-    expect(news).toBeGreaterThan(hero);
-    expect(tops).toBeGreaterThan(news);
+    expect(tops).toBeGreaterThan(hero);
+    expect(home).toContain('id="musicals" className="pt-12 pb-16 md:pt-14 md:pb-24 scroll-mt-24"');
   });
   it("lässt Links ohne Anker im Header normal navigieren", () => {
     const header = read("client/src/components/Header.tsx");

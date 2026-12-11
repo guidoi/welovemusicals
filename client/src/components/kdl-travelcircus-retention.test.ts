@@ -68,7 +68,8 @@ const protectedSources = [
     // 00:44: tatsächliche Artworkoberkante und optionale feste Filterleiste berücksichtigen;
     // 00:48: mehr Abstand nach Bildheader zum Top-Text, keine globale Reloadkorrektur.
     // Zweite Kartenreihe ohne Motion-Transforms erkennen, damit die Leiste nicht vorzeitig verdeckt.
-    sha256: "ef52ec7d583931837b6866f4afe71b46a227952e15d40fdb62ad8c99cf4282c8",
+    // Nutzer 11.12.2026 00:58: ausschließlich den Home-Newsticker und seine beiden Imports wieder entfernen.
+    sha256: "b33a9c6a721be97a0b632fb97fb7322bd2b123fd2c3eab94a6019fee84df31e6",
   },
   {
     // Nutzerfreigabe 28.11.2026 01:23: Menüpunkt News (Links ohne Anker navigieren normal).

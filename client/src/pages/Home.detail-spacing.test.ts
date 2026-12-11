@@ -7,7 +7,8 @@ const detail = readFileSync(new URL("./MusicalDetail.tsx", import.meta.url), "ut
 describe("Nutzerabstände nach Bildheader und mobilem Preis-CTA vom 11.12.2026", () => {
   it("gibt dem Startseiten-Textbereich 48px mobil und 56px ab Desktop", () => {
     expect(home).toContain('id="musicals" className="pt-12 pb-16 md:pt-14 md:pb-24 scroll-mt-24"');
-    expect(home).toContain('<NewsTicker articles={getLatestNews(3)} />');
+    expect(home).not.toContain("NewsTicker");
+    expect(home).not.toContain("getLatestNews");
   });
 
   it("vergrößert nur den mobilen Abstand nach dem Preis-CTA, nicht Detailhero oder Ticketlink", () => {

@@ -17,17 +17,17 @@ describe("kompakte Startseite ohne Erwartungsbox und große News-Section", () =>
     expect(homeSource).not.toContain("Aktuelle Musical-News");
   });
 
-  it("bindet genau einen Top-3-Newsticker direkt nach dem HomeShowCarousel vor den Featured Musicals ein", () => {
-    expect(homeSource).toContain('import NewsTicker from "@/components/NewsTicker";');
-    expect(homeSource.match(/<NewsTicker\b/g)).toHaveLength(1);
+  it("bindet keinen Newsticker ein und zeigt den Featured-Block direkt nach dem HomeShowCarousel", () => {
+    expect(homeSource).not.toContain('import NewsTicker from "@/components/NewsTicker";');
+    expect(homeSource).not.toContain("getLatestNews");
+    expect(homeSource).not.toMatch(/<NewsTicker\b/);
     expect(homeSource).toMatch(
-      /<HomeShowCarousel\b[\s\S]*?\/>\s*<NewsTicker\s+articles=\{getLatestNews\(3\)\}\s*\/>\s*\{\s*\/\* ===== FEATURED MUSICALS ===== \*\/\s*\}/,
+      /<HomeShowCarousel\b[\s\S]*?\/>\s*\{\s*\/\* ===== FEATURED MUSICALS ===== \*\/\s*\}/,
     );
-    const ticker = homeSource.indexOf("<NewsTicker");
     const featured = homeSource.indexOf("/* ===== FEATURED MUSICALS ===== */");
     const catalog = homeSource.indexOf("/* ===== ALL MUSICALS ===== */");
-    expect(ticker).toBeGreaterThan(homeSource.indexOf("<HomeShowCarousel"));
-    expect(featured).toBeGreaterThan(ticker);
+    expect(featured).toBeGreaterThan(homeSource.indexOf("<HomeShowCarousel"));
     expect(catalog).toBeGreaterThan(featured);
+    expect(homeSource).toContain('id="musicals" className="pt-12 pb-16 md:pt-14 md:pb-24 scroll-mt-24"');
   });
 });
