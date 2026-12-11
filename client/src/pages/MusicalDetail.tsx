@@ -308,7 +308,7 @@ export default function MusicalDetail() {
             src={musical.heroImage || musical.image}
             alt={musical.heroImageAlt || musical.title}
             className="w-full h-full object-cover object-top"
-            style={musical.heroImageFit ? { objectFit: musical.heroImageFit } : undefined}
+            style={musical.id === "dreihaselnuesse" ? { objectFit: "cover" } : musical.heroImageFit ? { objectFit: musical.heroImageFit } : undefined}
             decoding="async"
             sizes="100vw"
           />
