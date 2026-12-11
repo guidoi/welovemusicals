@@ -19,8 +19,10 @@ const rules = [...cssWithoutComments.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(
 const scope = '.musical-detail-page[data-musical-id="koenig-der-loewen"]';
 const heroSelector = `${scope} .musical-detail-hero`;
 const overlaySelector = `${scope} .musical-hero-overlay`;
+const mobileOverlaySelector = '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-hero-overlay';
 const contentSelector = '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-detail-hero > .container';
 const textSelector = `${heroSelector} :is(h1, .text-gold, [class*="text-gold/"], [class*="text-cream"])`;
+const whiteHeadingSelector = '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-detail-hero h1';
 const badgeSelector = `${heroSelector} [data-testid="detail-experience-category"]`;
 const ruleBody = (selector: string) => rules.find(rule => rule.selector === selector)?.body ?? "";
 const hero = detail.match(/<section data-visual-surface="hero"[\s\S]*?<\/section>/)?.[0] ?? "";
@@ -48,12 +50,14 @@ describe("MusicalDetail: leuchtend gelber KDL-Hero mit eigenem unteren Fadeberei
     expect(kdlRules.map(rule => rule.selector)).toEqual([
       heroSelector,
       overlaySelector,
+      mobileOverlaySelector,
       heroSelector,
       contentSelector,
       textSelector,
+      whiteHeadingSelector,
       badgeSelector,
     ]);
-    expect(kdlRules.filter(rule => rule.selector !== contentSelector).every(rule => rule.selector.startsWith(`${scope} .musical-`))).toBe(true);
+    expect(kdlRules.filter(rule => ![contentSelector, mobileOverlaySelector, whiteHeadingSelector].includes(rule.selector)).every(rule => rule.selector.startsWith(`${scope} .musical-`))).toBe(true);
   });
 
   it("verwendet unverändertes klares Gelb direkt statt Oliv oder der neutralen Foto-Hero-Tokens", () => {
@@ -115,6 +119,7 @@ describe("MusicalDetail: leuchtend gelber KDL-Hero mit eigenem unteren Fadeberei
       ".musical-hero-overlay",
       '.musical-detail-page[data-musical-id="moulinrouge"] .musical-hero-overlay',
       overlaySelector,
+      mobileOverlaySelector,
     ]);
     const textRules = rules.filter(
       rule => rule.selector.includes(".musical-detail-hero") && /(?:^|;)\s*(?:color|border-color)\s*:/.test(rule.body)
@@ -122,9 +127,11 @@ describe("MusicalDetail: leuchtend gelber KDL-Hero mit eigenem unteren Fadeberei
     expect(textRules.map(rule => rule.selector)).toEqual([
       '.musical-detail-hero :is(.text-gold, [class*="text-gold/"])',
       textSelector,
+      whiteHeadingSelector,
       badgeSelector,
     ]);
     expect(textRules[0].body).toBe("color: var(--color-gold-light);");
+    expect(ruleBody(whiteHeadingSelector)).toBe("color: #FFFFFF;");
     expect(textRules.filter(rule => rule.body.includes("--musical-foreground")).every(
       rule => rule.selector.startsWith(`${scope} `)
     )).toBe(true);

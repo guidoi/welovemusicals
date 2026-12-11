@@ -54,7 +54,8 @@ describe("HomeShowCarousel SSR", () => {
     expect(markup).toContain("--musical-color:#FFDD00");
     expect(markup).toContain("--musical-foreground:#111111");
     expect(markup).toContain("font-display text-3xl md:text-[clamp(3.5rem,5.2vw,6.5rem)]");
-    expect(markup).toContain("leading-[1.05]");
+    expect(markup).toContain("leading-tight");
+    expect(markup).not.toContain("leading-[1.05]");
     expect(markup).toContain('fetchPriority="high"');
     expect(markup).toContain('loading="eager"');
     expect(markup).toContain('decoding="async"');

@@ -1763,3 +1763,14 @@ MittelfristigerNutzerwunsch08:31:58: neuesHeaderkonzept mit klarerTrennungBildmo
 - [x] Zwei betroffene Regressionstestdateien gezielt angepasst; alle elf SSR-Titel/Ortszeilen positiv auf Schatten geprüft. Final162Testdateien/1327Tests, TypeScript, ProductionBuild mitAffiliate-/Bild-/SEO-Gates50Routen unddiff PASS.
 - [x] Geschützte Browser-QA alleelfShows bei393/1920 PASS: exakt gleicher MJ-Schatten, weiße Titel, Bilder ohne Filter/Abdunklung, 24/56px-Abstände, keinOverflow/JSFehler. KDL-Detailheader weiter ohne Textschatten und mit unverändertem Verlauf. KDL mobil/Desktop sowie MJ mobil visuell geprüft; keinePartnerklicks, Tracking/NichtGET blockiert.
 - [x] Schutzdiff gegen a5b97d37 bestätigt: ausschließlich Startslider-Textstyles, alle übrigen Produktionsdateien bytegleich. TARZAN deaktiviert, historische offene Themen unberührt. Neue Endversion sichern, bestehendes Auto-Publish; Baseline/Rollback a5b97d37.
+
+## 11.12.2026 – KDL-Mobilverlauf, weiße Detail-H1 und einheitlicher Header-Zeilenabstand
+
+- [x] Nutzer 01:30–01:31: gelben Verlauf nur im mobilen KDL-Detailheader dezenter gestalten; mehr Originalfoto durch späteren Beginn und ausschließlich teiltransparentes Gelb, weichen Übergang zum grauen Content beibehalten.
+- [x] Mobile CSS-Ausnahme exakt auf KDL + Detail-Testid und max-width:767px beschränken; Startslider ohne Verlauf und Desktop-Verlauf sowie sämtliche anderen Showverläufe unverändert.
+- [x] Nutzerpräzisierung 01:31:30 erlaubt Angleichung in beide Richtungen: luftigeren bestehenden Detail-Zeilenabstand leading-tight (1.25) auch auf alle elf Startslider-H1 übernehmen; Detail-JSX, Schriftgrößen, Titeltexte und übrige Abstände unverändert.
+- [x] Nutzer 01:34:11: KDL-Detail-H1 auch weiß; einzige separate Farbregel auf KDL-Detail-H1 begrenzen, dunkle Orts-/Tagfarben erhalten, kein neuer Textschatten und keine Fotoabdunklung.
+- [x] Gezielte SSR-/KDL-/Moulin-Regressionen aktualisieren und vier neue Prüfungen für Detail-only-Mobile-Scope, Transparenz, gemeinsame Typografie und weiße KDL-H1 ergänzen.
+- [x] Vollständige QA:163 Testdateien/1331 Tests, TypeScript, Productionbuild/Affiliate-/Bild-/SEO-Gates50Routen und git diff --check bestanden.
+- [x] Geschützte Chromium-QA101Headerfälle: alle21Detailseiten393/1440 plus KDL320/430/768/1920 und alle11Startslides320/393/430/1440/1920. H1-Verhältnis1.25, weißeKDL-H1, nurmobilreduzierterFade, keineBildfilter, stabile24/56pxHomeabstände, keineJSFehler/Overflow. MobileKDLVorher/Nachher, DetailDesktop und HomeMobil/Desktop visuell geprüft.
+- [x] Schutzdiff: Produktion nur HomeShowCarousel.tsx eine Leading-Klasse sowie zwei exakt begrenzte CSS-Regeln. Detailseiten-JSX, Fotoquellen/Crops, Navigation, Preis-/Tour-/Reise-/Newsdaten, GoogleMeta/NoJS, Kategorieanker und Affiliate/Consent/Converter unverändert. TARZANdeaktiviert; historischeoffeneBestätigungsthemen nicht geändert. Baseline/Rollbackcd1e359a; bestehendesAutoPublish.

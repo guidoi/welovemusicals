@@ -243,7 +243,7 @@ export default function HomeShowCarousel({ musicals }: HomeShowCarouselProps) {
         >
           <h1
             id={headingId}
-            className="font-display text-3xl md:text-[clamp(3.5rem,5.2vw,6.5rem)] font-bold text-white mb-2 leading-[1.05]"
+            className="font-display text-3xl md:text-[clamp(3.5rem,5.2vw,6.5rem)] font-bold text-white mb-2 leading-tight"
             style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.75)" }}
           >
             {musical.title}

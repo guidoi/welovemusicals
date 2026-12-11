@@ -231,6 +231,20 @@
     );
   }
 
+  /* KDL mobil: mehr Originalfoto statt deckendem Gelb, weicher Abschluss bleibt. */
+  @media (max-width: 767px) {
+    .musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-hero-overlay {
+      background: linear-gradient(
+        180deg,
+        transparent 35%,
+        color-mix(in srgb, var(--musical-color) 20%, transparent) 55%,
+        color-mix(in srgb, var(--musical-color) 65%, transparent) 78%,
+        color-mix(in srgb, var(--musical-color) 85%, transparent) calc(100% - var(--hero-content-fade-space)),
+        var(--background) 100%
+      );
+    }
+  }
+
   @media (min-width: 768px) {
     .musical-detail-page[data-musical-id="koenig-der-loewen"] .musical-detail-hero {
       --hero-content-fade-space: 4rem;
@@ -357,6 +371,10 @@
 
   .musical-detail-page[data-musical-id="koenig-der-loewen"] .musical-detail-hero :is(h1, .text-gold, [class*="text-gold/"], [class*="text-cream"]) {
     color: var(--musical-foreground);
+  }
+
+  .musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-detail-hero h1 {
+    color: #FFFFFF;
   }
 
   .musical-detail-page[data-musical-id="koenig-der-loewen"] .musical-detail-hero [data-testid="detail-experience-category"] {

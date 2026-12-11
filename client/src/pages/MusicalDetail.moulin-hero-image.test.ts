@@ -32,6 +32,7 @@ describe("MusicalDetail: mehr sichtbares Moulin-Rouge-Herobild nur durch den Ove
       ".musical-hero-overlay",
       overlaySelector,
       `${kdlScope} .musical-hero-overlay`,
+      '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-hero-overlay',
     ]);
   });
 
@@ -49,7 +50,7 @@ describe("MusicalDetail: mehr sichtbares Moulin-Rouge-Herobild nur durch den Ove
     expect(ruleBody(":root")).toContain("--background: #171717;");
   });
 
-  it("belässt den generischen Verlauf sowie alle KDL-Hero-Regeln, Gelbtöne und die dunkle Schrift unverändert", () => {
+  it("belässt den generischen Verlauf und berücksichtigt nur den freigegebenen KDL-Mobilfade und die weiße H1", () => {
     expect(ruleBody(".musical-hero-overlay")).toBe(
       "background: linear-gradient( 180deg, transparent 15%, color-mix(in srgb, var(--musical-hero-deep) 35%, transparent) 45%, color-mix(in srgb, var(--musical-hero-deep) 90%, transparent) 75%, var(--musical-hero-color) 85%, var(--background) 100% );"
     );
@@ -59,12 +60,20 @@ describe("MusicalDetail: mehr sichtbares Moulin-Rouge-Herobild nur durch den Ove
         selector: `${kdlScope} .musical-hero-overlay`,
         body: "background: linear-gradient( 180deg, transparent 15%, color-mix(in srgb, var(--musical-color) 40%, transparent) 45%, var(--musical-color) 68%, var(--musical-color) calc(100% - var(--hero-content-fade-space)), var(--background) 100% );",
       },
+      {
+        selector: '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-hero-overlay',
+        body: "background: linear-gradient( 180deg, transparent 35%, color-mix(in srgb, var(--musical-color) 20%, transparent) 55%, color-mix(in srgb, var(--musical-color) 65%, transparent) 78%, color-mix(in srgb, var(--musical-color) 85%, transparent) calc(100% - var(--hero-content-fade-space)), var(--background) 100% );",
+      },
       { selector: `${kdlScope} .musical-detail-hero`, body: "--hero-content-fade-space: 4rem;" },
       // Nutzer 11.12.2026 01:16: Detailpadding nicht mehr auf den Home-Startslider anwenden.
       { selector: '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-detail-hero > .container', body: "padding-bottom: var(--hero-content-fade-space);" },
       {
         selector: `${kdlScope} .musical-detail-hero :is(h1, .text-gold, [class*="text-gold/"], [class*="text-cream"])`,
         body: "color: var(--musical-foreground);",
+      },
+      {
+        selector: '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-detail-hero h1',
+        body: "color: #FFFFFF;",
       },
       { selector: `${kdlScope} .musical-detail-hero [data-testid="detail-experience-category"]`, body: "border-color: currentColor;" },
     ]);
