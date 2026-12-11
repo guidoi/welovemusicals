@@ -19,7 +19,7 @@ const rules = [...cssWithoutComments.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(
 const scope = '.musical-detail-page[data-musical-id="koenig-der-loewen"]';
 const heroSelector = `${scope} .musical-detail-hero`;
 const overlaySelector = `${scope} .musical-hero-overlay`;
-const contentSelector = `${heroSelector} > .container`;
+const contentSelector = '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-detail-hero > .container';
 const textSelector = `${heroSelector} :is(h1, .text-gold, [class*="text-gold/"], [class*="text-cream"])`;
 const badgeSelector = `${heroSelector} [data-testid="detail-experience-category"]`;
 const ruleBody = (selector: string) => rules.find(rule => rule.selector === selector)?.body ?? "";
@@ -53,7 +53,7 @@ describe("MusicalDetail: leuchtend gelber KDL-Hero mit eigenem unteren Fadeberei
       textSelector,
       badgeSelector,
     ]);
-    expect(kdlRules.every(rule => rule.selector.startsWith(`${scope} .musical-`))).toBe(true);
+    expect(kdlRules.filter(rule => rule.selector !== contentSelector).every(rule => rule.selector.startsWith(`${scope} .musical-`))).toBe(true);
   });
 
   it("verwendet unverändertes klares Gelb direkt statt Oliv oder der neutralen Foto-Hero-Tokens", () => {
@@ -159,7 +159,7 @@ describe("MusicalDetail: leuchtend gelber KDL-Hero mit eigenem unteren Fadeberei
 
   it("bleibt ein statischer CSS-Verlauf auf dem bestehenden Overlay ohne neue Assets oder Animationen", () => {
     const kdlRules = rules.filter(rule => rule.selector.startsWith(`${scope} `));
-    expect(kdlRules).toHaveLength(6);
+    expect(kdlRules).toHaveLength(5);
     for (const rule of kdlRules) {
       expect(rule.body).not.toMatch(/url\(|image-set\(|animation|transition|transform|filter|@keyframes/i);
     }

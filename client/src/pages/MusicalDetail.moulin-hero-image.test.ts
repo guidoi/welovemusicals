@@ -60,7 +60,8 @@ describe("MusicalDetail: mehr sichtbares Moulin-Rouge-Herobild nur durch den Ove
         body: "background: linear-gradient( 180deg, transparent 15%, color-mix(in srgb, var(--musical-color) 40%, transparent) 45%, var(--musical-color) 68%, var(--musical-color) calc(100% - var(--hero-content-fade-space)), var(--background) 100% );",
       },
       { selector: `${kdlScope} .musical-detail-hero`, body: "--hero-content-fade-space: 4rem;" },
-      { selector: `${kdlScope} .musical-detail-hero > .container`, body: "padding-bottom: var(--hero-content-fade-space);" },
+      // Nutzer 11.12.2026 01:16: Detailpadding nicht mehr auf den Home-Startslider anwenden.
+      { selector: '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-detail-hero > .container', body: "padding-bottom: var(--hero-content-fade-space);" },
       {
         selector: `${kdlScope} .musical-detail-hero :is(h1, .text-gold, [class*="text-gold/"], [class*="text-cream"])`,
         body: "color: var(--musical-foreground);",

@@ -1747,3 +1747,11 @@ MittelfristigerNutzerwunsch08:31:58: neuesHeaderkonzept mit klarerTrennungBildmo
 - [x] GezielteLayoutregression ergänzt. GemeinsameEndfassunginklKDL:162Testdateien/1326Tests, TypeScript, ProductionBuild mitAffiliate-/Bild-/SEO-Gates50Routen unddiff PASS.
 - [x] GeschützteBrowserQA393/1024/1440/1920 PASS: OrtsbuttonunterLändern/linksbündig, PopupimFenster, Hamburgsuche/Auswahl/Reset, keinOverflow/JSFehler. FinaleKDLQA393/1920 mitFotoklick/ReloaderneutPASS. Desktop1440 undMobile393Filteransichtenvisuellgeprüft.
 - [x] Home/Navi/DetailJSX/CSS/Meta/NoJS/Erlebnisanker/Newsentfernung/Preise/Tourdaten/Affiliate/Consent/Converter erhalten. HistorischeoffeneThemenunberührt; TARZANdeaktiviert. GemeinsamenCheckpoint aufBaseline/Rollback9c06d3b9 sichern, bestehendesAutoPublish.
+
+## 11.12.2026 – Einheitlicher Abstand unter der Ortszeile im Startslider
+
+- [x] Nutzer 01:16: KDL mobil unter Hamburg/Stage Theater größerer Abstand als Folgeslides. Gemessen48px beiKDL statt24px beiMJ/Prada/STEX. Ursache: KDL-Detailpadding traf wegen gemeinsamer musical-detail-page-Klasse versehentlich auch Home.
+- [x] Exakt einen CSS-Selektor um data-testid="musical-detail-page" eingeschränkt. Alle Startslides jetzt24px mobil/56px abmd; KDL-Detailheader bleibt48/64px. Keine Änderung an Bildern/Crops/Höhen/Verläufen/JSX/Sliderwechseln.
+- [x] Neue gezielteHome-Paddingscope-Regression, zwei veralteteKDL-/Moulin-Schutzerwartungen minimal aktualisiert. Final162Testdateien/1327Tests, TypeScript, ProductionBuild mitAffiliate-/Bild-/SEO-Gates50Routen unddiff PASS.
+- [x] GeschützteBrowserQA alleelfSlides bei320/393/430/1440 PASS: Abstand24/56px, konstanteHeaderhöhe, kompletteSchleife/Reload, StartohneVerlauf. Detailpadding48/64px undDetailverlauf erhalten. KDL/MJ393 visuellverglichen; keineJSFehler/Overflow, keinePartnerklicks/Tracking/NichtGET.
+- [x] Schutzdiff gegen2555c8a8 exakt einCSS-Selektor; sämtliche anderenProduktionsdateien bytegleich. Neue direkteRafikiQuelle, OrtfindenDesktoplinks, Newsentfernung, GoogleMeta/NoJS, Erlebnisanker, Preise/Tourdaten/Affiliate/Consent/Converter undhistorischeoffeneThemen unverändert. Baseline/Rollback2555c8a8, bestehendesAutoPublish.

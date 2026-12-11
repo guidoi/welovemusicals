@@ -351,7 +351,7 @@
     color: var(--color-gold-light);
   }
 
-  .musical-detail-page[data-musical-id="koenig-der-loewen"] .musical-detail-hero > .container {
+  .musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-detail-hero > .container {
     padding-bottom: var(--hero-content-fade-space);
   }
 

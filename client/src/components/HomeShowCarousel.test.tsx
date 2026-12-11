@@ -1,4 +1,5 @@
 import React from "react";
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { getFeaturedMusicals, musicals } from "@/lib/data";
@@ -12,6 +13,10 @@ vi.mock("wouter", () => ({
 function escaped(value: string) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 }
+
+const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
+const detailPaddingSelector = '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] .musical-detail-hero > .container';
+const legacyPaddingSelector = '.musical-detail-page[data-musical-id="koenig-der-loewen"] .musical-detail-hero > .container';
 
 describe("HomeShowCarousel SSR", () => {
   it("zeigt zuerst ausschließlich Rafiki-Foto, großen KDL-Titel und Spielort ohne Erlebniswelt-Tag", () => {
@@ -60,6 +65,14 @@ describe("HomeShowCarousel SSR", () => {
     expect(markup).not.toContain("home-show-text-scrim");
     expect(markup).toContain("background:none");
     expect(markup).toContain("text-white/90");
+  });
+
+  it("wendet KDL-Fade-Padding nur auf die Detailseite, nicht auf den Home-Slider an", () => {
+    const markup = renderToStaticMarkup(<HomeShowCarousel musicals={musicals} />);
+    expect(css.split(`${detailPaddingSelector} {`)).toHaveLength(2);
+    expect(css).not.toContain(legacyPaddingSelector);
+    expect(markup).toContain('class="musical-detail-page"');
+    expect(markup).not.toContain('data-testid="musical-detail-page"');
   });
 
   it("rendert zwei vertikal zentrierte Pfeile und alle elf auswählbaren Positionsstriche ohne Pause oder Counter", () => {
