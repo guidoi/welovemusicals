@@ -37,3 +37,7 @@ Die Umkreisüberschrift und Eingabe werden auf „Musicals in deiner Nähe“ un
 ## Logo-Navigation ohne Dokument-Reload
 
 Das Headerlogo verwendet den vorhandenen Wouter-Link anstelle eines nativen vollständigen Seitenaufrufs. Ein normaler Klick schließt die Headerfenster; auf der Startseite verwendet er die bestehende resetScrollToTop-Funktion, sonst übernimmt die vorhandene Router-Scrolllogik den Seitenwechsel. Modifizierte Klicks werden nicht durch den Logo-Handler verändert. Der laufende Startslider bleibt beim Klick auf derselben Seite erhalten; keine neue Animation und keine Änderung an echtem Reload/Pull-to-Refresh.
+
+## Phantom: identisches Headerfoto
+
+Phantom erhält in data.ts heroImage/heroImageAlt mit genau dem vorhandenen Galeriefoto 08, das der Startslider bereits verwendet. Die bestehende Phantom-Cropregel (62% 27%) gilt zusätzlich ausschließlich für den Phantom-Detailheader. Keine neuen Assets, keine Neukompression, keine Änderung an Galerie, Katalogartwork, Headermaßen, Detailverlauf, Navigation oder anderen Shows.

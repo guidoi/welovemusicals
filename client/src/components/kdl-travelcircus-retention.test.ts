@@ -36,7 +36,8 @@ const protectedSources = [
     // Bytegleichheit außerhalb exakt dieser Galerie zur Baseline 5683d3dd wird zusätzlich
     // in phantom-photos-2026-12-11.test.tsx gesichert; keine anderen Schutzwerte geändert.
     // Nutzer 11.12.2026: nur Aschenbrödel-Städte/Tourdelta, übrige Bytes separat normalisiert geschützt.
-    sha256: "60bb2b786ee49cd816d55097315f97f9c150f97867ebaf87abb1c886ba6bb5c5",
+    // Nutzer 11.12.2026 21:29: ausschließlich Phantom-heroImage und -Alt identisch zum Startslider.
+    sha256: "1972c84bd4ea3fe6a15c52c2814b9334ccaf03f58545d1dcb62e8583688111f1",
   },
   {
     path: "client/src/contexts/ConsentContext.tsx",

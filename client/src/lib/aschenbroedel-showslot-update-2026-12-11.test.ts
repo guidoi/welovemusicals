@@ -113,7 +113,9 @@ describe("Aschenbrödel – vollständige Showslot-Ergebnisseiten vom 11.12.2026
   });
 
   it("schützt alle Datenbytes außerhalb der autorisierten Städte- und Tourfelder einschließlich Google-Suchtext und Preise", () => {
-    const source = readFileSync(new URL("./data.ts", import.meta.url), "utf8");
+    // Nutzer 11.12.2026 21:29: exakt Phantom-heroImage/-Alt wie Startseite ergänzen.
+    const source = readFileSync(new URL("./data.ts", import.meta.url), "utf8")
+      .replace("\n    heroImage: \"https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/tbtGIwcJwWJQDtge.webp\",\n    heroImageAlt: \"Das Phantom der Oper – Christine und das maskierte Phantom im Versteck (Foto 08) © Julian Huke Photography\",", "");
     const start = source.indexOf('\n  {\n    id: "dreihaselnuesse",');
     const end = source.indexOf('\n  {\n    id:', start + 1);
     expect(start).toBeGreaterThan(0);

@@ -159,15 +159,7 @@ describe("Spielort- und Bildsicherheit", () => {
     }
   });
 
-  it.each(getFeaturedMusicals())("zeigt für $id die Detailquelle außer dem freigegebenen Home-only-Phantom-Foto", show => {
-    if (show.id === "phantom-der-oper") {
-      expect(getHomeShowPhoto(show)).toEqual({
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/tbtGIwcJwWJQDtge.webp",
-        alt: show.gallery![7].alt,
-      });
-      expect(getHomeShowPhoto(show).src).not.toBe(show.heroImage || show.image);
-      return;
-    }
+  it.each(getFeaturedMusicals())("zeigt für $id dasselbe Headerfoto und denselben Alttext auf Start- und Detailseite", show => {
     expect(getHomeShowPhoto(show)).toEqual({
       src: show.heroImage || show.image,
       alt: show.heroImageAlt || show.title,

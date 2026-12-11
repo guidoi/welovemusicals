@@ -251,8 +251,9 @@
     }
   }
 
-  /* Phantom: beide Gesichter und Maske im Startslider auf allen Geräten sichtbar halten. */
-  .musical-detail-page[data-testid="home-show-carousel"] .musical-detail-hero img[data-photo-musical-id="phantom-der-oper"] {
+  /* Phantom: gleiches Foto mit beiden Gesichtern und Maske auf Start- und Detailseite. */
+  .musical-detail-page[data-testid="home-show-carousel"] .musical-detail-hero img[data-photo-musical-id="phantom-der-oper"],
+  .musical-detail-page[data-testid="musical-detail-page"][data-musical-id="phantom-der-oper"] .musical-detail-hero img {
     object-position: 62% 27% !important;
   }
 

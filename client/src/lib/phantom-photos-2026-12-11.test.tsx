@@ -101,7 +101,7 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
     });
   });
 
-  it("wählt ausschließlich im Home-Header Foto 08 samt Alttext und internem Link, ohne Daten zu mutieren", () => {
+  it("wählt Foto 08 samt Alttext und internem Link im Home-Header, identisch zur Detailquelle und ohne Datenmutation", () => {
     const before = JSON.stringify(phantom);
     const photo = getHomeShowPhoto(phantom);
     expect(photo).toEqual({ src: expectedUrls[7], alt: phantom.gallery![7].alt });
@@ -120,7 +120,7 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
     expect(markup).not.toContain(phantom.homepageArtworkImage!);
     expect(markup).not.toContain(phantom.keyvisual!);
     for (const gallery of [undefined, [], phantom.gallery!.slice(0, 7)]) {
-      expect(getHomeShowPhoto({ ...phantom, gallery })).toEqual({ src: phantom.image, alt: phantom.title });
+      expect(getHomeShowPhoto({ ...phantom, gallery })).toEqual({ src: phantom.heroImage, alt: phantom.heroImageAlt });
     }
     // Alle übrigen Produktionen behalten ihre bisherige Hero-/Bildauswahl.
     for (const show of musicals.filter(({ id }) => id !== phantom.id)) {
@@ -129,7 +129,7 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
     expect(JSON.stringify(phantom)).toBe(before);
   });
 
-  it("bewahrt Detailheader, Artwork und alle Datenbytes außerhalb der Phantom-Galerie gegenüber 5683d3dd", () => {
+  it("gleicht den Detailheader an Foto 08 an und bewahrt Artwork sowie alle Datenbytes außerhalb freigegebener Phantom-Bildfelder", () => {
     expect({
       image: phantom.image,
       heroImage: phantom.heroImage,
@@ -141,8 +141,8 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
       homepageArtworkObjectPosition: phantom.homepageArtworkObjectPosition,
     }).toEqual({
       image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/foto-treppe_a010547a.webp",
-      heroImage: undefined,
-      heroImageAlt: undefined,
+      heroImage: expectedUrls[7],
+      heroImageAlt: phantom.gallery![7].alt,
       heroImageFit: undefined,
       keyvisual: `${cdn}UPYhaZtVKAyWRHIF.webp`,
       keyvisualLandscape: undefined,
@@ -152,11 +152,12 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
     expect(detailSource).toContain("src={musical.heroImage || musical.image}");
     expect(detailSource).toContain("alt={musical.heroImageAlt || musical.title}");
     expect(detailSource).not.toContain("getHomeShowPhoto");
-    const { gallery: _gallery, galleryPreserveAspectRatio: _preserve, ...unchanged } = phantom;
+    const { gallery: _gallery, galleryPreserveAspectRatio: _preserve, heroImage: _hero, heroImageAlt: _heroAlt, ...unchanged } = phantom;
     expect(sha256(JSON.stringify(canonicalize(unchanged))))
       .toBe("8e385f004645d5e751b6c18bce2b60600cf626034e3be442e093a3d1aef758e2");
     // Hash aus git show 5683d3dd:client/src/lib/data.ts, nur diese beiden
-    // Phantom-Felder normalisiert. Schützt auch alle anderen Shows, Preise,
+    // Galerie-Felder sowie exakt die am 11.12. um 21:29 freigegebenen
+    // Phantom-Herofelder normalisiert. Schützt auch alle anderen Shows, Preise,
     // Touren, Affiliate-/Metadaten, Identitäten, Aktivierung und Reihenfolge.
     const start = dataSource.indexOf('\n  {\n    id: "phantom-der-oper",');
     expect(start).toBeGreaterThanOrEqual(0);
@@ -165,6 +166,7 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
     const block = dataSource.slice(start, end);
     expect(block.match(/\n    gallery: \[/g)).toHaveLength(1);
     const normalizedBlock = block
+      .replace("\n    heroImage: \"https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/tbtGIwcJwWJQDtge.webp\",\n    heroImageAlt: \"Das Phantom der Oper – Christine und das maskierte Phantom im Versteck (Foto 08) © Julian Huke Photography\",", "")
       .replace(/\n    galleryPreserveAspectRatio: true,(?=\n    gallery:)/, "")
       .replace(/\n    gallery: \[[\s\S]*?\n    \],/, "\n    gallery: [/* autorisierte Phantom-Galerie */],");
     const normalizedPhantom = dataSource.slice(0, start) + normalizedBlock + dataSource.slice(end);
@@ -180,7 +182,7 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
       .toBe("44750eda258825db5a7f4b722f9046ba5768b28221a5ad99db7df75a1379be89");
   });
 
-  it("begrenzt den 62%/27%-Crop auf aktive und retained Home-Fotos und erhält 5000 ms sowie die Top-Reihenfolge", () => {
+  it("begrenzt den gemeinsamen 62%/27%-Crop auf Phantom-Homefotos und -Detailheader und erhält 5000 ms sowie die Top-Reihenfolge", () => {
     const selector = '.musical-detail-page[data-testid="home-show-carousel"] .musical-detail-hero img[data-photo-musical-id="phantom-der-oper"]';
     const phantomStart = css.indexOf("/* Phantom:");
     const aschenbroedelStart = css.indexOf("/* Aschenbrödel:");
@@ -190,7 +192,10 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
     expect(scopedRule).not.toContain("@media");
     expect(scopedRule.match(/\{/g)).toHaveLength(1);
     const rule = scopedRule.slice(scopedRule.indexOf("*/") + 2).trim();
-    expect(rule.slice(0, rule.indexOf("{")).trim()).toBe(selector);
+    expect(rule.slice(0, rule.indexOf("{")).split(",").map(value => value.trim())).toEqual([
+      selector,
+      '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="phantom-der-oper"] .musical-detail-hero img',
+    ]);
     expect(rule.slice(rule.indexOf("{") + 1, rule.indexOf("}")).trim())
       .toBe("object-position: 62% 27% !important;");
     expect(css.match(/img\[data-photo-musical-id="phantom-der-oper"\]/g)).toHaveLength(1);
