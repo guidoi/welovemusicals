@@ -476,8 +476,7 @@ html {
   text-underline-offset: 4px;
 }
 
-.news-marquee__link:focus-visible,
-.news-marquee__toggle:focus-visible {
+.news-marquee__link:focus-visible {
   outline: 2px solid #171717;
   outline-offset: -4px;
   border-radius: 2px;
@@ -487,31 +486,6 @@ html {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-}
-
-.news-marquee__toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 44px;
-  min-height: 44px;
-  border-left: 1px solid rgb(23 23 23 / 20%);
-  cursor: pointer;
-}
-
-.news-marquee__toggle:hover {
-  background: rgb(23 23 23 / 8%);
-}
-
-.news-marquee[data-paused="true"] .news-marquee__track {
-  animation-play-state: paused;
-}
-
-@media (hover: hover) {
-  .news-marquee__viewport:hover .news-marquee__track {
-    animation-play-state: paused;
-  }
 }
 
 /* Beim Tabben bleiben alle drei Originalmeldungen erreichbar und sichtbar. */
@@ -536,13 +510,12 @@ html {
 
 @media (min-width: 768px) {
   .news-marquee__link { min-height: 48px; font-size: 15px; }
-  .news-marquee__toggle { min-height: 48px; width: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .news-marquee__track { width: 100%; animation: none; transform: none; }
   .news-marquee__group { min-width: 0; width: 100%; flex-wrap: wrap; justify-content: flex-start; }
-  .news-marquee__group[aria-hidden="true"], .news-marquee__toggle { display: none; }
+  .news-marquee__group[aria-hidden="true"] { display: none; }
   .news-marquee__item { max-width: 100%; white-space: normal; }
   .news-marquee__link { padding: 8px 0; }
 }

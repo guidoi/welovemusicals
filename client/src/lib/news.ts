@@ -48,7 +48,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   },
   {
     slug: "der-kleine-lord-musical-tournee-2027-2028",
-    title: "DER KLEINE LORD geht 2027/2028 auf Tournee",
+    title: "DER KLEINE LORD geht 2027/2028 auf Tour",
     teaser: "Nach der Berliner Spielzeit im BlueMax Theater tourt das Weihnachtsmusical von November 2027 bis Januar 2028 durch 20 weitere Städte, darunter Rostock, Koblenz, Leipzig und Linz.",
     body: [
       "DER KLEINE LORD – Das Musical spielt bis 30. Dezember 2026 im BlueMax Theater am Potsdamer Platz in Berlin. Für die folgende Wintersaison ist eine Tournee angekündigt.",

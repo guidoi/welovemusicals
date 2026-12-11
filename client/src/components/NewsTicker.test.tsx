@@ -72,11 +72,13 @@ const anchors = (markup: string) => markup.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? 
     expect(markup).not.toContain("aria-live");
   });
 
-  it("bietet eine beschriftete Pausentaste und bleibt text-only", () => {
+  it("läuft ohne Pausentaste und bleibt text-only", () => {
     const markup = renderToStaticMarkup(<NewsTicker articles={articles} />);
-    expect(markup).toContain('aria-label="Newsticker pausieren"');
-    expect(markup).toContain('aria-pressed="false"');
-    expect(markup).toContain('data-paused="false"');
+    expect(markup).not.toContain("<button");
+    expect(markup).not.toContain("news-marquee__toggle");
+    expect(markup).not.toContain("data-paused");
+    expect(markup).not.toContain("lucide-pause");
+    expect(markup).not.toContain("lucide-play");
     expect(markup).not.toMatch(/<(?:img|picture|h[1-6])\b/);
     for (const item of articles) {
       expect(markup).not.toContain(item.image);
@@ -100,15 +102,16 @@ const anchors = (markup: string) => markup.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? 
     }
   });
 
-  it("kapselt Animation, Hoverpause, Tastaturmodus und reduzierte Bewegung im Ticker", () => {
+  it("läuft auch bei Hover weiter und erhält Tastaturmodus und reduzierte Bewegung", () => {
     const source = readFileSync(new URL("./NewsTicker.tsx", import.meta.url), "utf8");
     const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
     expect(source).toMatch(/articles\.slice\(0, 3\)/);
     expect(source).not.toMatch(/\b(?:setInterval|setTimeout|requestAnimationFrame)\b|<marquee\b/);
     expect(css).toContain("@keyframes home-news-marquee");
     expect(css).toContain("transform: translateX(-50%)");
-    expect(css).toContain('.news-marquee[data-paused="true"] .news-marquee__track');
-    expect(css).toContain(".news-marquee__viewport:hover .news-marquee__track");
+    expect(css).not.toContain('.news-marquee[data-paused="true"] .news-marquee__track');
+    expect(css).not.toContain(".news-marquee__viewport:hover .news-marquee__track");
+    expect(css).not.toContain("news-marquee__toggle");
     expect(css).toContain(".news-marquee__track:has(.news-marquee__link:focus-visible)");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
     expect(css).toContain("min-height: 44px;");

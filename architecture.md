@@ -10,9 +10,9 @@ Die vorhandene Theatrical-Noir-/Art-Deco-Gestaltung mit nahezu schwarzem Header,
 
 `Home.tsx` bindet unmittelbar nach `HomeShowCarousel` die bestehende Komponente `NewsTicker` mit `getLatestNews(3)` ein. Die vorhandenen Newsdaten und ihre Sortierung bleiben die einzige Inhaltsquelle. Links nutzen `getNewsUrl` und Wouter.
 
-Eine auf die Newsleiste beschränkte CSS-Animation verschiebt zwei identische Gruppen um genau eine Gruppenbreite. Die zweite Gruppe ist für assistive Technik und Tastaturnavigation verborgen. Keine Timer, neue Bibliotheken oder Änderungen am Fotoslider. Der einzige lokale React-State steuert Pause/Fortsetzen. Hover pausiert; Tastaturfokus und reduzierte Bewegung schalten auf einen statischen, zugänglichen Lesemodus um.
+Eine auf die Newsleiste beschränkte CSS-Animation verschiebt zwei identische Gruppen um genau eine Gruppenbreite. Die zweite Gruppe ist für assistive Technik und Tastaturnavigation verborgen. Keine Timer, neue Bibliotheken oder Änderungen am Fotoslider. Die Komponente benötigt keinen lokalen React-State und hat auf Nutzerwunsch keine Pausentaste. Hover unterbricht die Animation nicht; Tastaturfokus und reduzierte Bewegung schalten weiterhin auf einen statischen, zugänglichen Lesemodus um.
 
-Die Leiste bleibt im normalen Dokumentfluss zwischen Fotoslider und Top-Empfehlungen. Die bestehenden Header- und Contentabstände werden nicht überschrieben. Tests prüfen Top-3-Begrenzung, interne Links, Wiederholung, Barrierefreiheit und Einfügeposition; Browser-QA prüft Bewegung, Pause, Tastatur, reduzierte Bewegung, Mobil/Desktop und Seitenüberlauf.
+Die Leiste bleibt im normalen Dokumentfluss zwischen Fotoslider und Top-Empfehlungen. Die bestehenden Header- und Contentabstände werden nicht überschrieben. Tests prüfen Top-3-Begrenzung, interne Links, Wiederholung, Barrierefreiheit und Einfügeposition; Browser-QA prüft durchgehende Bewegung auch bei Hover, fehlende Pausentaste, Tastatur, reduzierte Bewegung, Mobil/Desktop und Seitenüberlauf.
 
 ## Abgerundete Startslider-Titelfläche
 

@@ -1,11 +1,10 @@
-import { useState, type CSSProperties } from "react";
-import { Heart, Pause, Play } from "lucide-react";
+import { type CSSProperties } from "react";
+import { Heart } from "lucide-react";
 import { Link } from "wouter";
 import { getNewsUrl, type NewsArticle } from "@/lib/news";
 
 /** Eine durchgehende Top-3-Laufschrift; Wiederholung nur für den nahtlosen Übergang. */
 export default function NewsTicker({ articles }: { articles: NewsArticle[] }) {
-  const [paused, setPaused] = useState(false);
   const headlines = articles.slice(0, 3);
   if (headlines.length === 0) return null;
 
@@ -17,7 +16,6 @@ export default function NewsTicker({ articles }: { articles: NewsArticle[] }) {
     <nav
       aria-label="Musical-News"
       data-testid="home-news-ticker"
-      data-paused={paused}
       className="news-marquee"
       style={style}
     >
@@ -57,15 +55,6 @@ export default function NewsTicker({ articles }: { articles: NewsArticle[] }) {
           ))}
         </div>
       </div>
-      <button
-        type="button"
-        className="news-marquee__toggle"
-        aria-label={paused ? "Newsticker fortsetzen" : "Newsticker pausieren"}
-        aria-pressed={paused}
-        onClick={() => setPaused((current) => !current)}
-      >
-        {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-      </button>
     </nav>
   );
 }
