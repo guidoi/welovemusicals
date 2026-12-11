@@ -4,7 +4,7 @@ Die bestehende Website verwendet React 19, TypeScript, Tailwind 4, Vite, Wouter,
 
 ## Gestaltung
 
-Die vorhandene Theatrical-Noir-/Art-Deco-Gestaltung mit nahezu schwarzem Header, dunklen Grauflächen, goldenen Akzenten und kräftigen showbezogenen Detailfarben bleibt erhalten. Die neue Newsleiste nimmt das bestehende Gold als Hintergrund auf und verwendet dunkle, gut lesbare Schrift sowie kleine vierzackige Sterne als Trenner. Sie ist eine einzelne schmale Zeile, kein weiterer großflächiger Inhaltsblock.
+Die vorhandene Theatrical-Noir-/Art-Deco-Gestaltung mit nahezu schwarzem Header, dunklen Grauflächen, goldenen Akzenten und kräftigen showbezogenen Detailfarben bleibt erhalten. Die Newsleiste nimmt das bestehende Gold als Hintergrund auf und verwendet dunkle, gut lesbare Schrift sowie kleine offene Herz-Linienicons als Trenner. Die Herzicons stammen aus der vorhandenen Lucide-Bibliothek, sind ungefüllt und für assistive Technik verborgen. Sie ersetzen den vierzackigen Stern. Die Leiste bleibt eine einzelne schmale Zeile, kein weiterer großflächiger Inhaltsblock.
 
 ## Newsleiste
 

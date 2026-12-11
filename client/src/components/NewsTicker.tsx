@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { Pause, Play } from "lucide-react";
+import { Heart, Pause, Play } from "lucide-react";
 import { Link } from "wouter";
 import { getNewsUrl, type NewsArticle } from "@/lib/news";
 
@@ -50,7 +50,7 @@ export default function NewsTicker({ articles }: { articles: NewsArticle[] }) {
                   >
                     {article.title}
                   </Link>
-                  <span className="news-marquee__star" aria-hidden="true">✦</span>
+                  <Heart className="news-marquee__separator" size={18} strokeWidth={1.8} aria-hidden="true" />
                 </span>
               ))}
             </div>

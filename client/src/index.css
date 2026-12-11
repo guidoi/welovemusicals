@@ -483,9 +483,10 @@ html {
   border-radius: 2px;
 }
 
-.news-marquee__star {
-  font-size: 18px;
-  line-height: 1;
+.news-marquee__separator {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .news-marquee__toggle {
@@ -544,7 +545,6 @@ html {
   .news-marquee__group[aria-hidden="true"], .news-marquee__toggle { display: none; }
   .news-marquee__item { max-width: 100%; white-space: normal; }
   .news-marquee__link { padding: 8px 0; }
-  .news-marquee__star { flex-shrink: 0; }
 }
 
 /* Nutzerwunsch: Semmel-artige Titelhinterlegung, weich und rund statt Buchstabenschatten. */

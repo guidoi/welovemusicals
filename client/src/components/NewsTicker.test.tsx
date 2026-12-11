@@ -35,8 +35,17 @@ const anchors = (markup: string) => markup.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? 
     }
     for (const item of articles.slice(3)) expect(markup).not.toContain(item.title);
     expect(anchors(markup)).toHaveLength(6);
-    expect(markup.match(/class="news-marquee__star"/g)).toHaveLength(6);
-    expect(markup).toContain("✦");
+    const separators = markup.match(/<svg\b[^>]*class="[^"]*news-marquee__separator[^"]*"[^>]*>/g) ?? [];
+    expect(separators).toHaveLength(6);
+    for (const separator of separators) {
+      expect(separator).toContain("lucide-heart");
+      expect(separator).toContain('fill="none"');
+      expect(separator).toContain('stroke="currentColor"');
+      expect(separator).toContain('stroke-width="1.8"');
+      expect(separator).toContain('aria-hidden="true"');
+    }
+    expect(markup).not.toContain("✦");
+    expect(markup).not.toContain("news-marquee__star");
   });
 
   it("verlinkt jede Schlagzeile einschließlich Wiederholung intern auf ihren Artikel", () => {

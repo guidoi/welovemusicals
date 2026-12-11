@@ -6,7 +6,7 @@ Die bestehende deutschsprachige Musical- und Affiliate-Website bleibt in ihrer I
 
 Der Fotoslider zeigt die zwölf Top-Shows in der bestehenden redaktionellen Reihenfolge, mit fünf Sekunden pro Show und internen Links zu den Detailseiten. Fotoquellen, Ausschnitte, schattenlose Headertexte, Höhen und Abstände bleiben unverändert. Phantom verwendet ausschließlich im Startslider Foto 08; die vollständige Galerie enthält Fotos 01–09 im Originalseitenverhältnis.
 
-Direkt nach dem Fotoslider und vor den Top Musical-Empfehlungen steht eine schlanke, vollbreite News-Laufschrift. Sie zeigt die drei neuesten vorhandenen redaktionellen Schlagzeilen als durchgehende Zeile, getrennt durch Sternchen. Es gibt keine Fotos, Teaserabsätze, große Newsbox oder zusätzliche Überschrift. Die neue Laufschrift ersetzt die frühere Vorgabe, keinen Startseiten-Ticker einzubinden.
+Direkt nach dem Fotoslider und vor den Top Musical-Empfehlungen steht eine schlanke, vollbreite News-Laufschrift. Sie zeigt die drei neuesten vorhandenen redaktionellen Schlagzeilen als durchgehende Zeile, getrennt durch kleine offene Herz-Linienicons, dunkel auf Gold, ohne Emoji-Look. Der frühere vierzackige Stern wird nicht mehr verwendet. Es gibt keine Fotos, Teaserabsätze, große Newsbox oder zusätzliche Überschrift. Die neue Laufschrift ersetzt die frühere Vorgabe, keinen Startseiten-Ticker einzubinden.
 
 Die Zeile läuft ruhig und nahtlos von rechts nach links. Jede Meldung verlinkt intern auf ihren Newsartikel. Eine kompakte Pause-/Fortsetzen-Taste, Pause bei Mausberührung und eine lesbare Tastaturnavigation ermöglichen ruhiges Lesen. Bei reduzierter Bewegung bleibt die Zeile ohne automatische Animation vollständig zugänglich. Mobile und Desktop dürfen keinen seitlichen Seitenüberlauf erhalten.
 
