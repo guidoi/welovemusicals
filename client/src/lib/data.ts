@@ -2638,6 +2638,11 @@ export function getActiveMusicalCountByCity(cityName: string, catalog: Musical[]
   return getActiveMusicalsByCity(cityName, catalog).length;
 }
 
+/** Nur Städte mit laufendem, künftigem oder offen angekündigtem aktivem Programm. */
+export function getActiveCities(catalog: Musical[] = musicals): City[] {
+  return cities.filter((city) => getActiveMusicalCountByCity(city.name, catalog) > 0);
+}
+
 export function getCityBySlug(slug: string): City | undefined {
   return cities.find((c) => c.slug === slug);
 }
@@ -2703,8 +2708,8 @@ export const FOOTER_DACH_CITY_SLUGS = [
   "zuerich",
 ] as const;
 
-export function getFooterDachCities(): City[] {
-  const citiesBySlug = new Map(cities.map((city) => [city.slug, city]));
+export function getFooterDachCities(catalog: Musical[] = musicals): City[] {
+  const citiesBySlug = new Map(getActiveCities(catalog).map((city) => [city.slug, city]));
   return FOOTER_DACH_CITY_SLUGS.map((slug) => citiesBySlug.get(slug)).filter(
     (city): city is City => Boolean(city),
   );

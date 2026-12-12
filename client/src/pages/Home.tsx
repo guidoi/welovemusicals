@@ -24,7 +24,7 @@ import MusicalFilters from "@/components/MusicalFilters";
 import PlzSearch, { musicalInRadius, type PlzSearchState } from "@/components/PlzSearch";
 import {
   musicals,
-  cities,
+  getActiveCities,
   ACTIVE_MUSICAL_IDS,
   FEATURED_MUSICAL_IDS,
   getAdditionalMusicals,
@@ -776,7 +776,7 @@ export default function Home() {
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
-            {[...cities].sort((a, b) => a.name.localeCompare(b.name, "de")).map((city, i) => (
+            {getActiveCities(managedMusicals).sort((a, b) => a.name.localeCompare(b.name, "de")).map((city, i) => (
               <CityCard key={city.slug} city={city} index={i} />
             ))}
           </div>

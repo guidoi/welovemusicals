@@ -16,7 +16,7 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MusicalCard from "@/components/MusicalCard";
-import { getCityBySlug, getActiveMusicalsByCity, getActiveMusicalCountByCity, cities } from "@/lib/data";
+import { getActiveCities, getActiveMusicalsByCity, getActiveMusicalCountByCity } from "@/lib/data";
 import { useSEO } from "@/hooks/useSEO";
 import SchemaOrgCity from "@/components/SchemaOrgCity";
 import { scheduleScrollToTop } from "@/lib/route-scroll";
@@ -32,7 +32,8 @@ import { KDL_TRAVELCIRCUS_OFFER } from "@/lib/travelcircus-offers";
 export default function CityDetail() {
   const params = useParams<{ slug: string }>();
   const { musicals: managedMusicals } = useManagedMusicals();
-  const city = getCityBySlug(params.slug || "");
+  const activeCities = getActiveCities(managedMusicals);
+  const city = activeCities.find((candidate) => candidate.slug === params.slug);
   const cityMusicals = city ? getActiveMusicalsByCity(city.name, managedMusicals) : [];
   const musicalCount = cityMusicals.length;
 
@@ -83,7 +84,7 @@ export default function CityDetail() {
   }
 
   const cityProgram = getCityProgramOverview(city.name, cityMusicals);
-  const otherCities = [...cities].sort((a, b) => a.name.localeCompare(b.name, "de")).filter((c) => c.slug !== city.slug).slice(0, 5);
+  const otherCities = activeCities.sort((a, b) => a.name.localeCompare(b.name, "de")).filter((c) => c.slug !== city.slug).slice(0, 5);
 
   return (
     <>

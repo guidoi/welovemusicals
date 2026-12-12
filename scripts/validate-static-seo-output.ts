@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { getNewsArticles, getNewsMusicals, getNewsUrl } from "../client/src/lib/news";
 import { resolve } from "node:path";
-import { cities, getActiveMusicalsByCity, getCityBySlug, getMusicalBySlug, hasActiveTourDateForCity } from "../client/src/lib/data";
+import { cities, getActiveCities, getActiveMusicalsByCity, getCityBySlug, getMusicalBySlug, hasActiveTourDateForCity } from "../client/src/lib/data";
 import { getCitySeo } from "../client/src/lib/city-seo";
 import { getCityProgramOverview } from "../client/src/lib/city-program-overview";
 import { getMusicalSeo } from "../client/src/lib/musical-seo";
@@ -219,7 +219,20 @@ async function main() {
 
   await assertStaticHtmlHasNoBlockedInternalLinks();
 
-  for (const city of cities) {
+  const activeCities = getActiveCities();
+  const activeSlugs = new Set(activeCities.map((city) => city.slug));
+  const generatedCities = await readdir(resolve(DIST_ROOT, "stadt"));
+  if (generatedCities.some((slug) => !activeSlugs.has(slug))) {
+    throw new Error("Ausgeblendete Stadtseiten dürfen nicht statisch erzeugt werden");
+  }
+  for (const filePath of await listHtmlFiles(DIST_ROOT)) {
+    const html = await readFile(filePath, "utf8");
+    for (const [, slug] of html.matchAll(/href="\/stadt\/([^"/#?]+)"/g)) {
+      if (!activeSlugs.has(slug)) throw new Error(`Link zu ausgeblendeter Stadt: ${slug}`);
+    }
+  }
+
+  for (const city of activeCities) {
     const html = await readFile(resolve(DIST_ROOT, "stadt", city.slug, "index.html"), "utf8");
     const program = getCityProgramOverview(city.name, getActiveMusicalsByCity(city.name));
     const overviewIndex = html.indexOf('data-testid="city-program-overview"');

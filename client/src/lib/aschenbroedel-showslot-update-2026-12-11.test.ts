@@ -123,8 +123,9 @@ describe("Aschenbrödel – vollständige Showslot-Ergebnisseiten vom 11.12.2026
     const normalized = source.slice(start, end)
       .replace(/    cities: \[[^\n]*\],/, '    cities: [/* autorisierter Tourabgleich 11.12.2026 */],')
       .replace(/    tourDates: \[[\s\S]*?\n    \],/, '    tourDates: [/* autorisierter Tourabgleich 11.12.2026 */],');
+    // Nutzer 12.12.2026 23:57: nur getActiveCities und Footerfilter ergänzt; Daten unverändert (active-cities.test.ts).
     expect(createHash("sha256").update(source.slice(0, start) + normalized + source.slice(end)).digest("hex"))
-      .toBe("ff8bcebd49550ca805a0c65bc3089d22a4f272f0d005e2ae5f1d42d05f3d925c");
+      .toBe("d9f4ce0006da534a05110f310940ab5b041ca7c1c40537abfedbdb3972db7c28");
     expect(musical.seoDescription).toBe("Drei Haselnüsse für Aschenbrödel – Das Musical von 2026 bis 2028: aktuell 75 Städte in Deutschland und Österreich. Tickets ab 40,49 € sichern.");
   });
 });

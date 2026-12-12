@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  cities,
+  getActiveCities,
   getActiveMusicals,
   getActiveMusicalsByCity,
   getFeaturedMusicals,
@@ -265,7 +265,7 @@ function createMusicalContent(musical: Musical, heading: string, priceFrom?: str
       : [...(musical.city ? [musical.city] : []), ...(musical.cities ?? [])],
   ));
   const cityLinks = musicalCities
-    .map((cityName) => cities.find((city) => city.name === cityName))
+    .map((cityName) => getActiveCities().find((city) => city.name === cityName))
     .filter((city): city is City => Boolean(city))
     .slice(0, 12)
     .map((city) => `<a href="/stadt/${escapeHtml(city.slug)}">Musicals in ${escapeHtml(city.name)}</a>`)
@@ -303,7 +303,7 @@ function createHomeContent(): string {
   const musicalLinks = getHomepageMusicals()
     .map((musical) => `<li><a href="/musical/${escapeHtml(musical.slug)}">${escapeHtml(musical.title)}</a></li>`)
     .join("");
-  const activeCities = cities.filter((city) => getActiveMusicalsByCity(city.name).length > 0);
+  const activeCities = getActiveCities();
   const cityLinks = activeCities
     .map((city) => `<li><a href="/stadt/${escapeHtml(city.slug)}">Musicals in ${escapeHtml(city.name)}</a></li>`)
     .join("");
@@ -440,7 +440,7 @@ async function main() {
     ),
     createNewsListPage(),
     ...getNewsArticles().map(createNewsArticlePage),
-    ...cities.map(createCityPage),
+    ...getActiveCities().map(createCityPage),
     ...createMusicalPages(activeMusicals, priceOverrides),
   ];
 

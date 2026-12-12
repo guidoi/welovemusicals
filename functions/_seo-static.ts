@@ -1,4 +1,4 @@
-import { getActiveMusicals, musicals } from "../client/src/lib/data";
+import { getActiveCities, getActiveMusicals, musicals } from "../client/src/lib/data";
 
 export type StaticAssetFetcher = {
   fetch: (input: Request | URL | string) => Promise<Response>;
@@ -84,6 +84,13 @@ export async function serveCanonicalSeoRoute(
   const slug = context.params.slug;
   if (!slug || !PUBLIC_SLUG.test(slug)) {
     return new Response("Not Found", { status: 404 });
+  }
+
+  if (routeSegment === "stadt" && !getActiveCities().some((city) => city.slug === slug)) {
+    return new Response(context.request.method === "HEAD" ? null : "Not Found", {
+      status: 404,
+      headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+    });
   }
 
   if (routeSegment === "musical") {

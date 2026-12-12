@@ -6,7 +6,7 @@
  * Alle Termine einer Stadt werden chronologisch untereinander angezeigt.
  * Abgelaufene Termine (endDate < heute) werden automatisch ausgeblendet.
  */
-import { cities, type MusicalTourDate, type MusicalSeasonAnnouncement } from "@/lib/data";
+import { getActiveCities, type MusicalTourDate, type MusicalSeasonAnnouncement } from "@/lib/data";
 import SeasonAnnouncementCard from "@/components/SeasonAnnouncementCard";
 import TravelcircusTourCta from "@/components/TravelcircusTourCta";
 import type { TravelcircusOffer } from "@/lib/travelcircus-offers";
@@ -133,6 +133,7 @@ export default function TourDates({
   // Nach Stadt gruppieren (alphabetisch nach Stadtname sortiert)
   const grouped = groupByCity(filteredDates);
   const sortedCityEntries = Object.entries(grouped).sort(([a], [b]) => compareCities(a, b));
+  const activeCities = getActiveCities();
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr + "T12:00:00");
@@ -213,7 +214,7 @@ export default function TourDates({
         <div className={forceDropdown ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" : "flex flex-col gap-4 max-w-2xl mx-auto"}>
           {sortedCityEntries.map(([city, dates]) => {
             const firstDate = dates[0];
-            const citySlug = cities.find((candidate) => candidate.name === city)?.slug;
+            const citySlug = activeCities.find((candidate) => candidate.name === city)?.slug;
             return (
               <div
                 key={city}

@@ -179,7 +179,8 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     expect(stableHash({ ...aschenbroedelOriginalTour, featured: false })).toBe("fc0b1bf1a74bcb78c2f6bf5a7a9ddaa03b9d99e4ec4ff01674f767d8370b72e4");
     // Nutzer 11.12.2026 09:55: nur Phantom-Galerie 01–09 und Originalformat-Opt-in.
     // Alle übrigen Phantom-Felder gegen Baseline 5683d3dd zusätzlich schützen.
-    const { gallery: _phantomGallery, galleryPreserveAspectRatio: _phantomPreserve, ...phantomUnchanged } =
+    // Bereits freigegeben am 11.12.21:29: heroImage/Alt identisch zum Startslider, separat im Phantom-Test exakt geprüft.
+    const { gallery: _phantomGallery, galleryPreserveAspectRatio: _phantomPreserve, heroImage: _phantomHero, heroImageAlt: _phantomHeroAlt, ...phantomUnchanged } =
       otherMusicals.find(({ id }) => id === "phantom-der-oper")!;
     expect(stableHash(phantomUnchanged)).toBe("8e385f004645d5e751b6c18bce2b60600cf626034e3be442e093a3d1aef758e2");
     expect(Object.fromEntries(otherMusicals.map((musical) => [musical.id, stableHash(musical.id === "dreihaselnuesse" ? aschenbroedelOriginalTour : musical)])))
@@ -212,8 +213,8 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
         "gloeckner-von-notre-dame": "afb38d7dbbb5e064b8fca6c19be18557dbbae637916b32b71425789de4509028",
         // Nutzerfreigabe 28.11.2026 02:04: Phantom-Artwork auf der Startseite.
         // Nutzer 11.12.2026 09:55: neun gelieferte Galeriefotos mit Credits und Originalformat-Opt-in;
-        // Detailheader, Artwork und alle übrigen Felder oben unverändert abgesichert.
-        "phantom-der-oper": "6dac9d3b2c005406579b884670b5f715f72ed09d4350d875107cfacdbceb1327",
+        // 11.12.21:29: vorhandenes Foto08 auch im Detailheader; Baseline vor diesem Stadtauftrag bestätigt.
+        "phantom-der-oper": "71589624141eb39ff6fe894886c96df0c93685e3223980d9c9fabad94aa894be",
       });
   });
 

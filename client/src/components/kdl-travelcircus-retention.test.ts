@@ -37,7 +37,8 @@ const protectedSources = [
     // in phantom-photos-2026-12-11.test.tsx gesichert; keine anderen Schutzwerte geändert.
     // Nutzer 11.12.2026: nur Aschenbrödel-Städte/Tourdelta, übrige Bytes separat normalisiert geschützt.
     // Nutzer 11.12.2026 21:29: ausschließlich Phantom-heroImage und -Alt identisch zum Startslider.
-    sha256: "1972c84bd4ea3fe6a15c52c2814b9334ccaf03f58545d1dcb62e8583688111f1",
+    // Nutzer 12.12.2026 23:57: getActiveCities und Footerfilter; übrige Bytes zusätzlich in active-cities.test.ts normalisiert geschützt.
+    sha256: "ae35b745c93eb26a849d523a272514e4b43af183c5b3c715450a5bcffa8694a2",
   },
   {
     path: "client/src/contexts/ConsentContext.tsx",
@@ -78,7 +79,8 @@ const protectedSources = [
     // Zweite Kartenreihe ohne Motion-Transforms erkennen, damit die Leiste nicht vorzeitig verdeckt.
     // Nutzer 11.12.2026 00:58: ausschließlich den Home-Newsticker und seine beiden Imports wieder entfernen.
     // 18:01: Neue Top-3-Marquee-Laufschrift ausdrücklich unter dem Fotoslider gewünscht; nur zwei Imports und Einbindung.
-    sha256: "c52bd55e20cfbd86c776b4a19b2af338821c58e088c198a8b280ab0ceca30387",
+    // Nutzer 12.12.2026 23:57: Stadtteaser nur aus aktivem Stadtprogramm; exakt zwei Ersetzungen, Normalisierung in active-cities.test.ts.
+    sha256: "ad1c30b5aa4288a3bc9e0712d0623a5223e6aa565a0490575f0a5f5eddd35b93",
   },
   {
     // Nutzerfreigabe 28.11.2026 01:23: Menüpunkt News (Links ohne Anker navigieren normal).

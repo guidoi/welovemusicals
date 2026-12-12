@@ -176,8 +176,9 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
     const aschBlock = normalizedPhantom.slice(aschStart, aschEnd)
       .replace(/    cities: \[[^\n]*\],/, '    cities: [/* autorisierter Tourabgleich 11.12.2026 */],')
       .replace(/    tourDates: \[[\s\S]*?\n    \],/, '    tourDates: [/* autorisierter Tourabgleich 11.12.2026 */],');
+    // Nutzer 12.12.2026 23:57: nur getActiveCities und Footerfilter ergänzt; Daten unverändert (active-cities.test.ts).
     expect(sha256(normalizedPhantom.slice(0, aschStart) + aschBlock + normalizedPhantom.slice(aschEnd)))
-      .toBe("44750eda258825db5a7f4b722f9046ba5768b28221a5ad99db7df75a1379be89");
+      .toBe("8c679c170aa4f001dbb03ba64c36cd92a4f7d47dfe49a95fd4b8bd462e09dc2c");
   });
 
   it("begrenzt den gemeinsamen 62%/27%-Crop auf Phantom-Homefotos und -Detailheader und erhält 5000 ms sowie die Top-Reihenfolge", () => {
