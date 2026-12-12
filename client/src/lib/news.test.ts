@@ -115,10 +115,13 @@ describe("News-Einbindung", () => {
     const header = read("client/src/components/Header.tsx");
     expect(header).toContain('if (!href.includes("#")) return;');
   });
-  it("hat nur einen Show-Filter (kein Städtefilter) und verlinkt Quellen nicht", () => {
+  it("zeigt alle News ohne Show-/Städtefilter und verlinkt Quellen nicht", () => {
     const list = read("client/src/pages/NewsList.tsx");
-    expect(list).toContain('data-testid="news-filter-show"');
+    expect(list).not.toContain('data-testid="news-filter-show"');
     expect(list).not.toContain("news-filter-city");
+    expect(list).not.toContain('data-testid="news-filters"');
+    expect(list).not.toContain("Filter zurücksetzen");
+    expect(list).toContain('{articles.map((article) => (');
     const article = read("client/src/pages/NewsArticle.tsx");
     expect(article).not.toContain("sourceUrl");
     expect(read("client/src/lib/news.ts")).not.toMatch(/sourceUrl:/);
@@ -133,5 +136,19 @@ describe("News-Einbindung", () => {
     expect(list).toContain('src={NEWS_LIST_IMAGE} alt="" aria-hidden="true" className="h-full w-full object-cover"');
     expect(list).toContain('{NEWS_LIST_SEO.heading}');
     expect(list).not.toContain('relative h-48 overflow-hidden md:h-64');
+  });
+  it("zeigt das Newsheaderfoto ohne Abdunklung und mit weniger Abstand zum Inhalt", () => {
+    const list = read("client/src/pages/NewsList.tsx");
+    const hero = list.slice(list.indexOf('data-testid="news-list-hero"'), list.indexOf('data-testid="news-list-content"'));
+    expect(hero).not.toContain("bg-gradient");
+    expect(hero).not.toContain("from-black");
+    expect(hero).not.toContain("shadow");
+    expect(list).toContain('data-testid="news-list-content" className="container pt-6 pb-10 md:pt-8 md:pb-14"');
+  });
+  it("verbindet den emotionalen News-Einstieg mit Tourterminen und Spielplanänderungen", () => {
+    const list = read("client/src/pages/NewsList.tsx");
+    expect(list).toContain("Neue Shows, große Premieren und Bühnenmomente, die dein Herz berühren – dazu aktuelle Tourtermine und wichtige Spielplanänderungen. Entdecke, was die Musicalwelt bewegt.");
+    expect(list).toContain('title: withSeoTitleHeart(NEWS_LIST_SEO.title)');
+    expect(list).toContain('description: NEWS_LIST_SEO.description');
   });
 });
