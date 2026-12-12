@@ -12,8 +12,9 @@ afterEach(() => vi.unstubAllGlobals());
 const css = readFileSync(new URL("./NewsTeaserSection.css", import.meta.url), "utf8");
 const list = readFileSync(new URL("../pages/NewsList.tsx", import.meta.url), "utf8");
 const section = readFileSync(new URL("./NewsTeaserSection.tsx", import.meta.url), "utf8");
+const homeCss = readFileSync(new URL("../index.css", import.meta.url), "utf8");
 
-describe("Blaue Hinterlegung der Backstage-Ticker", () => {
+describe("Backstage-Ticker mit identischer Startheader-Titelhinterlegung", () => {
   it("hinterlegt die bestehende Beschriftung im gemeinsamen Newsbereich und behält Goldschrift und Icon", () => {
     const markup = renderToStaticMarkup(<Router ssrPath="/news"><NewsTeaserSection articles={getNewsArticles()} heading="News zur Show" /></Router>);
     const label = markup.match(/<span[^>]*data-testid="news-backstage-label"[^>]*>[\s\S]*?<\/span>/)?.[0];
@@ -31,11 +32,16 @@ describe("Blaue Hinterlegung der Backstage-Ticker", () => {
     expect(list).toContain('data-testid="news-list-content" className="container pt-6 pb-10 md:pt-8 md:pb-14"');
   });
 
-  it("beschränkt weiche blaue Fläche und Schatten auf das Label statt auf Bild oder Buchstaben", () => {
+  it("verwendet exakt den neutralen Startheader-Hinterlegungsstil nur am Label statt am Foto", () => {
+    const homeDeclarations = homeCss.match(/\[data-testid="home-show-carousel"\] \.home-show-title-backdrop\s*\{([^}]+)\}/)?.[1].trim();
+    const labelDeclarations = css.match(/\.news-backstage-label\s*\{([^}]+)\}/)?.[1].trim();
+    expect(homeDeclarations).toBeTruthy();
+    expect(labelDeclarations).toBe(homeDeclarations);
     expect(css).toContain(".news-backstage-label {");
     expect(css).toContain("border-radius: 0.2em;");
-    expect(css).toContain("background: rgb(12 28 56 / 80%);");
-    expect(css).toContain("box-shadow: 0 2px 14px rgb(12 28 56 / 25%);");
+    expect(css).toContain("background: rgb(10 10 10 / 46%);");
+    expect(css).toContain("box-shadow: 0 2px 14px rgb(0 0 0 / 16%);");
+    expect(css).not.toContain("12 28 56");
     expect(css).toContain("text-shadow: none;");
     expect(css).not.toMatch(/\b(img|h1|body)\b/);
   });

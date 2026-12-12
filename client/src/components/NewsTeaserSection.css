@@ -1,7 +1,9 @@
 .news-backstage-label {
-  padding: 0.25em 0.65em;
+  padding: 0.08em 0.22em;
   border-radius: 0.2em;
-  background: rgb(12 28 56 / 80%);
-  box-shadow: 0 2px 14px rgb(12 28 56 / 25%);
+  background: rgb(10 10 10 / 46%);
+  box-shadow: 0 2px 14px rgb(0 0 0 / 16%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   text-shadow: none;
 }
