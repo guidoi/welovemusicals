@@ -3,7 +3,7 @@
  * MusicalCard: Elegante Karte mit Spotlight-Hover-Effekt
  */
 import React from "react";
-import { ArrowUpRight, MapPin, Tag } from "lucide-react";
+import { ArrowUpRight, CalendarDays, MapPin, Tag } from "lucide-react";
 import { Link } from "wouter";
 import { motion, useReducedMotion } from "framer-motion";
 import type { Musical } from "@/lib/data";
@@ -12,6 +12,7 @@ import { getExperienceCategory, getMusicalExperienceCategories } from "@/lib/exp
 import { SALE_BADGE_LAYOUT } from "@/lib/sale-layout";
 import { isSaleActive } from "@/lib/sale";
 import { getTicketProviderBrand } from "@/lib/ticket-provider-brand";
+import { getCityCardProgram } from "@/lib/city-card-program";
 
 interface MusicalCardProps {
   musical: Musical;
@@ -39,8 +40,12 @@ export default function MusicalCard({ musical, index = 0, anchorId, showLocation
     : additionalExperienceCategories;
   const providerLogoWidthClass =
     ticketProviderBrand.id === "eventim" ? "max-w-20 md:max-w-[4.5rem]" : "max-w-32 md:max-w-28";
+  const localProgram = locationCity ? getCityCardProgram(musical, locationCity) : [];
+  const programVenues = Array.from(new Set(localProgram.map((entry) => entry.venue)));
   const localVenue = locationCity
-    ? musical.venuePerCity?.[locationCity]
+    ? localProgram.length > 0
+      ? programVenues.length === 1 ? programVenues[0] : undefined
+      : musical.venuePerCity?.[locationCity]
       ?? musical.tourDates?.find((stop) => stop.city === locationCity)?.venue
       ?? (musical.city === locationCity ? musical.venue : undefined)
     : undefined;
@@ -107,6 +112,17 @@ export default function MusicalCard({ musical, index = 0, anchorId, showLocation
                   <span>{musical.cities?.slice(0, 3).join(", ")}{musical.cities && musical.cities.length > 3 ? ` +${musical.cities.length - 3}` : ""}</span>
                 )}
               </div>
+            )}
+
+            {showLocation && locationCity && localProgram.length > 0 && (
+              <ul data-testid="teaser-city-program" aria-label={`Spieltermine in ${locationCity}`} className="mb-3 space-y-1.5 text-sm leading-relaxed text-muted-foreground">
+                {localProgram.map((entry) => (
+                  <li key={`${entry.venue}-${entry.startDate}-${entry.endDate ?? ""}-${entry.label}`} data-testid="teaser-city-performance" data-city={locationCity} data-venue={entry.venue} className="flex items-start gap-1.5">
+                    <CalendarDays className="mt-1 h-3.5 w-3.5 shrink-0 text-gold/70" aria-hidden="true" />
+                    <span><span className="font-medium text-gold">{entry.label}</span>{programVenues.length > 1 ? ` · ${entry.venue}` : ""}</span>
+                  </li>
+                ))}
+              </ul>
             )}
 
             {/* Erlebniswelt und zeitlich begrenzte Aktion bleiben unter dem Motiv. */}

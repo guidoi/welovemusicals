@@ -14,7 +14,7 @@ Top-Shows werden nicht alphabetisch sortiert; alle übrigen Shows bleiben alphab
 
 ## Standortzeile auf Stadtseiten
 
-Musicalkarten auf einer Stadtseite nennen nur die jeweilige Stadt und, sofern vorhanden, deren zugehörige Spielstätte statt der vollständigen Tourstädte-Aufzählung. Auf der Bremen-Seite zeigt „Der kleine Lord“ entsprechend „Bremen (Metropol Theater)“. Dies gilt konsistent für alle Stadtseiten; Karten außerhalb der Stadtseiten und die vollständigen Tourtermine auf Musical-Detailseiten bleiben unverändert. Stage-Shows behalten auf Stadtseiten ihre bisherige vorrangige Reihenfolge.
+Musicalkarten auf jeder Stadtseite nennen ausschließlich die jeweilige Stadt mit zugehöriger Spielstätte und direkt darunter die dortigen aktuellen beziehungsweise zukünftigen Spieltermine. Keine Aufzählung anderer Tourstädte. Mehrere lokale Gastspiele bleiben chronologisch getrennt, bei unterschiedlichen Theatern wird die Spielstätte je Termin zugeordnet. Bereits beendete Zeiträume entfallen. Laufende feste Spielzeiten nennen das vorhandene Enddatum mit „Bis“, offene Spielzeiten und bestätigte Ankündigungen verwenden ihre vorhandenen Angaben; keine erfundenen Spieltage oder Enddaten. Fehlen lokale Terminangaben, bleibt nur die Stadt-/Spielstättenzeile. Auf der Bremen-Seite zeigt „Der kleine Lord“ entsprechend „Bremen (Metropol Theater)“ und „10.12.2027 – 12.12.2027“. Dies gilt konsistent für alle Stadtseiten von Bremen bis Zürich; Karten außerhalb der Stadtseiten und die vollständigen Tourtermine auf Musical-Detailseiten bleiben unverändert. Stage-Shows behalten ihre bisherige vorrangige Reihenfolge. Der Kartenlink bleibt „Infos & Tickets“ und führt zur Musical-Detailseite.
 
 ## Geschützte Bestandsbereiche
 
