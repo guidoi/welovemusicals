@@ -4,7 +4,6 @@ export const FOOTER_LINK_GROUP_LABELS = {
 } as const;
 
 export const FOOTER_INFORMATION_LINKS = [
-  { label: "Über uns", href: "#" },
   { label: "Datenschutz", href: "/datenschutz" },
   { label: "Impressum", href: "/impressum" },
 ] as const;

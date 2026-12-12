@@ -36,10 +36,14 @@ describe("Footer-Linkkonfiguration", () => {
       topCities: "TOP MUSICAL STÄDTE",
     });
     expect(FOOTER_INFORMATION_LINKS.map((item) => item.label)).toEqual([
-      "Über uns",
       "Datenschutz",
       "Impressum",
     ]);
     expect(FOOTER_INFORMATION_LINKS.map((item) => item.label)).not.toContain("Kontakt");
+    expect(FOOTER_INFORMATION_LINKS.map((item) => item.label)).not.toContain("Über uns");
+    expect(FOOTER_INFORMATION_LINKS.map((item) => item.href)).toEqual([
+      "/datenschutz",
+      "/impressum",
+    ]);
   });
 });
