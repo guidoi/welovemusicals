@@ -45,3 +45,7 @@ Phantom erhält in data.ts heroImage/heroImageAlt mit genau dem vorhandenen Gale
 ## News ohne sichtbare Datumszeile
 
 NewsCard in NewsTeaserSection.tsx und der vollständige NewsArticle.tsx rendern nur die bestehenden Showlabels statt redaktioneller Datumszeilen. Dadurch gilt die Änderung gemeinsam für Newsübersicht, weitere Meldungen und Musicaldetail-News. scripts/prerender-seo-routes.ts entfernt dieselbe sichtbare Datumsanzeige aus dem initialen News-HTML; getNewsArticleSchema, Newsquelle und Sortierung bleiben unverändert. Keine Änderung an Tourdaten, Layoutstruktur oder Navigation.
+
+## Lokale Standortzeile der Stadtseiten
+
+CityDetail übergibt city.name als optionalen locationCity-Kontext an MusicalCard. Nur in diesem Kontext zeigt die Karte die ausgewählte Stadt und ihre Spielstätte aus venuePerCity, alternativ einem passenden Tourstopp oder der Hauptspielstätte bei identischem Hauptspielort. Kein Rückgriff auf eine Spielstätte einer anderen Stadt. Ohne Kontext bleibt die bestehende Kartenanzeige unverändert; Musicaldaten, Tourlisten, Links, Sortierung und statischer Stadt-Prerender bleiben erhalten.

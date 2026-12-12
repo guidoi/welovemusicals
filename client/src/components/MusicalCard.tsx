@@ -18,11 +18,13 @@ interface MusicalCardProps {
   index?: number;
   anchorId?: string;
   showLocation?: boolean;
+  /** On city pages, show only this city's location instead of the full tour. */
+  locationCity?: string;
   /** Increments after a filter update to replay one subtle result reveal. */
   filterAnimationKey?: number;
 }
 
-export default function MusicalCard({ musical, index = 0, anchorId, showLocation = true, filterAnimationKey }: MusicalCardProps) {
+export default function MusicalCard({ musical, index = 0, anchorId, showLocation = true, locationCity, filterAnimationKey }: MusicalCardProps) {
   const hasActiveSale = isSaleActive(musical.sale);
   const reduceMotion = useReducedMotion();
   const isHomepageArtwork = Boolean(musical.homepageArtworkImage);
@@ -37,6 +39,11 @@ export default function MusicalCard({ musical, index = 0, anchorId, showLocation
     : additionalExperienceCategories;
   const providerLogoWidthClass =
     ticketProviderBrand.id === "eventim" ? "max-w-20 md:max-w-[4.5rem]" : "max-w-32 md:max-w-28";
+  const localVenue = locationCity
+    ? musical.venuePerCity?.[locationCity]
+      ?? musical.tourDates?.find((stop) => stop.city === locationCity)?.venue
+      ?? (musical.city === locationCity ? musical.venue : undefined)
+    : undefined;
 
   return (
     <motion.div
@@ -86,7 +93,9 @@ export default function MusicalCard({ musical, index = 0, anchorId, showLocation
             {showLocation && (
               <div data-testid="teaser-location" className="flex items-center gap-1.5 text-sm text-muted-foreground mb-3">
                 <MapPin className="w-3.5 h-3.5 text-gold/70" />
-                {musical.city && musical.venuePerCity ? (
+                {locationCity ? (
+                  <span>{locationCity}{localVenue ? ` (${localVenue})` : ""}</span>
+                ) : musical.city && musical.venuePerCity ? (
                   <span>
                     {musical.cities?.map((c, i) => (
                       <span key={c}>{i > 0 && " & "}{c} ({musical.venuePerCity![c]})</span>

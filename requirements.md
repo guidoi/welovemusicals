@@ -12,6 +12,10 @@ Die Zeile läuft ruhig und nahtlos von rechts nach links, auch bei Mausberührun
 
 Top-Shows werden nicht alphabetisch sortiert; alle übrigen Shows bleiben alphabetisch. Die sechs Erlebniswelteinstiege führen direkt zum ersten passenden Artwork statt zum Filter. Bestehende Filter-, Such- und History-Funktionen bleiben erhalten.
 
+## Standortzeile auf Stadtseiten
+
+Musicalkarten auf einer Stadtseite nennen nur die jeweilige Stadt und, sofern vorhanden, deren zugehörige Spielstätte statt der vollständigen Tourstädte-Aufzählung. Auf der Bremen-Seite zeigt „Der kleine Lord“ entsprechend „Bremen (Metropol Theater)“. Dies gilt konsistent für alle Stadtseiten; Karten außerhalb der Stadtseiten und die vollständigen Tourtermine auf Musical-Detailseiten bleiben unverändert. Stage-Shows behalten auf Stadtseiten ihre bisherige vorrangige Reihenfolge.
+
 ## Geschützte Bestandsbereiche
 
 TARZAN bleibt überall deaktiviert. Affiliate-Links, Partnerbanner, Travelcircus-Reiseangebote, Consent und Linkconverter bleiben aktiv und unverändert. Keine Partner- oder Trackingklicks bei QA, keine Schreibzugriffe auf die gemeinsame Datenbank.
