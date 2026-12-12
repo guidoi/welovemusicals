@@ -26,6 +26,8 @@ Alle bestehenden Musical-Fotogalerien zeigen unter „Einblicke in die Show“ e
 
 Auf allen Musical-Detailseiten gilt die genehmigte Reihenfolge: Header und oberer Ticketbutton, kurze Show-Einleitung aus dem vorhandenen Kurztext, „Einblicke in die Show“, Spielorte und Termine, danach vollständige längere Beschreibung samt vorhandenen Inline-Medien, Trailer, Story und Highlights. Die Galerie steht genau einmal vor den Terminlisten; ohne vorhandene Fotos entfällt sie. Keine Beschreibung, Zwischenüberschrift, Inlineaufnahme, Kampagne oder Trailer geht verloren oder wird doppelt ausgegeben; ursprüngliche Absatzindizes bleiben erhalten. Der große Ticketkasten bleibt weiter unten nach Story/Highlights, News und Pressestimmen bleiben danach. Travelcircus-Reiseangebote und untere Anzeigen bleiben an ihrem bisherigen unteren Platz vor den FAQ und werden nicht gemeinsam mit der Galerie nach oben verschoben. Header, Ticketlinks, Suchtexte, Daten und Galeriegestaltung bleiben unverändert.
 
+Mobil erhält der Galerieabschnitt unten 80px statt 48px Abstand, damit zwischen den Bildern samt Navigation und „Spielorte & Termine“ mehr Platz bleibt. Oberes Galeriepadding bleibt 48px; ab 768px bleibt das bisherige obere und untere Padding von 64px unverändert. Bildgrößen, weiße Pfeile/Punkte, Originalansicht, Terminbereich und Reihenfolge bleiben erhalten. Ohne Galerie entsteht kein zusätzlicher Abstand.
+
 ## Geschützte Bestandsbereiche
 
 TARZAN bleibt überall deaktiviert. Affiliate-Links, Partnerbanner, Travelcircus-Reiseangebote, Consent und Linkconverter bleiben aktiv und unverändert. Keine Partner- oder Trackingklicks bei QA, keine Schreibzugriffe auf die gemeinsame Datenbank.
@@ -63,3 +65,7 @@ Auf ausdrücklichen Auftrag werden die zentralen Aschenbrödel-Tourtermine mit a
 ## Footer-Informationslinks
 
 „Über uns“ entfällt vorerst aus dem gemeinsamen Footer auf allen Seiten, da keine zugehörige Seite existiert. Datenschutz, Impressum, Datenschutz-Einstellungen und sämtliche weiteren Footer-Inhalte und Links bleiben unverändert. Keine neue Über-uns-Seite oder Ersatzverlinkung anlegen.
+
+## Größe des News-Headerfotos
+
+Das vorhandene Headerfoto unter „Was gerade auf den Bühnen passiert“ auf /news erhält dieselbe große, vollbreite responsive Darstellung wie die Musicalheader: 60vh mit mindestens26rem mobil, 70vh mit mindestens32rem ab768px und die vorhandene großzügige Desktop-Höhenlogik ab1280px. Das Foto bleibt unverzerrt per object-fit:cover; vorhandene Bildquelle, Overlay, Überschrift, Newsinhalte, Filter, Links und Google-Suchtexte bleiben unverändert.

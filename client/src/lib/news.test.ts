@@ -124,4 +124,14 @@ describe("News-Einbindung", () => {
     expect(read("client/src/lib/news.ts")).not.toMatch(/sourceUrl:/);
     expect(read("scripts/prerender-seo-routes.ts")).not.toContain("sourceUrl");
   });
+  it("zeigt das vorhandene Newsheaderfoto groß wie die Musicalheader und ohne Streckung", () => {
+    const list = read("client/src/pages/NewsList.tsx");
+    expect(list).toContain('data-testid="news-list-hero"');
+    expect(list).toContain('h-[60vh] min-h-[26rem]');
+    expect(list).toContain('md:h-[70vh] md:min-h-[32rem]');
+    expect(list).toContain('xl:h-[clamp(44rem,46vw,60rem)] xl:max-h-[calc(100svh-5rem-1px)]');
+    expect(list).toContain('src={NEWS_LIST_IMAGE} alt="" aria-hidden="true" className="h-full w-full object-cover"');
+    expect(list).toContain('{NEWS_LIST_SEO.heading}');
+    expect(list).not.toContain('relative h-48 overflow-hidden md:h-64');
+  });
 });

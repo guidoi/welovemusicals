@@ -59,6 +59,12 @@ describe("MusicalGallery – Einblicke in die Show", () => {
     expect(markup.match(/aria-haspopup="dialog"/g)).toHaveLength(2);
   });
 
+  it("lässt mobil unter den Bildern mehr Platz zu den Terminen und bewahrt den Desktop-Abstand", () => {
+    const markup = renderToStaticMarkup(<MusicalGallery images={images} />);
+    const section = markup.match(/<section\b[^>]*>/)?.[0];
+    expect(section).toContain('class="musical-tone-section musical-gallery pt-12 pb-20 md:py-16"');
+  });
+
   it("verwendet weiße Pfeile und Punkte statt goldener Navigation", () => {
     expect(css).toMatch(/\.musical-gallery-arrow\s*\{[^}]*color: #fff/);
     expect(css).toMatch(/\.musical-gallery-dot span\s*\{[^}]*background: #fff/);

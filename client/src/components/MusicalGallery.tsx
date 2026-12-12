@@ -65,7 +65,7 @@ export default function MusicalGallery({ images }: MusicalGalleryProps) {
   if (!images || images.length === 0) return null;
 
   return (
-    <section data-visual-surface="gallery" data-testid="musical-gallery" className="musical-tone-section musical-gallery py-12 md:py-16">
+    <section data-visual-surface="gallery" data-testid="musical-gallery" className="musical-tone-section musical-gallery pt-12 pb-20 md:py-16">
       <div className="container max-w-6xl px-4">
         <h2 className="text-3xl font-bold mb-8 text-foreground text-center">Einblicke in die Show</h2>
         <div ref={railRef} onScroll={updateScrollState} className="musical-gallery-rail" data-testid="gallery-rail">
