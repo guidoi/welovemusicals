@@ -69,3 +69,7 @@ NewsList.tsx verwendet die responsive Musicalheader-Geometrie: h-[60vh]/min-h-[2
 Die sichtbare Einleitung in NewsList.tsx verbindet neue Shows, Premieren und emotionale Bühnenmomente mit aktuellen Tourterminen und Spielplanänderungen. Sie bleibt ein vorhandener Absatz im Inhaltscontainer. NEWS_LIST_SEO, Überschrift, zentrale Newsquelle, Artikel und statisches SEO-HTML werden nicht geändert.
 
 Auf ausdrücklichen Wunsch rendert NewsList.tsx alle getNewsArticles()-Einträge direkt. Nur das dortige Showfilter-Markup samt selectClass, options, musicalId/setMusicalId, visible und hasFilter sowie den exklusiv genutzten Imports useState/filterNews/getNewsFilterOptions entfällt. Die zentralen Newsfilter-Helfer und alle anderen Seiten bleiben unberührt; leere Übersicht behält ihren vorhandenen allgemeinen Hinweis.
+
+## Einheitliche blaue Backstage-Ticker-Hinterlegung
+
+NewsTeaserSection.css kapselt ausschließlich .news-backstage-label: em-basiertes Padding,0.2em-Rundung, dunkelblaue80%-Fläche und dezenter blauer Flächenschatten, ohne Textschatten. NewsTeaserSection importiert die Datei; dadurch erhält auch NewsList über seinen bestehenden NewsCard-Import dieselbe Darstellung. Die Klasse und das Testid news-backstage-label werden nur an den beiden vorhandenen Backstage-Eyebrow-Spans ergänzt. Schrift/Icon bleiben gold. Keine globalen CSS-Regeln, Fotofilter, Headeroverlay, Daten-/Text-/Linkänderung oder Änderung der goldenen Startseiten-Laufschrift; die Startslider-Titel bleiben unverändert.

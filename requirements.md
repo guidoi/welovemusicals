@@ -73,3 +73,7 @@ Das vorhandene Headerfoto unter „Was gerade auf den Bühnen passiert“ auf /n
 Der sichtbare Einleitungstext unter dem Newsheader verbindet auf Wunsch Emotion und praktische Spielplaninformationen: „Neue Shows, große Premieren und Bühnenmomente, die dein Herz berühren – dazu aktuelle Tourtermine und wichtige Spielplanänderungen. Entdecke, was die Musicalwelt bewegt.“ Die Überschrift „Was gerade auf den Bühnen passiert“, bestehende Newsartikel und Google-Titles/Meta-Descriptions bleiben unverändert.
 
 Die Newsübersicht auf /news zeigt alle vorhandenen Meldungen direkt ohne Showfilter oder Städtefilter. Auch die zugehörige Zurücksetzen-Taste entfällt. Bestehende Reihenfolge, Artikel, Bilder und interne Weiterlesen-Links bleiben erhalten; keine Filteränderung an Musical- oder Stadtseiten.
+
+## Hinterlegung der Backstage-Ticker-Beschriftung
+
+Alle „Backstage-Ticker“-Beschriftungen im Newsheader und in den gemeinsamen Newsbereichen erhalten auf Wunsch eine weiche, dunkelblaue Hinterlegung mit dezentem blauem Flächenschatten, stilistisch wie die abgerundeten Titelhinterlegungen der Startslides. Die Schrift und das Zeitungsicon bleiben im vorhandenen Website-Gold. Die Fläche liegt ausschließlich hinter Beschriftung und Icon, nicht hinter der großen Überschrift und nicht auf dem Foto. Kein Buchstabenschatten und keine erneute Abdunklung des Newsheaderbilds. Foto-/Headermaße, kompakter Inhaltsabstand, emotionale Einleitung, filterfreie Übersicht und die goldene Startseiten-Laufschrift bleiben unverändert.

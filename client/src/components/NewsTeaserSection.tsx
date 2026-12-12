@@ -5,6 +5,7 @@ import {
   getNewsUrl,
   type NewsArticle,
 } from "@/lib/news";
+import "./NewsTeaserSection.css";
 
 export function NewsCard({ article, headingLevel = "h3" }: { article: NewsArticle; headingLevel?: "h2" | "h3" }) {
   const Heading = headingLevel;
@@ -64,7 +65,7 @@ export default function NewsTeaserSection({
       <div className="container">
         <div className="mb-3 flex items-center gap-4">
           <div className="h-px w-8 bg-gold" />
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.2em] text-gold">
+          <span data-testid="news-backstage-label" className="news-backstage-label inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.2em] text-gold">
             <Newspaper className="h-3.5 w-3.5" aria-hidden="true" />
             {eyebrow}
           </span>
