@@ -1,7 +1,6 @@
-import { ArrowRight, CalendarDays, Newspaper } from "lucide-react";
+import { ArrowRight, Newspaper } from "lucide-react";
 import { Link } from "wouter";
 import {
-  formatNewsDate,
   getNewsMusicals,
   getNewsUrl,
   type NewsArticle,
@@ -24,10 +23,6 @@ export function NewsCard({ article, headingLevel = "h3" }: { article: NewsArticl
         </div>
         <div className="flex flex-1 flex-col p-5">
           <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 text-gold">
-              <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-              <time dateTime={article.publishedAt}>{formatNewsDate(article.publishedAt)}</time>
-            </span>
             {shows.map((show) => (
               <span key={show.id} className="rounded-sm border border-gold/30 px-2 py-0.5 font-semibold uppercase tracking-wide text-foreground/90">
                 {show.title}

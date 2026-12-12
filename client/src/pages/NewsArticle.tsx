@@ -2,7 +2,7 @@
  * Einzelne News-Meldung unter /news/:slug mit Ticket-CTA zur Show.
  */
 import { useEffect } from "react";
-import { ArrowLeft, ArrowRight, CalendarDays, Ticket } from "lucide-react";
+import { ArrowLeft, ArrowRight, Ticket } from "lucide-react";
 import { Link, useParams } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,7 +11,6 @@ import NotFound from "@/pages/NotFound";
 import { useSEO } from "@/hooks/useSEO";
 import { withSeoTitleHeart } from "@/lib/seo-title";
 import {
-  formatNewsDate,
   getNewsArticles,
   getNewsArticleSeo,
   getNewsBySlug,
@@ -51,15 +50,6 @@ function NewsArticleView({ article }: { article: NewsArticle }) {
           </nav>
 
           <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-            <span className="inline-flex items-center gap-1.5 text-gold">
-              <CalendarDays className="h-4 w-4" aria-hidden="true" />
-              <time dateTime={article.publishedAt}>{formatNewsDate(article.publishedAt)}</time>
-            </span>
-            {article.updatedAt && article.updatedAt !== article.publishedAt && (
-              <span className="text-foreground/70">
-                aktualisiert am <time dateTime={article.updatedAt}>{formatNewsDate(article.updatedAt)}</time>
-              </span>
-            )}
             {shows.map((show) => (
               <Link key={show.id} href={`/musical/${show.slug}`} className="rounded-sm border border-gold/30 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-foreground/90 hover:border-gold">
                 {show.title}

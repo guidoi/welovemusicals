@@ -41,3 +41,7 @@ Das Headerlogo verwendet den vorhandenen Wouter-Link anstelle eines nativen voll
 ## Phantom: identisches Headerfoto
 
 Phantom erhält in data.ts heroImage/heroImageAlt mit genau dem vorhandenen Galeriefoto 08, das der Startslider bereits verwendet. Die bestehende Phantom-Cropregel (62% 27%) gilt zusätzlich ausschließlich für den Phantom-Detailheader. Keine neuen Assets, keine Neukompression, keine Änderung an Galerie, Katalogartwork, Headermaßen, Detailverlauf, Navigation oder anderen Shows.
+
+## News ohne sichtbare Datumszeile
+
+NewsCard in NewsTeaserSection.tsx und der vollständige NewsArticle.tsx rendern nur die bestehenden Showlabels statt redaktioneller Datumszeilen. Dadurch gilt die Änderung gemeinsam für Newsübersicht, weitere Meldungen und Musicaldetail-News. scripts/prerender-seo-routes.ts entfernt dieselbe sichtbare Datumsanzeige aus dem initialen News-HTML; getNewsArticleSchema, Newsquelle und Sortierung bleiben unverändert. Keine Änderung an Tourdaten, Layoutstruktur oder Navigation.

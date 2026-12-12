@@ -21,7 +21,6 @@ import { getTravelcircusOffer, KDL_TRAVELCIRCUS_OFFER } from "../client/src/lib/
 import { getMusicalEventSchemas } from "../client/src/lib/event-schema";
 import { getMusicalFaqSchema, getVisibleFaqItems } from "../client/src/lib/faq-schema";
 import {
-  formatNewsDate,
   getNewsArticles,
   getNewsArticleSchema,
   getNewsArticleSeo,
@@ -159,7 +158,6 @@ function createNewsListPage(): SeoPage {
   };
   const items = articles.map((article) => (
     `<li><article><h2><a href="${getNewsUrl(article)}">${escapeHtml(article.title)}</a></h2>`
-    + `<p><time datetime="${article.publishedAt}">${formatNewsDate(article.publishedAt)}</time></p>`
     + `<p>${escapeHtml(article.teaser)}</p></article></li>`
   )).join("");
   return {
@@ -205,7 +203,6 @@ function createNewsArticlePage(article: NewsArticle): SeoPage {
       getNewsArticleSchema(article),
     ),
     contentHtml: `<main><article><h1>${escapeHtml(article.title)}</h1>`
-      + `<p><time datetime="${article.publishedAt}">${formatNewsDate(article.publishedAt)}</time></p>`
       + `<p>${escapeHtml(article.teaser)}</p>`
       + article.body.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")
       + source + showLinks
