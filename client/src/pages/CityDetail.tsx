@@ -115,7 +115,7 @@ export default function CityDetail() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-black/30" />
         </div>
 
-        <div className="relative z-10 container pb-10 pt-32">
+        <div className="relative z-10 container pb-6 pt-32">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -158,7 +158,7 @@ export default function CityDetail() {
       </section>
 
       {/* Musicals in this City */}
-      <section id="programm" className="py-12 md:py-16 scroll-mt-24">
+      <section id="programm" className="pt-6 pb-12 md:pt-8 md:pb-16 scroll-mt-24">
         <div className="container">
           <div className="mb-8">
             <h2 className="font-display text-2xl md:text-3xl font-bold uppercase text-foreground">

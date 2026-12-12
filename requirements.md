@@ -18,6 +18,8 @@ Musicalkarten auf jeder Stadtseite nennen ausschließlich die jeweilige Stadt mi
 
 Die zusätzliche Übersicht „Termine & Spielstätten“ steht immer vor den ersten Show-Teasern, nicht darunter. Gibt es nur einen lokalen Termin oder nur eine lokale Spielstätte, entfällt dieser zusätzliche Kasten; die Termin-/Spielstättenangaben bleiben direkt in den Show-Teasern. Die Entscheidung wird aus dem vollständigen aktuellen lokalen Programm getroffen, bevor die bestehende Übersicht auf sechs Einträge begrenzt wird. Übersicht und Teaser verwenden dieselbe zentrale Terminableitung und Anzeigelabels. Dieselbe Position und Einzelfallregel gelten für das statische Stadtseiten-HTML.
 
+Der Übergang vom Stadt-Kopfbereich zur Terminübersicht ist kompakter: 24px unter dem Kopfbereich-Inhalt sowie 24px oberhalb des Programmblocks mobil beziehungsweise 32px Desktop. Die inneren Abstände der Terminübersicht, Überschriften und Show-Teaser sowie das untere Programmpadding bleiben unverändert. Das gilt ebenso für Stadtseiten ohne Zusatzübersicht.
+
 ## Geschützte Bestandsbereiche
 
 TARZAN bleibt überall deaktiviert. Affiliate-Links, Partnerbanner, Travelcircus-Reiseangebote, Consent und Linkconverter bleiben aktiv und unverändert. Keine Partner- oder Trackingklicks bei QA, keine Schreibzugriffe auf die gemeinsame Datenbank.

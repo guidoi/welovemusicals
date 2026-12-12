@@ -6,6 +6,13 @@ const detail = readFileSync(new URL("./MusicalDetail.tsx", import.meta.url), "ut
 const prerender = readFileSync(new URL("../../../scripts/prerender-seo-routes.ts", import.meta.url), "utf8");
 
 describe("Stadtseiten – Übersicht vor Teasern und weißer Zurückpfeil", () => {
+  it("verkürzt nur den äußeren Abstand zur Übersicht und erhält innere Box- und Rasterabstände", () => {
+    expect(city).toContain('className="relative z-10 container pb-6 pt-32"');
+    expect(city).toContain('id="programm" className="pt-6 pb-12 md:pt-8 md:pb-16 scroll-mt-24"');
+    expect(city).toContain('className="mb-8 rounded-sm border border-gold/20 bg-card/50 p-5 md:p-6"');
+    expect(city).toContain('className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"');
+  });
+
   it("verwendet dieselbe Übersichtauswahl in React und statischem Stadtseiten-HTML", () => {
     expect(city).toContain("getCityProgramOverview(city.name, cityMusicals)");
     expect(prerender).toContain("getCityProgramOverview(city.name, cityMusicals)");
