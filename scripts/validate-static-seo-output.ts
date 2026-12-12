@@ -1,8 +1,9 @@
 import { readdir, readFile } from "node:fs/promises";
 import { getNewsArticles, getNewsMusicals, getNewsUrl } from "../client/src/lib/news";
 import { resolve } from "node:path";
-import { cities, getCityBySlug, getMusicalBySlug, hasActiveTourDateForCity } from "../client/src/lib/data";
+import { cities, getActiveMusicalsByCity, getCityBySlug, getMusicalBySlug, hasActiveTourDateForCity } from "../client/src/lib/data";
 import { getCitySeo } from "../client/src/lib/city-seo";
+import { getCityProgramOverview } from "../client/src/lib/city-program-overview";
 import { getMusicalSeo } from "../client/src/lib/musical-seo";
 import { LEGACY_MUSICAL_REDIRECTS, RETIRED_MUSICAL_SLUGS } from "../functions/_seo-static";
 
@@ -193,7 +194,7 @@ async function main() {
     ]),
     assertPage("stadt/graz", [
       `<title>${escapeHtml(getCitySeo(graz, 3).title)}</title>`,
-      '<h2>Termine &amp; Spielstätten in Graz</h2>',
+      '<h2>Aktuelle Musicals in Graz</h2>',
       'Helmut List Halle',
       'FACK JU GÖHTE',
     ]),
@@ -220,6 +221,16 @@ async function main() {
 
   for (const city of cities) {
     const html = await readFile(resolve(DIST_ROOT, "stadt", city.slug, "index.html"), "utf8");
+    const program = getCityProgramOverview(city.name, getActiveMusicalsByCity(city.name));
+    const overviewIndex = html.indexOf('data-testid="city-program-overview"');
+    const showsIndex = html.indexOf(`<h2>Aktuelle Musicals in ${escapeHtml(city.name)}</h2>`);
+    if (program.length > 0) {
+      if (overviewIndex < 0 || showsIndex < 0 || overviewIndex >= showsIndex) {
+        throw new Error(`${city.slug}: Terminübersicht muss vor den Show-Teasern stehen`);
+      }
+    } else if (overviewIndex >= 0) {
+      throw new Error(`${city.slug}: bei nur einem Termin oder einer Spielstätte darf kein Zusatzkasten erscheinen`);
+    }
     if (/<h2>[^<]*planen<\/h2>|city-guide-heading/.test(html)) {
       throw new Error(`${city.slug}: entfernte Planungssequenz darf nicht im statischen HTML verbleiben`);
     }

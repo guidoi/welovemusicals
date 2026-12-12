@@ -10,7 +10,9 @@ import {
   type City,
   type Musical,
 } from "../client/src/lib/data";
-import { getCitySeo, getUpcomingCityProgram } from "../client/src/lib/city-seo";
+import { getCitySeo } from "../client/src/lib/city-seo";
+import { getCityProgramOverview } from "../client/src/lib/city-program-overview";
+import { getCityCardProgram } from "../client/src/lib/city-card-program";
 import { getMusicalSeo } from "../client/src/lib/musical-seo";
 import { withSeoTitleHeart } from "../client/src/lib/seo-title";
 import { applyPriceSaleOverrides, type PriceSaleOverride } from "../client/src/lib/price-sale-overrides";
@@ -225,23 +227,25 @@ function getCityItemList(city: City, cityMusicals: Musical[]) {
 }
 
 function createCityContent(city: City, cityMusicals: Musical[], heading: string, description: string): string {
-  const cityProgram = getUpcomingCityProgram(city.name, cityMusicals).slice(0, 6);
-  const musicalLinks = cityMusicals.map((musical) => (
-    `<li><a href="/musical/${escapeHtml(musical.slug)}">${escapeHtml(musical.title)}</a></li>`
-  )).join("");
+  const cityProgram = getCityProgramOverview(city.name, cityMusicals);
+  const musicalLinks = cityMusicals.map((musical) => {
+    const dates = getCityCardProgram(musical, city.name).map((entry) => (
+      `<li>${escapeHtml(entry.label)} · ${escapeHtml(entry.venue)}</li>`
+    )).join("");
+    return `<li><a href="/musical/${escapeHtml(musical.slug)}">${escapeHtml(musical.title)}</a>`
+      + (dates ? `<ul aria-label="Spieltermine in ${escapeHtml(city.name)}">${dates}</ul>` : "")
+      + "</li>";
+  }).join("");
   const programContent = cityProgram.length > 0 ? `
-    <section><h2>Termine &amp; Spielstätten in ${escapeHtml(city.name)}</h2><ul>${cityProgram.map((entry) => {
-      const duration = entry.endDate !== entry.startDate
-        ? `${formatGermanDate(entry.startDate)} bis ${formatGermanDate(entry.endDate)}`
-        : formatGermanDate(entry.startDate);
-      return `<li><strong>${escapeHtml(entry.title)}</strong> · ${escapeHtml(duration)} · ${escapeHtml(entry.venue)}</li>`;
+    <section data-testid="city-program-overview"><h2>Termine &amp; Spielstätten in ${escapeHtml(city.name)}</h2><ul>${cityProgram.map((entry) => {
+      return `<li><strong>${escapeHtml(entry.title)}</strong> · ${escapeHtml(entry.label)} · ${escapeHtml(entry.venue)}</li>`;
     }).join("")}</ul></section>` : "";
   const travelOfferContent = city.slug === "hamburg"
     ? renderToStaticMarkup(createElement(TravelcircusOfferBox, { offer: KDL_TRAVELCIRCUS_OFFER }))
     : "";
 
   return `<main><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(description)}</p>
-    <section><h2>Aktuelle Musicals in ${escapeHtml(city.name)}</h2><ul>${musicalLinks}</ul></section>${programContent}${travelOfferContent}
+    ${programContent}<section><h2>Aktuelle Musicals in ${escapeHtml(city.name)}</h2><ul>${musicalLinks}</ul></section>${travelOfferContent}
   </main>`;
 }
 

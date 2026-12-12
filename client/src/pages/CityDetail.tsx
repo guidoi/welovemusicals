@@ -6,7 +6,7 @@ import { useParams, Link } from "wouter";
 import { useLayoutEffect } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowLeft,
+  ChevronLeft,
   MapPin,
   Hotel,
   ExternalLink,
@@ -22,7 +22,8 @@ import SchemaOrgCity from "@/components/SchemaOrgCity";
 import { scheduleScrollToTop } from "@/lib/route-scroll";
 import TicketsAndHotel from "@/components/TicketsAndHotel";
 import { CITY_PROGRAM_SUBLINE, getCityProgramHeading } from "@/lib/city-program-heading";
-import { getCitySeo, getUpcomingCityProgram } from "@/lib/city-seo";
+import { getCitySeo } from "@/lib/city-seo";
+import { getCityProgramOverview } from "@/lib/city-program-overview";
 import { SHOW_CITY_HOTEL_SECTIONS } from "@/lib/hotel-experience";
 import { useManagedMusicals } from "@/contexts/PricingContext";
 import TravelcircusOfferBox from "@/components/TravelcircusOfferBox";
@@ -81,7 +82,7 @@ export default function CityDetail() {
     );
   }
 
-  const cityProgram = getUpcomingCityProgram(city.name, cityMusicals).slice(0, 6);
+  const cityProgram = getCityProgramOverview(city.name, cityMusicals);
   const otherCities = [...cities].sort((a, b) => a.name.localeCompare(b.name, "de")).filter((c) => c.slug !== city.slug).slice(0, 5);
 
   return (
@@ -96,10 +97,11 @@ export default function CityDetail() {
       {/* Floating Back Button */}
       <Link
         href="/"
-        className="fixed top-20 left-4 z-50 flex items-center justify-center w-10 h-10 rounded-full border border-gold/35 bg-black/60 text-gold backdrop-blur-sm transition-all duration-200 hover:bg-black/80 hover:text-gold-light shadow-lg"
+        className="fixed top-20 left-4 z-50 inline-flex min-h-11 min-w-11 h-11 w-11 items-center justify-center rounded-full border border-white/45 bg-transparent text-white transition-colors duration-150 hover:border-gold hover:bg-white/10 hover:text-gold motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:h-14 md:w-14"
         aria-label="Zurück zur Übersicht"
+        data-testid="city-back-control"
       >
-        <ArrowLeft className="w-5 h-5" />
+        <ChevronLeft className="h-6 w-6 md:h-8 md:w-8" aria-hidden="true" />
       </Link>
 
       {/* Hero */}
@@ -167,6 +169,20 @@ export default function CityDetail() {
             </p>
           </div>
 
+          {cityProgram.length > 0 && (
+            <div data-testid="city-program-overview" className="mb-8 rounded-sm border border-gold/20 bg-card/50 p-5 md:p-6">
+              <h3 className="font-display text-xl font-bold text-foreground">Termine & Spielstätten in {city.name}</h3>
+              <ul className="mt-4 grid gap-3 md:grid-cols-2" aria-label={`Aktuelle Musicaltermine in ${city.name}`}>
+                {cityProgram.map((entry) => (
+                  <li key={`${entry.title}-${entry.startDate}-${entry.venue}`} className="border-l-2 border-gold/50 pl-3 text-sm leading-relaxed text-cream/85">
+                    <span className="font-semibold text-gold">{entry.title}</span><br />
+                    {entry.label} · {entry.venue}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {cityMusicals.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {cityMusicals.map((musical, i) => (
@@ -179,21 +195,6 @@ export default function CityDetail() {
               <p className="text-muted-foreground">
                 Aktuell sind keine Musicals in {city.name} gelistet. Schau bald wieder vorbei!
               </p>
-            </div>
-          )}
-
-          {cityProgram.length > 0 && (
-            <div className="mt-10 rounded-sm border border-gold/20 bg-card/50 p-5 md:p-6">
-              <h3 className="font-display text-xl font-bold text-foreground">Termine & Spielstätten in {city.name}</h3>
-              <ul className="mt-4 grid gap-3 md:grid-cols-2" aria-label={`Aktuelle Musicaltermine in ${city.name}`}>
-                {cityProgram.map((entry) => (
-                  <li key={`${entry.title}-${entry.startDate}-${entry.venue}`} className="border-l-2 border-gold/50 pl-3 text-sm leading-relaxed text-cream/85">
-                    <span className="font-semibold text-gold">{entry.title}</span><br />
-                    {new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(`${entry.startDate}T12:00:00`))}
-                    {entry.endDate !== entry.startDate && `–${new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(`${entry.endDate}T12:00:00`))}`} · {entry.venue}
-                  </li>
-                ))}
-              </ul>
             </div>
           )}
         </div>

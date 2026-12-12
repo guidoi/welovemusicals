@@ -16,6 +16,8 @@ Top-Shows werden nicht alphabetisch sortiert; alle übrigen Shows bleiben alphab
 
 Musicalkarten auf jeder Stadtseite nennen ausschließlich die jeweilige Stadt mit zugehöriger Spielstätte und direkt darunter die dortigen aktuellen beziehungsweise zukünftigen Spieltermine. Keine Aufzählung anderer Tourstädte. Mehrere lokale Gastspiele bleiben chronologisch getrennt, bei unterschiedlichen Theatern wird die Spielstätte je Termin zugeordnet. Bereits beendete Zeiträume entfallen. Laufende feste Spielzeiten nennen das vorhandene Enddatum mit „Bis“, offene Spielzeiten und bestätigte Ankündigungen verwenden ihre vorhandenen Angaben; keine erfundenen Spieltage oder Enddaten. Fehlen lokale Terminangaben, bleibt nur die Stadt-/Spielstättenzeile. Auf der Bremen-Seite zeigt „Der kleine Lord“ entsprechend „Bremen (Metropol Theater)“ und „10.12.2027 – 12.12.2027“. Dies gilt konsistent für alle Stadtseiten von Bremen bis Zürich; Karten außerhalb der Stadtseiten und die vollständigen Tourtermine auf Musical-Detailseiten bleiben unverändert. Stage-Shows behalten ihre bisherige vorrangige Reihenfolge. Der Kartenlink bleibt „Infos & Tickets“ und führt zur Musical-Detailseite.
 
+Die zusätzliche Übersicht „Termine & Spielstätten“ steht immer vor den ersten Show-Teasern, nicht darunter. Gibt es nur einen lokalen Termin oder nur eine lokale Spielstätte, entfällt dieser zusätzliche Kasten; die Termin-/Spielstättenangaben bleiben direkt in den Show-Teasern. Die Entscheidung wird aus dem vollständigen aktuellen lokalen Programm getroffen, bevor die bestehende Übersicht auf sechs Einträge begrenzt wird. Übersicht und Teaser verwenden dieselbe zentrale Terminableitung und Anzeigelabels. Dieselbe Position und Einzelfallregel gelten für das statische Stadtseiten-HTML.
+
 ## Geschützte Bestandsbereiche
 
 TARZAN bleibt überall deaktiviert. Affiliate-Links, Partnerbanner, Travelcircus-Reiseangebote, Consent und Linkconverter bleiben aktiv und unverändert. Keine Partner- oder Trackingklicks bei QA, keine Schreibzugriffe auf die gemeinsame Datenbank.
@@ -36,9 +38,9 @@ Menü, Standort-/Umkreissuche und Lupe verwenden einheitlich ausgefüllte Kreise
 
 Ein normaler Klick auf das Logo führt intern zur Startseite, ohne das Dokument vollständig neu zu laden. Auf der bereits geöffneten Startseite geht es nach oben, ohne den laufenden Fotoslider neu aufzubauen. Der vom Nutzer als kurzes Links-rechts-Blinken beschriebene Pixelversatz soll dabei nicht auftreten; Position und Abmessungen von Logo, Schrift und Header bleiben beim Klick stabil. Offene Headerfenster schließen sich. Neue-Tabs-/Fenster-Klicks bleiben nativ möglich. Logogestaltung, Headergeometrie sowie echte Browser-Reloads und Pull-to-Refresh bleiben unverändert.
 
-## Zurück zur Übersicht auf Musical-Detailseiten
+## Zurück zur Übersicht auf Musical- und Stadt-Detailseiten
 
-Der Zurückbutton oben links bleibt ein interner Link zur Startseite. Er verwendet wie die weißen Startslider-Pfeile ein ChevronLeft-Symbol in einem transparenten Kreis mit weißer Kontur und weißem Symbol, ohne schwarze Füllung, Blur oder Schatten. Größe44px mobil/56px Desktop und Symbol24/32px entsprechen den Sliderpfeilen; Hover und sichtbarer Tastaturfokus bleiben konsistent. Dies ist die ausdrücklich autorisierte Ausnahme vom unveränderten übrigen Detailseitenaufbau.
+Der Zurückbutton oben links bleibt ein interner Link zur Startseite. Er verwendet auf Musical-Detailseiten und allen Stadtseiten identisch wie die weißen Startslider-Pfeile ein ChevronLeft-Symbol in einem transparenten Kreis mit weißer Kontur und weißem Symbol, ohne schwarze Füllung, Blur oder Schatten. Größe44px mobil/56px Desktop und Symbol24/32px entsprechen den Sliderpfeilen; Hover und sichtbarer Tastaturfokus bleiben konsistent. Dies ist die ausdrücklich autorisierte Ausnahme vom unveränderten übrigen Detailseitenaufbau.
 
 ## Suchfenster im Kopfbereich
 
