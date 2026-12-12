@@ -86,7 +86,7 @@ describe("News-Einbindung", () => {
     expect(app).toContain('<Route path={"/news"} component={NewsList} />');
     expect(app).toContain('<Route path={"/news/:slug"} component={NewsArticlePage} />');
   });
-  it("zeigt News auf allen Detailseiten nach den Tickets und vor Quotes/Galerie", () => {
+  it("zeigt News auf allen Detailseiten nach den Tickets und vor Quotes, die Galerie liegt früher", () => {
     const detail = read("client/src/pages/MusicalDetail.tsx");
     const tickets = detail.indexOf('data-visual-surface="tickets"');
     const news = detail.indexOf('testId="musical-news-section"');
@@ -95,7 +95,7 @@ describe("News-Einbindung", () => {
     expect(tickets).toBeGreaterThan(0);
     expect(news).toBeGreaterThan(tickets);
     expect(news).toBeLessThan(quotes);
-    expect(news).toBeLessThan(gallery);
+    expect(gallery).toBeLessThan(tickets);
     expect(detail).toContain("Neuigkeiten zu ${musical.title}");
     expect(detail).toContain("if (showNews.length === 0) return null;");
     expect(detail).not.toContain("isFallback");

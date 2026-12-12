@@ -403,8 +403,8 @@ export default function MusicalDetail() {
         </div>
       )}
 
-      {/* Content */}
-      <section data-visual-surface="introduction" className="pt-12 md:pt-16 pb-12 md:pb-16">
+      {/* Kurze Einleitung – vor Galerie und Spielterminen */}
+      <section data-visual-surface="introduction" data-testid="show-short-introduction" aria-label="Über das Musical" className="pt-12 md:pt-16 pb-8 md:pb-10">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Keyvisual – Desktop linke Spalte für alle Musicals.
@@ -415,6 +415,30 @@ export default function MusicalDetail() {
               </div>
             </div>
 
+            <div className="lg:col-span-2 flex items-center">
+              <p className="text-lg leading-relaxed text-cream/90">{musical.description}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      {musical.gallery && musical.gallery.length > 0 && (
+        <MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} />
+      )}
+
+      {/* Tour Dates */}
+      <div ref={tourDatesRef} data-testid="show-tour-dates">
+        {musical.tourDates && musical.tourDates.length > 0 && (
+          <TourDates tourDates={musical.tourDates} travelcircusOffer={usesStageProductPage ? travelcircusOffer : undefined} hideCityFilter={musical.id === "weihnachten-mit-bibi-tina" || musical.id === "der-kleine-lord"} selectedCity={cityTicketCandidate ? selectedTicketCity || "alle" : undefined} onSelectedCityChange={cityTicketCandidate ? setSelectedTicketCity : undefined} seasonAnnouncements={musical.seasonAnnouncements} musicalId={musical.id} forceDropdown={musical.id === "dreihaselnuesse" || musical.id === "schoene-und-das-biest"} musicalSlug={musical.slug} onTicketClick={(ticketUrl) => trackDetailTicketClick("city-date", ticketUrl)} />
+        )}
+      </div>
+
+      {/* Content */}
+      {musical.detailDescription && (
+      <section data-visual-surface="description" data-testid="show-full-description" className="pt-12 md:pt-16 pb-12 md:pb-16">
+        <div className="container max-w-4xl">
+          <div className="block">
             {/* Main Content */}
             <div className="lg:col-span-2 order-2 lg:order-2">
               <motion.div
@@ -521,6 +545,7 @@ export default function MusicalDetail() {
           </div>
         </div>
       </section>
+      )}
 
 
 
@@ -532,13 +557,6 @@ export default function MusicalDetail() {
           </div>
         </section>
       )}
-
-      {/* Tour Dates */}
-      <div ref={tourDatesRef}>
-        {musical.tourDates && musical.tourDates.length > 0 && (
-          <TourDates tourDates={musical.tourDates} travelcircusOffer={usesStageProductPage ? travelcircusOffer : undefined} hideCityFilter={musical.id === "weihnachten-mit-bibi-tina" || musical.id === "der-kleine-lord"} selectedCity={cityTicketCandidate ? selectedTicketCity || "alle" : undefined} onSelectedCityChange={cityTicketCandidate ? setSelectedTicketCity : undefined} seasonAnnouncements={musical.seasonAnnouncements} musicalId={musical.id} forceDropdown={musical.id === "dreihaselnuesse" || musical.id === "schoene-und-das-biest"} musicalSlug={musical.slug} onTicketClick={(ticketUrl) => trackDetailTicketClick("city-date", ticketUrl)} />
-        )}
-      </div>
 
       {/* Story */}
       {musical.storyHeadline && musical.storyText && (
@@ -703,11 +721,6 @@ export default function MusicalDetail() {
       {/* Pressequotes */}
       {musical.quotes && musical.quotes.length > 0 && (
         <MusicalQuotes quotes={musical.quotes} />
-      )}
-
-      {/* Gallery */}
-      {musical.gallery && musical.gallery.length > 0 && (
-        <MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} />
       )}
 
       {(visibleAfterGalleryCampaigns.length > 0 || travelcircusOffer || musical.id === "dracula" || Boolean(awinShowCampaign)) && (

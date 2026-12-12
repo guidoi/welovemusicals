@@ -8,12 +8,12 @@ describe("MJ-Kampagnenplatzierung", () => {
     expect(musicalDetailSource).toContain("getActiveMusicals(managedMusicals).find");
   });
 
-  it("platziert das schmale MJ-Banner in der Mitte des oberen Fließtexts", () => {
+  it("behält das schmale MJ-Banner im vollständigen Fließtext nach den Terminen", () => {
     const inlineCampaign = musicalDetailSource.indexOf('inlineDescriptionCampaign?.placement === "within-detail-description"');
     const tourDates = musicalDetailSource.indexOf("{/* Tour Dates */}");
 
     expect(inlineCampaign).toBeGreaterThan(-1);
-    expect(tourDates).toBeGreaterThan(inlineCampaign);
+    expect(inlineCampaign).toBeGreaterThan(tourDates);
     expect(musicalDetailSource).toContain('data-testid="within-detail-description-campaign"');
     expect(musicalDetailSource).toContain('data-testid="within-detail-description-campaign-mobile"');
     expect(musicalDetailSource).toContain('className="hidden lg:block" data-testid="within-detail-description-campaign"');
@@ -85,7 +85,7 @@ describe("MJ-Kampagnenplatzierung", () => {
 
     expect(description).toBeGreaterThan(-1);
     expect(inlineImage).toBeGreaterThan(description);
-    expect(gallery).toBeGreaterThan(inlineImage);
+    expect(gallery).toBeLessThan(description);
     expect(musicalDetailSource).toContain('data-testid="inline-detail-image"');
     expect(musicalDetailSource).toContain("src={musical.inlineDetailImage.url}");
   });
@@ -103,7 +103,7 @@ describe("MJ-Kampagnenplatzierung", () => {
     expect(mobileKeyvisual).toBeGreaterThan(mobileTrailer);
     expect(musicalDetailSource).not.toContain("!musical.youtubeTrailerId && (musical.id === 'moulinrouge'");
     expect(desktopTrailer).toBeGreaterThan(mobileKeyvisual);
-    expect(tourDates).toBeGreaterThan(desktopTrailer);
+    expect(tourDates).toBeLessThan(mobileTrailer);
     expect(musicalDetailSource).toContain("musical.id === 'tina-das-musical'");
     expect(musicalDetailSource).toContain("musical.id === 'tina-das-musical' ? i === 1");
     expect(musicalDetailSource).toContain("const desktopKeyvisual = musical.keyvisual || musical.image");

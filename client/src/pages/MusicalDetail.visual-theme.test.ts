@@ -74,7 +74,7 @@ describe("Freigegebenes warmgraues Musical-Farbkonzept", () => {
   });
 
   it("behält Abschnitte, Ticketpfade und Bildmaße bei dem universellen Headerabstand unverändert bei", () => {
-    const markers = ["{/* Content */}", "{/* Tour Dates */}", "{/* Story */}", "{/* Ticket CTA", "{/* Pressequotes */}", "{/* Gallery */}", "{/* Show Facts + FAQ */}", "{/* Related Musicals"];
+    const markers = ["{/* Kurze Einleitung", "{/* Gallery */}", "{/* Tour Dates */}", "{/* Content */}", "{/* Story */}", "{/* Ticket CTA", "{/* Pressequotes */}", "{/* Show Facts + FAQ */}", "{/* Related Musicals"];
     const positions = markers.map(marker => detail.indexOf(marker));
     expect(positions.every(position => position >= 0)).toBe(true);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
