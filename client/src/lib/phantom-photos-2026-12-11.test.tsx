@@ -80,7 +80,7 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
     expect(gallery[7].alt).toMatch(/Christine.*maskierte.*Phantom/);
   });
 
-  it("rendert alle neun Galeriefotos im Originalseitenverhältnis ohne Beschnitt oder Hoverzoom", () => {
+  it("rendert alle neun Originalfotos in einheitlichen anklickbaren Hochkant-Vorschauen", () => {
     expect(phantom.galleryPreserveAspectRatio).toBe(true);
     expect(detailSource).toContain("<MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} />");
     const markup = renderToStaticMarkup(
@@ -90,15 +90,13 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
     expect(images).toHaveLength(9);
     expect(images.map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(expectedUrls);
     images.forEach((tag, index) => {
-      expect(tag).toContain('class="w-full h-auto"');
-      expect(tag).toContain("height:auto");
+      expect(tag).toContain('class="musical-gallery-preview"');
       expect(tag).toContain(`alt="${escaped(phantom.gallery![index].alt)}"`);
       expect(tag).toContain('loading="lazy"');
       expect(tag).toContain('decoding="async"');
-      expect(tag).not.toMatch(/object-cover|scale-105|clamp\(|aspect-\[/);
-      expect(tag).not.toContain("object-position");
       expect(tag).not.toContain("data-photo-musical-id");
     });
+    expect(markup.match(/aria-haspopup="dialog"/g)).toHaveLength(9);
   });
 
   it("wählt Foto 08 samt Alttext und internem Link im Home-Header, identisch zur Detailquelle und ohne Datenmutation", () => {

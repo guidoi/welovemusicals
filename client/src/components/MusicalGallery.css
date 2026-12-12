@@ -1,0 +1,98 @@
+.musical-gallery-rail {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.musical-gallery-rail::-webkit-scrollbar { display: none; }
+.musical-gallery-card {
+  position: relative;
+  display: block;
+  flex: 0 0 86%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #171717;
+  scroll-snap-align: start;
+  cursor: zoom-in;
+}
+.musical-gallery-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.musical-gallery-expand {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 55%);
+  color: #fff;
+}
+.musical-gallery-navigation, .musical-gallery-lightbox-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: #fff;
+}
+.musical-gallery-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+.musical-gallery-arrow:hover:not(:disabled) { background: rgb(255 255 255 / 12%); }
+.musical-gallery-arrow:disabled { opacity: .3; cursor: default; }
+.musical-gallery-dots { display: flex; flex: 0 1 auto; min-width: 0; flex-wrap: wrap; justify-content: center; }
+.musical-gallery-dot { display: grid; place-items: center; width: 22px; height: 28px; cursor: pointer; }
+.musical-gallery-dot span { width: 7px; height: 7px; background: #fff; opacity: .4; border-radius: 50%; }
+.musical-gallery-dot[aria-current="true"] span { opacity: 1; }
+.musical-gallery-card:focus-visible, .musical-gallery-arrow:focus-visible, .musical-gallery-dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+.musical-gallery-counter { min-width: 64px; text-align: center; font-size: 14px; }
+.musical-gallery-lightbox-overlay { position: fixed; inset: 0; z-index: 80; background: #080808; }
+.musical-gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 81;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  color: #fff;
+  outline: none;
+}
+.musical-gallery-lightbox-toolbar { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding-bottom: 12px; }
+.musical-gallery-original-frame { display: flex; flex-direction: column; align-items: center; flex: 1; min-height: 0; margin: 0; touch-action: pan-y pinch-zoom; }
+.musical-gallery-original { display: block; width: 100%; min-height: 0; flex: 1; object-fit: contain; }
+.musical-gallery-caption { flex-shrink: 0; width: 100%; max-height: 100px; overflow-y: auto; margin-top: 12px; text-align: center; font-size: 12px; line-height: 1.5; color: rgb(255 255 255 / 75%); }
+.musical-gallery-lightbox-navigation { flex-shrink: 0; margin-top: 12px; font-size: 13px; }
+@media (min-width: 768px) {
+  .musical-gallery-card { flex-basis: calc((100% - 32px) / 3); }
+  .musical-gallery-caption { font-size: 14px; max-width: 960px; }
+  .musical-gallery-lightbox { padding: 20px 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .musical-gallery-arrow { transition: none; }
+}
