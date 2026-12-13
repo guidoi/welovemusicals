@@ -16,7 +16,7 @@ export default function MusicalQuotes({ quotes }: MusicalQuotesProps) {
   if (!quotes || quotes.length === 0) return null;
 
   return (
-    <section data-visual-surface="quotes" data-testid="musical-quotes" className="musical-quotes py-8 md:py-10 px-4">
+    <section data-visual-surface="quotes" data-testid="musical-quotes" className="musical-quotes py-16 md:py-20 px-4">
       <div className="container max-w-6xl">
         <h2 className="text-3xl font-bold mb-12 text-center text-foreground">
           Stimmen zur Show

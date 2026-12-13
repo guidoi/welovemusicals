@@ -23,7 +23,7 @@ describe("Stimmen zur Show – Farbgebung", () => {
     const markup = renderToStaticMarkup(<MusicalQuotes quotes={quotes} />);
     expect(markup).toContain("Stimmen zur Show");
     expect(markup).toContain('data-visual-surface="quotes"');
-    expect(markup).toContain('class="musical-quotes py-8 md:py-10 px-4"');
+    expect(markup).toContain('class="musical-quotes py-16 md:py-20 px-4"');
     expect(markup).toContain("grid grid-cols-1 md:grid-cols-3 gap-8");
     expect(markup).toContain("border border-transparent rounded-lg p-8");
     for (const quote of quotes.slice(0, 3)) {
