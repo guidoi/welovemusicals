@@ -40,6 +40,12 @@ Im blauen Aschenbrödel-Abschnitt „Alles, was du wissen musst“ werden auf Wu
 
 Der Highlights-Abschnitt auf allen Musical-Detailseiten bleibt in der jeweiligen Showfarbe, jedoch ohne inneren Rahmen, graue oder zusätzliche getönte Innenfläche, Trennlinien und kleine hinterlegte Iconkästen. Die Inhalte stehen offen auf der vorhandenen Showfarbfläche. Titel, Highlighttexte, Icons, Reihenfolge, responsive Anordnung und Abschnittsposition bleiben erhalten; die Icons verwenden den vorhandenen Schwarz-Weiß-Showkontrast. Keine Änderung an anderen grauen Bereichen, Ticketkästen, Reiseangeboten oder Anzeigen.
 
+## Stimmen zur Show – Farbgebung
+
+Die Pressestimmen erhalten auf Wunsch die jeweilige Showfarbe statt des grauen Abschnitts- und Kartenhintergrunds. Zitatflächen verwenden die dazu passende etwas dunklere Ton-in-Ton-Farbe, mit kontrastreicher schwarzer oder weißer Schrift für Zitat, Quelle und Zitatzeichen. Die bisher sichtbare graue Kontur entfällt optisch, ohne Geometrie oder Abstände zu ändern; keine dekorativen Schatten. Bestehende Überschrift, Zitate, Quellen, Reihenfolge, maximal drei Karten, responsive Anordnung, Rundung und Abschnittsposition bleiben erhalten. Anzeigen, Banner und Reiseangebote darunter sowie übrige Bereiche bleiben unverändert. Keine neuen Quellenlinks oder redaktionellen Zitate ergänzen.
+
+Auf die anschließende Abstandspräzisierung sind die Außenabstände über und unter dem großen „Tickets sichern“-Kasten einheitlich32px mobil beziehungsweise40px ab768px. Der direkte Übergang zu den Pressestimmen wird kompakter: Deren oberes und unteres Abschnittspadding wird ebenfalls32/40px statt64px. So bleibt die sichtbare neutrale Fläche um den Ticketkasten oben und unten gleich groß, ohne unnötig großen Leerraum vor der Pressestimmenüberschrift. Innere Ticketbox-Abstände, Links, Banner und Reihenfolge bleiben erhalten; bei dazwischenliegenden News bleiben deren Inhalte und Darstellung unverändert.
+
 ## Geschützte Bestandsbereiche
 
 TARZAN bleibt überall deaktiviert. Affiliate-Links, Partnerbanner, Travelcircus-Reiseangebote, Consent und Linkconverter bleiben aktiv und unverändert. Keine Partner- oder Trackingklicks bei QA, keine Schreibzugriffe auf die gemeinsame Datenbank.

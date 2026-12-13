@@ -1,0 +1,11 @@
+.musical-quotes {
+  --foreground: var(--musical-foreground, #ffffff);
+  background: var(--musical-color, #423e3a);
+  color: var(--foreground);
+}
+
+.musical-quotes .musical-quote-card {
+  background: var(--musical-color-deep, #302d2a);
+  color: var(--foreground);
+  box-shadow: none;
+}

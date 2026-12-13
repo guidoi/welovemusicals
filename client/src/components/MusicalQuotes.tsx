@@ -3,8 +3,10 @@
  * Zeigt Pressequotes in einer eleganten Drei-Spalten-Anordnung
  */
 
+import React from "react";
 import { MusicalQuote } from "@/lib/data";
 import { Quote } from "lucide-react";
+import "./MusicalQuotes.css";
 
 interface MusicalQuotesProps {
   quotes: MusicalQuote[];
@@ -14,7 +16,7 @@ export default function MusicalQuotes({ quotes }: MusicalQuotesProps) {
   if (!quotes || quotes.length === 0) return null;
 
   return (
-    <section className="py-16 px-4 bg-gradient-to-b from-background to-muted/30">
+    <section data-visual-surface="quotes" data-testid="musical-quotes" className="musical-quotes py-8 md:py-10 px-4">
       <div className="container max-w-6xl">
         <h2 className="text-3xl font-bold mb-12 text-center text-foreground">
           Stimmen zur Show
@@ -24,15 +26,16 @@ export default function MusicalQuotes({ quotes }: MusicalQuotesProps) {
           {quotes.slice(0, 3).map((quote, idx) => (
             <div
               key={idx}
-              className="bg-card border border-border rounded-lg p-8 hover:shadow-lg transition-shadow duration-300"
+              data-testid="musical-quote-card"
+              className="musical-quote-card border border-transparent rounded-lg p-8"
             >
               <div className="flex items-start gap-4">
-                <Quote className="mt-1 h-8 w-8 shrink-0 text-gold" />
+                <Quote className="mt-1 h-8 w-8 shrink-0 text-foreground" />
                 <div className="flex-1">
-                  <p className="text-card-foreground italic mb-4 leading-relaxed">
+                  <p className="text-foreground italic mb-4 leading-relaxed">
                     "{quote.text}"
                   </p>
-                  <p className="text-sm font-semibold text-gold">
+                  <p className="text-sm font-semibold text-foreground">
                     — {quote.source}
                   </p>
                 </div>
