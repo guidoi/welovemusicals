@@ -12,6 +12,10 @@ Die Zeile läuft ruhig und nahtlos von rechts nach links, auch bei Mausberührun
 
 Top-Shows werden nicht alphabetisch sortiert; alle übrigen Shows bleiben alphabetisch. Die sechs Erlebniswelteinstiege führen direkt zum ersten passenden Artwork statt zum Filter. Bestehende Filter-, Such- und History-Funktionen bleiben erhalten.
 
+## Einladende Umkreissuche
+
+Das Headerfenster „Musicals in deiner Nähe“ erhält statt dunkelgraubrauner Flächen eine helle, warme und einladende Farbwelt: Cremeweiß, klare helle Eingabeflächen, kräftiges Goldgelb für Finden und aktive Umkreisauswahl sowie dunkle, kontrastreiche Schrift. Fokus, Hover und Zustände müssen gut sichtbar bleiben. Nur die Präsentation dieses Umkreisfensters ändert sich; Lupe-Suche, Headerkreise, Headermaße, Seitenfilter, Beschriftungen, PLZ-/Standortfunktion, Radiusoptionen, Ergebnisrouting und geschützte Umsatzpfade bleiben unverändert. Auf Mobil und Desktop keine abgeschnittenen Bedienelemente oder seitlicher Überlauf.
+
 ## Standortzeile auf Stadtseiten
 
 Musicalkarten auf jeder Stadtseite nennen ausschließlich die jeweilige Stadt mit zugehöriger Spielstätte und direkt darunter die dortigen aktuellen beziehungsweise zukünftigen Spieltermine. Keine Aufzählung anderer Tourstädte. Mehrere lokale Gastspiele bleiben chronologisch getrennt, bei unterschiedlichen Theatern wird die Spielstätte je Termin zugeordnet. Bereits beendete Zeiträume entfallen. Laufende feste Spielzeiten nennen das vorhandene Enddatum mit „Bis“, offene Spielzeiten und bestätigte Ankündigungen verwenden ihre vorhandenen Angaben; keine erfundenen Spieltage oder Enddaten. Fehlen lokale Terminangaben, bleibt nur die Stadt-/Spielstättenzeile. Auf der Bremen-Seite zeigt „Der kleine Lord“ entsprechend „Bremen (Metropol Theater)“ und „10.12.2027 – 12.12.2027“. Dies gilt konsistent für alle Stadtseiten von Bremen bis Zürich; Karten außerhalb der Stadtseiten und die vollständigen Tourtermine auf Musical-Detailseiten bleiben unverändert. Stage-Shows behalten ihre bisherige vorrangige Reihenfolge. Der Kartenlink bleibt „Infos & Tickets“ und führt zur Musical-Detailseite.

@@ -1,0 +1,101 @@
+/* Color-only overrides: the magnifier search, header and shared layout stay unchanged. */
+.header-search-panel[data-testid="header-location-panel"] {
+  --location-surface: #fffcf3;
+  --location-field: #ffffff;
+  --location-soft: #ffe9ad;
+  --location-hover: #ffde7a;
+  --location-gold: #ffd22e;
+  --location-gold-hover: #ffe16b;
+  --location-disabled: #ffedaa;
+  --location-ink: #241c0a;
+  --location-muted: #64552f;
+  --location-accent: #805900;
+  --location-error-surface: #fff0e8;
+  --location-error-ink: #a52318;
+  --panel-surface: var(--location-surface);
+  --panel-control: var(--location-soft);
+  background: var(--location-surface);
+  color: var(--location-ink);
+  scrollbar-color: var(--location-accent) var(--location-surface);
+}
+
+.header-search-panel[data-testid="header-location-panel"] .header-panel-title,
+.header-search-panel[data-testid="header-location-panel"] .header-panel-label {
+  color: var(--location-ink);
+}
+
+.header-search-panel[data-testid="header-location-panel"] .header-panel-heading-icon,
+.header-search-panel[data-testid="header-location-panel"] .header-panel-input-icon {
+  color: var(--location-accent);
+}
+
+.header-search-panel[data-testid="header-location-panel"] .header-panel-input {
+  background: var(--location-field);
+  color: var(--location-ink);
+  box-shadow: inset 0 0 0 1px var(--location-accent);
+}
+
+.header-search-panel[data-testid="header-location-panel"] .header-panel-input::placeholder {
+  color: var(--location-muted);
+}
+
+.header-search-panel[data-testid="header-location-panel"] .header-panel-input-clear,
+.header-search-panel[data-testid="header-location-panel"] .header-panel-reset {
+  color: var(--location-ink);
+}
+
+.header-search-panel[data-testid="header-location-panel"] .header-panel-close,
+.header-search-panel[data-testid="header-location-panel"] .header-panel-location,
+.header-search-panel[data-testid="header-location-panel"] .header-panel-radius-option,
+.header-search-panel[data-testid="header-location-panel"] .header-panel-active {
+  background: var(--location-soft);
+  color: var(--location-ink);
+}
+
+.header-search-panel[data-testid="header-location-panel"] .header-panel-radius-option {
+  box-shadow: inset 0 0 0 1px var(--location-accent);
+}
+
+.header-search-panel[data-testid="header-location-panel"] .header-panel-submit,
+.header-search-panel[data-testid="header-location-panel"] .header-panel-radius-option.is-selected {
+  background: var(--location-gold);
+  color: var(--location-ink);
+  box-shadow: inset 0 0 0 1px var(--location-accent);
+}
+
+.header-search-panel[data-testid="header-location-panel"] .header-panel-radius-option.is-selected {
+  box-shadow: inset 0 0 0 2px var(--location-ink);
+}
+
+.header-search-panel[data-testid="header-location-panel"] .header-panel-error {
+  background: var(--location-error-surface);
+  color: var(--location-error-ink);
+}
+
+.header-search-panel[data-testid="header-location-panel"] button:disabled {
+  background: var(--location-disabled);
+  color: var(--location-muted);
+  opacity: 1;
+}
+
+.header-search-panel[data-testid="header-location-panel"] input:focus-visible,
+.header-search-panel[data-testid="header-location-panel"] button:focus-visible {
+  outline-color: var(--location-accent);
+}
+
+@media (hover: hover) {
+  .header-search-panel[data-testid="header-location-panel"] .header-panel-close:hover,
+  .header-search-panel[data-testid="header-location-panel"] .header-panel-input-clear:hover,
+  .header-search-panel[data-testid="header-location-panel"] .header-panel-reset:hover,
+  .header-search-panel[data-testid="header-location-panel"] .header-panel-location:not(:disabled):hover,
+  .header-search-panel[data-testid="header-location-panel"] .header-panel-radius-option:not(:disabled):hover {
+    background: var(--location-hover);
+    color: var(--location-ink);
+  }
+
+  .header-search-panel[data-testid="header-location-panel"] .header-panel-submit:not(:disabled):hover,
+  .header-search-panel[data-testid="header-location-panel"] .header-panel-radius-option.is-selected:not(:disabled):hover {
+    background: var(--location-gold-hover);
+    color: var(--location-ink);
+  }
+}
