@@ -616,15 +616,15 @@ export default function MusicalDetail() {
         };
         return (
           <>
-          <section data-visual-surface="highlights" className="musical-tone-section py-8 md:py-10">
+          <section data-visual-surface="highlights" data-testid="show-highlights" className="musical-tone-section py-8 md:py-10">
             <div className="container max-w-4xl">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="overflow-hidden rounded-sm border border-gold/40 bg-gradient-to-br from-gold/10 to-transparent"
+                className="overflow-hidden"
               >
-                <div className="border-b border-gold/20 px-6 pt-6 pb-4">
+                <div className="px-6 pt-6 pb-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold/70">Das erwartet dich</p>
                   <h3 className="font-display text-xl md:text-2xl font-bold text-white mt-1">Warum {musical.title} ein Erlebnis der Extraklasse ist</h3>
                 </div>
@@ -633,13 +633,9 @@ export default function MusicalDetail() {
                     <div
                       key={i}
                       className="flex items-start gap-4 px-6 py-5"
-                      style={{
-                        borderRight: i % 2 === 0 ? '1px solid oklch(0.78 0.12 85 / 0.15)' : 'none',
-                        borderBottom: i < musical.uspItems!.length - 2 ? '1px solid oklch(0.78 0.12 85 / 0.15)' : 'none',
-                      }}
                     >
                       <div
-                        className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-gold/15 text-gold"
+                        className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center text-foreground"
                       >
                         {iconMap[usp.icon] ?? <Star className="w-5 h-5" />}
                       </div>

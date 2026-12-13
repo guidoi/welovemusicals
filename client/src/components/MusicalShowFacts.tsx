@@ -12,6 +12,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import "./MusicalShowFacts.css";
 
 interface MusicalShowFactsProps {
   facts: MusicalShowFact[];
@@ -37,7 +38,7 @@ export default function MusicalShowFacts({ facts, provider, faqItems }: MusicalS
   const allFacts = provider && !hasOrganizerFact ? [...facts, { label: "Veranstalter", value: provider }] : facts;
 
   return (
-    <section className="py-16 px-4 bg-gradient-to-b from-muted/30 to-background">
+    <section data-visual-surface="facts" data-testid="musical-show-facts" className="musical-show-facts py-16 px-4">
       <div className="container max-w-6xl">
         <h2 className="text-3xl font-bold mb-12 text-center text-foreground">
           Alles, was du wissen musst
@@ -49,15 +50,16 @@ export default function MusicalShowFacts({ facts, provider, faqItems }: MusicalS
             {allFacts.map((fact, idx) => (
               <div
                 key={idx}
-                className="bg-card border border-border rounded-lg p-8 text-center hover:shadow-lg transition-shadow duration-300"
+                data-testid="show-fact-card"
+                className="musical-show-facts-card rounded-3xl p-8 text-center"
               >
-                <div className="mb-4 flex justify-center text-gold">
+                <div data-testid="show-fact-icon" className="mb-4 flex justify-center text-foreground" aria-hidden="true">
                   {iconMap[fact.label] || <Calendar className="w-8 h-8" />}
                 </div>
-                <h3 className="text-lg font-semibold text-card-foreground mb-2">
+                <h3 className="text-lg font-semibold text-foreground mb-2">
                   {fact.label}
                 </h3>
-                <p className="text-card-foreground/80 text-sm leading-relaxed">
+                <p className="text-foreground text-sm leading-relaxed">
                   {fact.value}
                 </p>
               </div>
@@ -68,13 +70,13 @@ export default function MusicalShowFacts({ facts, provider, faqItems }: MusicalS
         {/* FAQ */}
         {hasFaq && (
           <div className="max-w-4xl mx-auto">
-            <Accordion type="single" collapsible className="w-full">
+            <Accordion type="single" collapsible className="w-full space-y-4">
               {faqItems.map((faq, idx) => (
-                <AccordionItem key={idx} value={`faq-${idx}`}>
-                  <AccordionTrigger className="text-lg font-semibold text-foreground transition-colors hover:text-gold">
+                <AccordionItem key={idx} value={`faq-${idx}`} className="musical-show-facts-card rounded-3xl border-0 px-6">
+                  <AccordionTrigger className="text-lg font-semibold text-foreground hover:no-underline focus-visible:ring-foreground/50 [&>svg]:text-foreground">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-foreground/80 leading-relaxed">
+                  <AccordionContent className="text-foreground leading-relaxed">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
