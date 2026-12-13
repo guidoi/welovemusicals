@@ -34,6 +34,26 @@ describe("Alles, was du wissen musst – einfarbige Showflächen", () => {
     expect(css).not.toMatch(/gradient|url\(|:hover|!important/);
   });
 
+  it("hellt nur die KDL-Infofelder auf und bewahrt die dunkleren Ton-in-Ton-Farben der übrigen Shows", () => {
+    const rule = css.match(/\[data-musical-id="koenig-der-loewen"\][^{]+\{([^}]+)\}/)?.[1];
+    expect(rule?.trim()).toBe("background: color-mix(in srgb, var(--musical-color) 82%, white);");
+    expect(new Set(Array.from(css.matchAll(/data-musical-id="([^"]+)"/g), match => match[1]))).toEqual(new Set(["koenig-der-loewen", "dreihaselnuesse"]));
+    expect(css).not.toContain("und-julia");
+    expect(css).toContain("background: var(--musical-color-deep, #302d2a)");
+    expect(contrast("#FFE32E", "#111111")).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("setzt nur Aschenbrödels Infoabschnitt auf Weiß mit kontraststarkem Blau, nicht die übrigen Bereiche", () => {
+    const sectionRule = css.match(/\[data-musical-id="dreihaselnuesse"\] \.musical-show-facts \{([^}]+)\}/)?.[1];
+    expect(sectionRule).toContain("--foreground: #ffffff;");
+    expect(sectionRule).toContain("background: #0873e6;");
+    const cardRule = css.match(/\[data-musical-id="dreihaselnuesse"\] \.musical-show-facts \.musical-show-facts-card \{([^}]+)\}/)?.[1];
+    expect(cardRule?.trim()).toBe("background: #0869d4;");
+    expect(contrast("#0873E6", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#0869D4", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
+    expect(css).not.toMatch(/mj-musical|und-julia|musical-tone-section|musical-detail-hero/);
+  });
+
   it("zeigt Fakten und FAQ als stärker abgerundete Infofelder und bewahrt Inhalte und Akkordeon", () => {
     const markup = renderToStaticMarkup(<MusicalShowFacts facts={facts} provider="Stage Entertainment" faqItems={faqItems} />);
     expect(markup).toContain('data-visual-surface="facts"');

@@ -10,3 +10,18 @@
   border: 0;
   box-shadow: none;
 }
+
+/* KDL: klares helles Gelb statt der senfig wirkenden dunkleren Abstufung. */
+[data-musical-id="koenig-der-loewen"] .musical-show-facts .musical-show-facts-card {
+  background: color-mix(in srgb, var(--musical-color) 82%, white);
+}
+
+/* Aschenbrödel: weiße Schrift mit ausreichendem Kontrast auf kräftigem Blau. */
+[data-musical-id="dreihaselnuesse"] .musical-show-facts {
+  --foreground: #ffffff;
+  background: #0873e6;
+}
+
+[data-musical-id="dreihaselnuesse"] .musical-show-facts .musical-show-facts-card {
+  background: #0869d4;
+}
