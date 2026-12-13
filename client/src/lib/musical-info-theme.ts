@@ -31,6 +31,10 @@ export function getMusicalInfoTheme(id: string): InfoTheme | undefined {
   if (id === "tina-das-musical") {
     return { color: "#9C6800", deep: "#8F5C00", foreground: "#FFFFFF" };
   }
+  // Salon Rosie: ausdrücklich weiße Info-/FAQ-Schrift auf kräftigem dunklerem Orange.
+  if (id === "salon-rosie") {
+    return { color: "#C04F00", deep: "#AD4700", foreground: "#FFFFFF" };
+  }
   const source = getMusicalVisualTheme(id).color;
   const rgb = channels(source);
   const min = Math.min(...rgb);

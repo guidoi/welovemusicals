@@ -33,4 +33,16 @@ describe("Das erwartet dich – offene Showfarbfläche auf allen Musicalseiten",
     expect(highlights).not.toContain("bg-muted");
     expect(highlights).not.toContain("bg-card");
   });
+
+  it("zeigt ausschließlich KDL-Highlights auf klarem Showgelb ohne gedämpften Verlauf", () => {
+    const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
+    const selector = '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] [data-visual-surface="highlights"]';
+    expect(css.split(selector)).toHaveLength(2);
+    const rule = css.slice(css.indexOf(selector)).match(/^[^{]+\{([^}]+)\}/)?.[1] ?? "";
+    expect(rule.trim().split("\n").map(line => line.trim())).toEqual([
+      "background-color: var(--musical-color);",
+      "background-image: none;",
+    ]);
+    expect(rule).not.toMatch(/opacity|filter|shadow|padding|margin|foreground/);
+  });
 });

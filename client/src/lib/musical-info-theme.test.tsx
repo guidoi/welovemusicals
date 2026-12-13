@@ -42,8 +42,12 @@ describe("Kräftige Infofelder aller Nicht-Top-Shows", () => {
     expect(contrast(theme.deep, "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
   });
 
-  it.each(["tina-das-musical", "der-kleine-lord", "rapunzel", "schoene-und-das-biest", "gloeckner-von-notre-dame", "wir-sind-am-leben"])("setzt auf %s sinnvoll weiße Schrift und Icons ein", id => {
+  it.each(["tina-das-musical", "salon-rosie", "dracula", "der-kleine-lord", "rapunzel", "schoene-und-das-biest", "gloeckner-von-notre-dame", "wir-sind-am-leben"])("setzt auf %s sinnvoll weiße Schrift und Icons ein", id => {
     expect(getMusicalInfoTheme(id)?.foreground).toBe("#FFFFFF");
+  });
+
+  it("zeigt Salon Rosie weiß auf satterem Orange statt dunkler Schrift", () => {
+    expect(getMusicalInfoTheme("salon-rosie")).toEqual({ color: "#C04F00", deep: "#AD4700", foreground: "#FFFFFF" });
   });
 
   it.each(FEATURED_MUSICAL_IDS)("bewahrt die bestätigten Infofarben der Top-Show %s", id => {

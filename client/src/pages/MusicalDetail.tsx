@@ -423,7 +423,7 @@ export default function MusicalDetail() {
       </section>
 
       {/* Gallery */}
-      {musical.gallery && musical.gallery.length > 0 && (
+      {musical.id !== "salon-rosie" && musical.gallery && musical.gallery.length > 0 && (
         <MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} />
       )}
 

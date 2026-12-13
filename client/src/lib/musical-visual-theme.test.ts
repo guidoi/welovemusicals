@@ -70,6 +70,7 @@ describe("Kräftige Musical-Visual-Themes", () => {
     ["koenig-der-loewen", "#FFDD00", "#E6C700"],
     ["eiskoenigin", "#0B88E6", "#0A80D8"],
     ["mj-musical", "#E60B1D", "#CF0A1A"],
+    ["dracula", "#E60B1D", "#CF0A1A"],
     ["fackjugoehte", "#0BE6D5", "#0ACFBF"],
     ["tarzan", "#0BE652", "#0ACF4A"],
   ])("verwendet die kräftigere Showfarbe für %s", (id, color, deep) => {

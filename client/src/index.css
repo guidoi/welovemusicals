@@ -339,6 +339,35 @@
     color: var(--foreground);
   }
 
+  /* Eiskönigin, Aschenbrödel und Bibi & Tina: weiße Schrift auf den blauen Flächen. */
+  .musical-detail-page[data-testid="musical-detail-page"]:is([data-musical-id="eiskoenigin"], [data-musical-id="dreihaselnuesse"], [data-musical-id="weihnachten-mit-bibi-tina"]) :is([data-visual-surface="gallery"], [data-visual-surface="story"], [data-visual-surface="highlights"], [data-visual-surface="facts"]) {
+    --musical-foreground: #FFFFFF;
+    --musical-color: #0873E6;
+    --musical-color-deep: #0869D4;
+  }
+
+  /* KDL: Highlights ohne dunklere Tönung direkt auf dem klaren Showgelb. */
+  .musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] [data-visual-surface="highlights"] {
+    background-color: var(--musical-color);
+    background-image: none;
+  }
+
+  /* Salon Rosie: Orange für durchgehend weiße Schrift lokal etwas satter. */
+  .musical-detail-page[data-testid="musical-detail-page"][data-musical-id="salon-rosie"] :is([data-visual-surface="story"], [data-visual-surface="highlights"], [data-visual-surface="facts"]) {
+    --musical-foreground: #FFFFFF;
+    --musical-color: #C04F00;
+    --musical-color-deep: #AD4700;
+  }
+
+  /* TINA: sattes Goldgelb und Weiß statt gedämpfter Verlaufsfläche. */
+  .musical-detail-page[data-testid="musical-detail-page"][data-musical-id="tina-das-musical"] :is([data-visual-surface="gallery"], [data-visual-surface="story"], [data-visual-surface="highlights"], [data-visual-surface="facts"]) {
+    --musical-foreground: #FFFFFF;
+    --musical-color: #9C6800;
+    --musical-color-deep: #8F5C00;
+    background-color: var(--musical-color);
+    background-image: none;
+  }
+
   .card-spotlight {
     position: relative;
     overflow: hidden;
