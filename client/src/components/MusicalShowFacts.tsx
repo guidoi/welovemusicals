@@ -5,6 +5,7 @@
 
 import React from "react";
 import { MusicalShowFact, MusicalFAQ } from "@/lib/data";
+import { getMusicalInfoThemeStyle } from "@/lib/musical-info-theme";
 import { Clock, Globe, Calendar, Mic2 } from "lucide-react";
 import {
   Accordion,
@@ -15,6 +16,7 @@ import {
 import "./MusicalShowFacts.css";
 
 interface MusicalShowFactsProps {
+  musicalId?: string;
   facts: MusicalShowFact[];
   provider?: string;
   faqItems?: MusicalFAQ[];
@@ -27,7 +29,7 @@ const iconMap: Record<string, React.ReactNode> = {
   "Veranstalter": <Mic2 className="w-8 h-8" />,
 };
 
-export default function MusicalShowFacts({ facts, provider, faqItems }: MusicalShowFactsProps) {
+export default function MusicalShowFacts({ musicalId, facts, provider, faqItems }: MusicalShowFactsProps) {
   const hasFacts = facts && facts.length > 0;
   const hasFaq = faqItems && faqItems.length > 0;
 
@@ -38,7 +40,7 @@ export default function MusicalShowFacts({ facts, provider, faqItems }: MusicalS
   const allFacts = provider && !hasOrganizerFact ? [...facts, { label: "Veranstalter", value: provider }] : facts;
 
   return (
-    <section data-visual-surface="facts" data-testid="musical-show-facts" className="musical-show-facts py-16 px-4">
+    <section data-visual-surface="facts" data-testid="musical-show-facts" className="musical-show-facts py-16 px-4" style={getMusicalInfoThemeStyle(musicalId)}>
       <div className="container max-w-6xl">
         <h2 className="text-3xl font-bold mb-12 text-center text-foreground">
           Alles, was du wissen musst

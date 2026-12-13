@@ -734,7 +734,7 @@ export default function MusicalDetail() {
 
       {/* Show Facts + FAQ */}
       {((musical.showFacts?.length ?? 0) > 0 || (musical.faqItems?.length ?? 0) > 0) && (
-        <MusicalShowFacts facts={musical.showFacts ?? []} provider={musical.provider} faqItems={musical.faqItems} />
+        <MusicalShowFacts musicalId={musical.id} facts={musical.showFacts ?? []} provider={musical.provider} faqItems={musical.faqItems} />
       )}
 
       {/* HRS-Hotelbereich – bis zur neuen Reise- oder Hotelpartnerschaft vorerst ausgeblendet. */}

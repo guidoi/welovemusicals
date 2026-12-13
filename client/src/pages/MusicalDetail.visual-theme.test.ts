@@ -42,7 +42,7 @@ describe("Freigegebenes warmgraues Musical-Farbkonzept", () => {
     expect(surfaceTag(detail, "introduction")).not.toContain("musical-tone-section");
     expect(surfaceTag(detail, "tickets")).toContain("bg-background");
     expect(surfaceTag(detail, "tickets")).not.toContain("musical-tone-section");
-    expect(detail).toContain("<MusicalShowFacts facts={musical.showFacts ?? []}");
+    expect(detail).toContain("<MusicalShowFacts musicalId={musical.id} facts={musical.showFacts ?? []}");
     expect(detail).toContain("musical.gallery && musical.gallery.length > 0");
     expect(detail).toContain("musical.quotes && musical.quotes.length > 0");
     expect(gallery).toContain("if (!images || images.length === 0) return null;");
