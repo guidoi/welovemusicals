@@ -34,13 +34,15 @@ describe("Kräftige Infofelder aller Nicht-Top-Shows", () => {
     expect(Object.keys(getMusicalInfoThemeStyle(id)!)).toEqual(["--musical-color", "--musical-color-deep", "--musical-foreground"]);
   });
 
-  it("zeigt TINA in klarem Gelb mit helleren gelben Feldern statt Ocker/Senf", () => {
+  it("zeigt TINA in dunklerem sattem Goldgelb mit weißen Texten und Icons auf beiden Flächen", () => {
     const theme = getMusicalInfoTheme("tina-das-musical")!;
-    expect(theme).toEqual({ color: "#FFD500", deep: "#FFDD2E", foreground: "#111111" });
-    expect(luminance(theme.deep)).toBeGreaterThan(luminance(theme.color));
+    expect(theme).toEqual({ color: "#9C6800", deep: "#8F5C00", foreground: "#FFFFFF" });
+    expect(luminance(theme.deep)).toBeLessThan(luminance(theme.color));
+    expect(contrast(theme.color, "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(theme.deep, "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
   });
 
-  it.each(["der-kleine-lord", "rapunzel", "schoene-und-das-biest", "gloeckner-von-notre-dame", "wir-sind-am-leben"])("setzt auf %s sinnvoll weiße Schrift und Icons ein", id => {
+  it.each(["tina-das-musical", "der-kleine-lord", "rapunzel", "schoene-und-das-biest", "gloeckner-von-notre-dame", "wir-sind-am-leben"])("setzt auf %s sinnvoll weiße Schrift und Icons ein", id => {
     expect(getMusicalInfoTheme(id)?.foreground).toBe("#FFFFFF");
   });
 
@@ -55,7 +57,7 @@ describe("Kräftige Infofelder aller Nicht-Top-Shows", () => {
 
   it("bindet Farben nur an die gemeinsame Fakten-/FAQ-Fläche, ohne Inhalte oder Bedienung zu ändern", () => {
     const markup = renderToStaticMarkup(<MusicalShowFacts musicalId="tina-das-musical" facts={facts} faqItems={faqItems} />);
-    expect(markup).toContain('style="--musical-color:#FFD500;--musical-color-deep:#FFDD2E;--musical-foreground:#111111"');
+    expect(markup).toContain('style="--musical-color:#9C6800;--musical-color-deep:#8F5C00;--musical-foreground:#FFFFFF"');
     expect(markup).toContain("Alles, was du wissen musst");
     expect(markup).toContain("Deutsch");
     expect(markup).toContain("Laufzeit?");

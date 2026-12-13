@@ -27,8 +27,11 @@ function whiteContrast(rgb: number[]): number {
 export function getMusicalInfoTheme(id: string): InfoTheme | undefined {
   if (!activeIds.has(id) || topIds.has(id)) return undefined;
 
-  // TINAs bisheriges Ocker wird lokal durch klares Bühnen-/Artworkgelb ersetzt.
-  const source = id === "tina-das-musical" ? "#FFD500" : getMusicalVisualTheme(id).color;
+  // TINA: sattes dunkleres Goldgelb für ausdrücklich gewünschte weiße Schrift.
+  if (id === "tina-das-musical") {
+    return { color: "#9C6800", deep: "#8F5C00", foreground: "#FFFFFF" };
+  }
+  const source = getMusicalVisualTheme(id).color;
   const rgb = channels(source);
   const min = Math.min(...rgb);
   const range = Math.max(...rgb) - min;
