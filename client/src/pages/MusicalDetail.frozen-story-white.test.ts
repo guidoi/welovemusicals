@@ -73,3 +73,11 @@ it("zeigt TINA weiß auf sattem Gold ohne gedämpften Verlauf und mit erhaltenem
   expect(whiteContrast("#9C6800")).toBeGreaterThanOrEqual(4.5);
   expect(whiteContrast("#8F5C00")).toBeGreaterThanOrEqual(4.5);
 });
+
+it("zeigt KDL-Schrift auf ausdrücklichen Wunsch weiß ohne Gelb oder Layout zu ändern", () => {
+  const scope = '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] :is([data-visual-surface="gallery"], [data-visual-surface="story"], [data-visual-surface="highlights"], [data-visual-surface="facts"])';
+  const local = css.slice(css.indexOf(scope)).match(/^[^{]+\{([^}]+)\}/)?.[1] ?? "";
+  expect(css.split(scope)).toHaveLength(2);
+  expect(local.trim()).toBe("--musical-foreground: #FFFFFF;");
+  expect(getMusicalVisualTheme("koenig-der-loewen")).toEqual({ color: "#FFDD00", deep: "#E6C700" });
+});
