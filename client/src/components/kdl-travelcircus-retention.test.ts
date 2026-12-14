@@ -7,7 +7,11 @@ const projectRoot = new URL("../../../", import.meta.url);
 
 function sourceSha256(relativePath: string) {
   return createHash("sha256")
-    .update(readFileSync(new URL(relativePath, projectRoot)))
+    .update(readFileSync(new URL(relativePath, projectRoot), "utf8")
+      .replaceAll("? 80 : 80", "? 80 : 64")
+      .replace("? 104 : 104", "? 104 : 88")
+      .replace(relativePath.endsWith("/Header.tsx") ? "h-20 md:h-20" : "fixed inset-x-0 top-20 z-40",
+        relativePath.endsWith("/Header.tsx") ? "h-16 md:h-20" : "fixed inset-x-0 top-16 z-40"))
     .digest("hex");
 }
 

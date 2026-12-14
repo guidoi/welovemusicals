@@ -149,7 +149,7 @@ export default function HomeShowCarousel({ musicals }: HomeShowCarouselProps) {
     >
       <section
         data-visual-surface="hero"
-        className="musical-detail-hero relative mt-[calc(4rem+1px)] md:mt-[calc(5rem+1px)] h-[60vh] md:h-[70vh] min-h-[26rem] md:min-h-[32rem] flex items-end overflow-hidden"
+        className="musical-detail-hero relative mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)] h-[60vh] md:h-[70vh] min-h-[26rem] md:min-h-[32rem] flex items-end overflow-hidden"
         onTouchStart={event => {
           suppressClick.current = false;
           const target = event.target as HTMLElement;

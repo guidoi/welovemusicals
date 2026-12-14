@@ -1,0 +1,157 @@
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { describe, expect, it } from "vitest";
+
+// Vorherige Version: 7c7a141. Nur die freigegebene mobile +16px-Geometrie wird normalisiert.
+// Alle Funktionen, Partnerpfade, Farben, Fotoquellen und Desktopklassen bleiben bytegeschützt.
+const cases: [string, [string, string][], string][] = [
+  [
+    "components/Header.tsx",
+    [
+      [
+        "h-20 md:h-20 max-[359px]:px-3",
+        "h-16 md:h-20 max-[359px]:px-3"
+      ]
+    ],
+    "1beb7599cbd37bbcac54fdc0a7c8da87ba935c1307b70b32b328e8d4aafd4419"
+  ],
+  [
+    "components/Header.search.css",
+    [
+      [
+        "100vh - 104px",
+        "100vh - 88px"
+      ],
+      [
+        "100dvh - 104px",
+        "100dvh - 88px"
+      ]
+    ],
+    "a5fb6a88e760b67a689e9d610036829b381f9d4bc0ed79648e4146d286ff8cea"
+  ],
+  [
+    "components/HomeShowCarousel.tsx",
+    [
+      [
+        "mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)]",
+        "mt-[calc(4rem+1px)] md:mt-[calc(5rem+1px)]"
+      ]
+    ],
+    "5557cebfb880645e79db76f4dd390ea648a0c749ea13ee4139003f6ccea16c3d"
+  ],
+  [
+    "pages/Home.first-screen.css",
+    [
+      [
+        "existing 81px top margin",
+        "existing 65px top margin"
+      ],
+      [
+        "100% - 81px",
+        "100% - 65px"
+      ]
+    ],
+    "eec4a7faae834405480029fa48d3756476a463d32eb534b374df896f2d4da858"
+  ],
+  [
+    "pages/Home.tsx",
+    [
+      [
+        "? 80 : 80",
+        "? 80 : 64"
+      ],
+      [
+        "? 104 : 104",
+        "? 104 : 88"
+      ],
+      [
+        "fixed inset-x-0 top-20 z-40",
+        "fixed inset-x-0 top-16 z-40"
+      ]
+    ],
+    "278c58ffb53e568c809dc6cab5bfc19be27bcd6105bc5634768f45bbeccb669d"
+  ],
+  [
+    "pages/MusicalDetail.tsx",
+    [
+      [
+        "pt-24 md:pt-20",
+        "pt-20"
+      ],
+      [
+        "top-24 md:top-20 left-4",
+        "top-20 left-4"
+      ],
+      [
+        "mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)]",
+        "mt-[calc(4rem+1px)] md:mt-[calc(5rem+1px)]"
+      ]
+    ],
+    "345a0c2ec1ca22882faf499a1f3d9d70a264f1af12130c3c7c4122b17a2b1cbc"
+  ],
+  [
+    "pages/CityDetail.tsx",
+    [
+      [
+        "pt-24 md:pt-20",
+        "pt-20"
+      ],
+      [
+        "top-24 md:top-20 left-4",
+        "top-20 left-4"
+      ]
+    ],
+    "71b6462f8c697833ae3752060c3c7be47475d38dfcd81e153631b329c172089f"
+  ],
+  [
+    "pages/NewsList.tsx",
+    [
+      [
+        "flex-1 pt-24 md:pt-24",
+        "flex-1 pt-20 md:pt-24"
+      ]
+    ],
+    "f3b307a33c402eb1e32d313a2e1dd4db21dbaab89331b10fb074c5c60a97cbe8"
+  ],
+  [
+    "pages/NewsArticle.tsx",
+    [
+      [
+        "flex-1 pt-24 md:pt-24",
+        "flex-1 pt-20 md:pt-24"
+      ]
+    ],
+    "2e910764b55e19b1cecf22ba6ec2bff16cb861bc783e89455ac85fccfc65c30d"
+  ],
+  [
+    "pages/Impressum.tsx",
+    [
+      [
+        "flex-1 pt-24 md:pt-24",
+        "flex-1 pt-20 md:pt-24"
+      ]
+    ],
+    "30b98aa37c20451841f39f1bd0974c589a15ae5f629cbc8d173d3a3e2b712672"
+  ],
+  [
+    "pages/Datenschutz.tsx",
+    [
+      [
+        "flex-1 pt-24 md:pt-24",
+        "flex-1 pt-20 md:pt-24"
+      ]
+    ],
+    "6b94842d089bca29d035e7977d92df7797f9dff7d0dd717221b1f9783c325af9"
+  ]
+];
+
+describe("Mobile Navigation: zusätzliche Luft ohne sonstige Layout- oder Funktionsänderung", () => {
+  it.each(cases)("bewahrt alle übrigen Bytes von %s", (path, replacements, baselineHash) => {
+    let source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+    for (const [current, previous] of replacements) {
+      expect(source).toContain(current);
+      source = source.replaceAll(current, previous);
+    }
+    expect(createHash("sha256").update(source).digest("hex")).toBe(baselineHash);
+  });
+});

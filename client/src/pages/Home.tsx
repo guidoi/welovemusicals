@@ -118,7 +118,7 @@ export default function Home() {
 
       // Das erste Ergebnis bleibt vollständig unter Header und kompakter Filterleiste sichtbar.
       const isDesktop = window.matchMedia("(min-width: 768px)").matches;
-      const headerHeight = isDesktop ? 80 : 64;
+      const headerHeight = isDesktop ? 80 : 80;
       const stickyFilterAllowance = 48;
       const safetyGap = isDesktop ? 16 : 26;
       const top = el.getBoundingClientRect().top + window.scrollY - headerHeight - stickyFilterAllowance - safetyGap;
@@ -147,7 +147,7 @@ export default function Home() {
     const panel = filterPanelRef.current;
     if (!panel) return;
 
-    const headerOffset = window.matchMedia("(min-width: 768px)").matches ? 104 : 88;
+    const headerOffset = window.matchMedia("(min-width: 768px)").matches ? 104 : 104;
     const top = panel.getBoundingClientRect().top + window.scrollY - headerOffset;
     window.scrollTo({ top, behavior: "smooth" });
   }, []);
@@ -225,7 +225,7 @@ export default function Home() {
       const anchor = firstResultRef.current;
       if (!anchor) return;
       const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom
-        ?? (window.matchMedia("(min-width: 768px)").matches ? 80 : 64);
+        ?? (window.matchMedia("(min-width: 768px)").matches ? 80 : 80);
       window.scrollTo(getExperienceResultsScrollOptions({
         anchorTop: anchor.getBoundingClientRect().top,
         scrollY: window.scrollY,
@@ -256,7 +256,7 @@ export default function Home() {
         return;
       }
 
-      const headerHeight = window.matchMedia("(min-width: 768px)").matches ? 80 : 64;
+      const headerHeight = window.matchMedia("(min-width: 768px)").matches ? 80 : 80;
       const resultCards = Array.from(resultGrid.children).filter(
         (child): child is HTMLElement => child instanceof HTMLElement && child.id.startsWith("musical-"),
       );
@@ -490,7 +490,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
             transition={{ duration: reduceMotion ? 0 : 0.18, ease: "easeOut" }}
-            className="fixed inset-x-0 top-16 z-40 border-b border-gold/20 bg-background/95 shadow-lg shadow-black/20 backdrop-blur-xl md:top-20"
+            className="fixed inset-x-0 top-20 z-40 border-b border-gold/20 bg-background/95 shadow-lg shadow-black/20 backdrop-blur-xl md:top-20"
           >
             <div className="container flex min-h-12 items-center justify-between gap-2 py-2">
               <button

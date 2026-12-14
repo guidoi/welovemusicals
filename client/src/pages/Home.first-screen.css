@@ -27,8 +27,8 @@
   }
 
   .home-first-screen > [data-testid="home-show-carousel"] .musical-detail-hero {
-    /* The existing 65px top margin already reserves the fixed navigation. */
-    height: calc(100% - 65px);
+    /* The existing 81px top margin already reserves the fixed navigation. */
+    height: calc(100% - 81px);
     min-height: 0;
   }
 

@@ -15,6 +15,6 @@ describe("Nutzerabstände nach Bildheader und mobilem Preis-CTA vom 11.12.2026",
     expect(detail.match(/<section[^>]*data-visual-surface="introduction"[^>]*>/)?.[0]).toContain('className="pt-12 md:pt-16 pb-8 md:pb-10"');
     expect(detail).toContain('ref={topCtaRef} className="lg:hidden bg-background px-4 pt-2 md:pt-6 pb-2"');
     expect(detail).toContain('href={heroTicketLink}');
-    expect(detail).toContain('className="musical-detail-hero relative mt-[calc(4rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden"');
+    expect(detail).toContain('className="musical-detail-hero relative mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden"');
   });
 });

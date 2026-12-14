@@ -54,7 +54,7 @@ describe("MusicalDetail: mehr sichtbares Moulin-Rouge-Herobild nur durch den Ove
     expect(ruleBody(".musical-hero-overlay")).toBe(
       "background: linear-gradient( 180deg, transparent 15%, color-mix(in srgb, var(--musical-hero-deep) 35%, transparent) 45%, color-mix(in srgb, var(--musical-hero-deep) 90%, transparent) 75%, var(--musical-hero-color) 85%, var(--background) 100% );"
     );
-    expect(rules.filter(rule => rule.selector.includes('data-musical-id="koenig-der-loewen"'))).toEqual([
+    expect(rules.filter(rule => rule.selector.includes('data-musical-id="koenig-der-loewen"') && /\.musical-(?:detail-hero|hero-overlay)/.test(rule.selector))).toEqual([
       { selector: `${kdlScope} .musical-detail-hero`, body: "--hero-content-fade-space: 3rem;" },
       {
         selector: `${kdlScope} .musical-hero-overlay`,
@@ -101,7 +101,7 @@ describe("MusicalDetail: mehr sichtbares Moulin-Rouge-Herobild nur durch den Ove
   });
 
   it("ändert weder Hero-Geometrie, Crop oder Abstände noch Bildhandler, Show-Verzweigungen oder den vorhandenen Ticket-Handler", () => {
-    expect(hero).toContain('className="musical-detail-hero relative mt-[calc(4rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden"');
+    expect(hero).toContain('className="musical-detail-hero relative mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden"');
     expect(hero).toContain('<div className="absolute inset-0">');
     expect(hero).toContain('className="relative z-10 container pb-6 md:pb-10 pt-40"');
     const defaultHero = hero.replace('style={musical.id === "dreihaselnuesse" ? { objectFit: "cover" } : musical.heroImageFit ? { objectFit: musical.heroImageFit } : undefined}', "");

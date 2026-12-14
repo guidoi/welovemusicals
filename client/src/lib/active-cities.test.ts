@@ -66,6 +66,9 @@ describe("Städte nur mit aktivem Musicalprogramm", () => {
       .replace("export function getFooterDachCities(catalog: Musical[] = musicals): City[] {", "export function getFooterDachCities(): City[] {")
       .replace("new Map(getActiveCities(catalog).map((city) => [city.slug, city]))", "new Map(cities.map((city) => [city.slug, city]))");
     const home = readFileSync("client/src/pages/Home.tsx", "utf8")
+      .replaceAll("? 80 : 80", "? 80 : 64")
+      .replace("? 104 : 104", "? 104 : 88")
+      .replace("fixed inset-x-0 top-20 z-40", "fixed inset-x-0 top-16 z-40")
       .replace("  getActiveCities,", "  cities,")
       .replace("getActiveCities(managedMusicals).sort", "[...cities].sort");
     const hash = (value: string) => createHash("sha256").update(value).digest("hex");

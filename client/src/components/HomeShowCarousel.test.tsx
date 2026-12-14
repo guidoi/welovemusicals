@@ -47,7 +47,7 @@ describe("HomeShowCarousel SSR", () => {
     const markup = renderToStaticMarkup(<HomeShowCarousel musicals={musicals} />);
     expect(markup).toContain('data-musical-id="koenig-der-loewen"');
     expect(markup).toContain('class="musical-detail-page"');
-    expect(markup).toContain("musical-detail-hero relative mt-[calc(4rem+1px)] md:mt-[calc(5rem+1px)]");
+    expect(markup).toContain("musical-detail-hero relative mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)]");
     expect(markup).toContain("h-[60vh] md:h-[70vh]");
     expect(markup).toContain("object-cover object-top");
     expect(markup).toContain('data-testid="musical-hero-overlay"');

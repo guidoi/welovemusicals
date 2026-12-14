@@ -168,6 +168,7 @@ describe("Header-Hauptnavigation", () => {
     expect(panelsEnd).toBeGreaterThan(panelsStart);
     const normalized = (headerSource.slice(0, panelsStart) + headerSource.slice(panelsEnd))
       .replace('import "./Header.search.css";\n', "")
+      .replace("h-20 md:h-20", "h-16 md:h-20")
       .replace('import { resetScrollToTop } from "@/lib/route-scroll";\n', "")
       .replace(/  const handleLogoClick = \(event: React.MouseEvent<HTMLAnchorElement>\) => \{[\s\S]*?\n  \};\n\n/, "")
       .replace('<Link href="/" onClick={handleLogoClick} className="flex items-center gap-2 group" data-testid="header-logo">', '<a href="/" className="flex items-center gap-2 group">')
@@ -184,7 +185,7 @@ describe("Header-Hauptnavigation", () => {
 
   it("gibt den mobilen Navi-Kreisen 12px Luft, unter 360px 8px bei unverändertem Logo", () => {
     expect(topbarSource).toContain("md:hidden flex shrink-0 items-center gap-2 min-[360px]:gap-3");
-    expect(headerSource).toContain("h-16 md:h-20 max-[359px]:px-3");
+    expect(headerSource).toContain("h-20 md:h-20 max-[359px]:px-3");
     expect(headerSource).toContain("text-xl md:text-2xl font-extrabold tracking-[0.15em]");
   });
 

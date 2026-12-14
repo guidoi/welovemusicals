@@ -68,7 +68,7 @@ export default function CityDetail() {
     return (
       <div className="min-h-screen flex flex-col bg-background">
         <Header />
-        <div className="flex-1 flex items-center justify-center pt-20">
+        <div className="flex-1 flex items-center justify-center pt-24 md:pt-20">
           <div className="text-center">
             <h1 className="font-display text-3xl font-bold text-foreground mb-4">
               Stadt nicht gefunden
@@ -98,7 +98,7 @@ export default function CityDetail() {
       {/* Floating Back Button */}
       <Link
         href="/"
-        className="fixed top-20 left-4 z-50 inline-flex min-h-11 min-w-11 h-11 w-11 items-center justify-center rounded-full border border-white/45 bg-transparent text-white transition-colors duration-150 hover:border-gold hover:bg-white/10 hover:text-gold motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:h-14 md:w-14"
+        className="fixed top-24 md:top-20 left-4 z-50 inline-flex min-h-11 min-w-11 h-11 w-11 items-center justify-center rounded-full border border-white/45 bg-transparent text-white transition-colors duration-150 hover:border-gold hover:bg-white/10 hover:text-gold motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:h-14 md:w-14"
         aria-label="Zurück zur Übersicht"
         data-testid="city-back-control"
       >
@@ -106,7 +106,7 @@ export default function CityDetail() {
       </Link>
 
       {/* Hero */}
-      <section id="city-hero" className="relative min-h-[45vh] flex items-end overflow-hidden pt-20">
+      <section id="city-hero" className="relative min-h-[45vh] flex items-end overflow-hidden pt-24 md:pt-20">
         <div className="absolute inset-0">
           <img
             src={city.image}

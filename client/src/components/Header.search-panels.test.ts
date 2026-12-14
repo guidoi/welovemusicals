@@ -64,7 +64,7 @@ describe("Header-Suchfenster: kurze Texte und gemeinsame Gestaltung", () => {
     expect(css).toContain("min-height: 44px;");
     expect(css).toContain("height: 54px;");
     expect(css).toContain("font-size: 16px;");
-    expect(css).toContain("max-height: calc(100dvh - 88px)");
+    expect(css).toContain("max-height: calc(100dvh - 104px)");
     expect(css).toContain("overflow-y: auto;");
     expect(css).toContain("width: min(640px, calc(100% - 48px))");
     expect(css).toContain("outline: 2px solid var(--color-gold)");

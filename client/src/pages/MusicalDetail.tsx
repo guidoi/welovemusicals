@@ -151,7 +151,7 @@ export default function MusicalDetail() {
     return (
       <div className="min-h-screen flex flex-col bg-background">
         <Header />
-        <div className="flex-1 flex items-center justify-center pt-20">
+        <div className="flex-1 flex items-center justify-center pt-24 md:pt-20">
           <div className="text-center">
             <h1 className="font-display text-3xl font-bold text-foreground mb-4">
               Musical nicht gefunden
@@ -295,7 +295,7 @@ export default function MusicalDetail() {
       {/* Floating Back Button */}
       <Link
         href="/"
-        className="fixed top-20 left-4 z-50 inline-flex min-h-11 min-w-11 h-11 w-11 items-center justify-center rounded-full border border-white/45 bg-transparent text-white transition-colors duration-150 hover:border-gold hover:bg-white/10 hover:text-gold motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:h-14 md:w-14"
+        className="fixed top-24 md:top-20 left-4 z-50 inline-flex min-h-11 min-w-11 h-11 w-11 items-center justify-center rounded-full border border-white/45 bg-transparent text-white transition-colors duration-150 hover:border-gold hover:bg-white/10 hover:text-gold motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:h-14 md:w-14"
         aria-label="Zurück zur Übersicht"
         data-testid="detail-back-control"
       >
@@ -303,7 +303,7 @@ export default function MusicalDetail() {
       </Link>
 
       {/* Hero */}
-      <section data-visual-surface="hero" className="musical-detail-hero relative mt-[calc(4rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden">
+      <section data-visual-surface="hero" className="musical-detail-hero relative mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={musical.heroImage || musical.image}

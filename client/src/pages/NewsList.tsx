@@ -32,7 +32,7 @@ export default function NewsList() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
-      <main className="flex-1 pt-20 md:pt-24">
+      <main className="flex-1 pt-24 md:pt-24">
         <div data-testid="news-list-hero" className="relative h-[60vh] min-h-[26rem] overflow-hidden md:h-[70vh] md:min-h-[32rem] xl:h-[clamp(44rem,46vw,60rem)] xl:max-h-[calc(100svh-5rem-1px)]">
           <img src={NEWS_LIST_IMAGE} alt="" aria-hidden="true" className="h-full w-full object-cover" decoding="async" sizes="100vw" />
           <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">

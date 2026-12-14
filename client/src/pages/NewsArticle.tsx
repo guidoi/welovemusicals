@@ -37,7 +37,7 @@ function NewsArticleView({ article }: { article: NewsArticle }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
-      <main className="flex-1 pt-20 md:pt-24">
+      <main className="flex-1 pt-24 md:pt-24">
         <article className="container max-w-3xl py-8 md:py-12" data-testid="news-article">
           <nav aria-label="Brotkrumen" className="mb-6 text-sm text-foreground/70">
             <ol className="flex flex-wrap items-center gap-1.5">

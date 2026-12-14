@@ -23,7 +23,7 @@ describe("MusicalDetail: Aschenbrödel-Hero bleibt der einzige Cover-Override", 
   });
 
   it("behält Hero-Crop, Herohöhe, Bildquelle und Overlay unverändert", () => {
-    expect(hero).toContain('className="musical-detail-hero relative mt-[calc(4rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden"');
+    expect(hero).toContain('className="musical-detail-hero relative mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden"');
     expect(hero).toContain('className="w-full h-full object-cover object-top"');
     expect(hero).toContain('src={musical.heroImage || musical.image}');
     expect(hero).toContain('<div data-testid="musical-hero-overlay" className="absolute inset-0 musical-hero-overlay" />');

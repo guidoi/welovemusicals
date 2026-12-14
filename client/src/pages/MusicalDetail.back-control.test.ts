@@ -10,7 +10,7 @@ describe("Detail-Zurückbutton im transparenten Sliderpfeil-Stil", () => {
     expect(back).toContain('href="/"');
     expect(back).toContain('aria-label="Zurück zur Übersicht"');
     expect(back).toContain('data-testid="detail-back-control"');
-    expect(back).toContain("fixed top-20 left-4 z-50");
+    expect(back).toContain("fixed top-24 md:top-20 left-4 z-50");
   });
 
   it("verwendet die weiße Kreislinie und transparente Füllung statt Gold auf schwarzer Fläche", () => {

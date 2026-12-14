@@ -34,7 +34,7 @@ describe("Mobiler erster Bildschirm: Bild, Ticker und gut lesbarer Scrollhinweis
   it("verwendet eine aktuell sichtbare Mobilhöhe ohne JavaScript-Viewportkorrektur oder doppelte Headerreserve", () => {
     expect(rules(".home-first-screen")[1]).toMatchObject({ display: "flex", height: "100dvh" });
     expect(rules('.home-first-screen > [data-testid="home-show-carousel"]')[0]).toMatchObject({ flex: "1 1 0", "min-height": "0" });
-    expect(rules('.home-first-screen > [data-testid="home-show-carousel"] .musical-detail-hero')[0]).toEqual({ height: "calc(100% - 65px)", "min-height": "0" });
+    expect(rules('.home-first-screen > [data-testid="home-show-carousel"] .musical-detail-hero')[0]).toEqual({ height: "calc(100% - 81px)", "min-height": "0" });
     expect(css.indexOf("height: 100dvh;")).toBeGreaterThan(css.indexOf("height: 100svh;"));
     expect(css).not.toMatch(/!important/);
     expect(home).not.toMatch(/visualViewport|innerHeight/);

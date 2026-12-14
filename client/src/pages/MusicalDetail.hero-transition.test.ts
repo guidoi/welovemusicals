@@ -29,7 +29,7 @@ describe("MusicalDetail: weicher Übergang nur an der unteren Hero-Bildkante", (
 
   it("belässt den Verlauf auf dem vorhandenen Bildoverlay und hält Herohöhe, Crop und Inhaltsabstände fest", () => {
     expect(detail).toContain('<div data-testid="musical-hero-overlay" className="absolute inset-0 musical-hero-overlay" />');
-    expect(detail).toContain('className="musical-detail-hero relative mt-[calc(4rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden"');
+    expect(detail).toContain('className="musical-detail-hero relative mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden"');
     expect(detail).toContain("src={musical.heroImage || musical.image}");
     expect(detail).toContain('className="w-full h-full object-cover object-top"');
     expect(detail).toContain('className="relative z-10 container pb-6 md:pb-10 pt-40"');
@@ -38,7 +38,7 @@ describe("MusicalDetail: weicher Übergang nur an der unteren Hero-Bildkante", (
 
   it("zeigt oben mehr vom bestehenden Hero allein durch den Startabstand, nicht durch neue Assets oder andere Skalierung", () => {
     const hero = detail.match(/<section data-visual-surface="hero"[\s\S]*?<\/section>/)?.[0] ?? "";
-    expect(hero).toContain('className="musical-detail-hero relative mt-[calc(4rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden"');
+    expect(hero).toContain('className="musical-detail-hero relative mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden"');
     expect(hero).toContain('<div className="absolute inset-0">');
     expect(hero.match(/<img\b/g)).toHaveLength(1);
     const imageTag = hero.match(/<img\b[\s\S]*?\/>/)?.[0].replace(/\s+/g, " ").trim();

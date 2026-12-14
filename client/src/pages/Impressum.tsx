@@ -28,7 +28,7 @@ export default function Impressum() {
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
 
-      <main className="flex-1 pt-20 md:pt-24">
+      <main className="flex-1 pt-24 md:pt-24">
         {/* Header Image */}
         <div className="relative h-64 md:h-80 overflow-hidden">
           <img

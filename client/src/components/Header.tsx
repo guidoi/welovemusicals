@@ -217,7 +217,7 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/10 bg-[#111111]">
-      <div className="container flex items-center justify-between h-16 md:h-20 max-[359px]:px-3">
+      <div className="container flex items-center justify-between h-20 md:h-20 max-[359px]:px-3">
         {/* Logo */}
         <Link href="/" onClick={handleLogoClick} className="flex items-center gap-2 group" data-testid="header-logo">
           <span className="text-xl md:text-2xl font-extrabold tracking-[0.15em] flex items-center gap-1 uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
