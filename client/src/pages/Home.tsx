@@ -15,6 +15,7 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HomeShowCarousel from "@/components/HomeShowCarousel";
+import "./Home.first-screen.css";
 import NewsTicker from "@/components/NewsTicker";
 import ExperienceSliderNavigation from "@/components/ExperienceSliderNavigation";
 import MusicalCard from "@/components/MusicalCard";
@@ -522,21 +523,28 @@ export default function Home() {
       </AnimatePresence>
 
       {/* ===== HERO SECTION ===== */}
-      <HomeShowCarousel
-        musicals={featured}
-        onExperienceNavigate={(categoryId) => {
-          const item = heroNavigationItems.find((candidate) => candidate.categoryId === categoryId);
-          if (item) handleHeroNavigation(item, window.matchMedia("(min-width: 768px)").matches ? "hero-desktop" : "hero-mobile");
-        }}
-      />
+      <div className="home-first-screen" data-testid="home-first-screen">
+        <HomeShowCarousel
+          musicals={featured}
+          onExperienceNavigate={(categoryId) => {
+            const item = heroNavigationItems.find((candidate) => candidate.categoryId === categoryId);
+            if (item) handleHeroNavigation(item, window.matchMedia("(min-width: 768px)").matches ? "hero-desktop" : "hero-mobile");
+          }}
+        />
 
-      <NewsTicker articles={getLatestNews(3)} />
+        <NewsTicker articles={getLatestNews(3)} />
+
+        <a className="home-first-screen__scroll" data-testid="home-musicals-scroll" href="#top-musicals" aria-label="Musicals entdecken">
+          <ChevronDown size={18} strokeWidth={1.8} aria-hidden="true" />
+          <span>Musicals entdecken</span>
+        </a>
+      </div>
 
       {/* ===== FEATURED MUSICALS ===== */}
       <section id="musicals" className="pt-12 pb-16 md:pt-14 md:pb-24 scroll-mt-24">
         <div className="container">
           <BlackSaleNotice campaign={blackSaleCampaign} onViewShows={handleViewSaleShows} />
-          <div className="flex items-center gap-4 mb-3">
+          <div id="top-musicals" className="flex items-center gap-4 mb-3 scroll-mt-24">
             <div className="w-8 h-px bg-gold" />
             <span className="text-xs text-gold uppercase tracking-[0.2em] font-medium">Highlights</span>
           </div>

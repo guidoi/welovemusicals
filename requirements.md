@@ -12,9 +12,15 @@ Die Zeile läuft ruhig und nahtlos von rechts nach links, auch bei Mausberührun
 
 Top-Shows werden nicht alphabetisch sortiert; alle übrigen Shows bleiben alphabetisch. Die sechs Erlebniswelteinstiege führen direkt zum ersten passenden Artwork statt zum Filter. Bestehende Filter-, Such- und History-Funktionen bleiben erhalten.
 
-## Einladende Umkreissuche
+## Mobiler erster Bildschirm
 
-Das Headerfenster „Musicals in deiner Nähe“ erhält statt dunkelgraubrauner Flächen eine helle, warme und einladende Farbwelt: Cremeweiß, klare helle Eingabeflächen, kräftiges Goldgelb für Finden und aktive Umkreisauswahl sowie dunkle, kontrastreiche Schrift. Fokus, Hover und Zustände müssen gut sichtbar bleiben. Nur die Präsentation dieses Umkreisfensters ändert sich; Lupe-Suche, Headerkreise, Headermaße, Seitenfilter, Beschriftungen, PLZ-/Standortfunktion, Radiusoptionen, Ergebnisrouting und geschützte Umsatzpfade bleiben unverändert. Auf Mobil und Desktop keine abgeschnittenen Bedienelemente oder seitlicher Überlauf.
+Mobil füllen Navigation, vergrößerte Startslider-Bildfläche, Newsleiste und ein kleiner Scrollhinweis den ersten Bildschirm aus. „Highlights“ und „Top Musical-Empfehlungen“ beginnen erst unterhalb dieses ersten Bildschirms und werden beim Scrollen sichtbar. Der kleine Pfeil unter dem Newsticker trägt die dezente Beschriftung „Musicals entdecken“ und führt intern zu den Top-Empfehlungen. Das Foto beginnt direkt unter der unveränderten Navigation, ohne zusätzlichen dunklen Leerraum oberhalb. Die Referenz dient den ungefähren Proportionen, nicht der Übernahme der Browserleisten.
+
+Diese ausdrückliche Mobilvorgabe ersetzt nur dort die bisherige feste Sliderhöhe. Eine stabile kleine Viewporthöhe verhindert Sprünge bei Reload oder ein-/ausblendenden Browserleisten. Safe-Area wird innerhalb der Scrollhinweiszeile berücksichtigt. Alle zwölf Slides bleiben gleich hoch; Fotos, Ausschnitte, Titel, fünfsekündiger Wechsel, Tickerinhalte und Herztrenner bleiben unverändert. Desktop-Höhen und -Abstände, Detailseiten, Erlebnisweltanker, Filter und Google-Suchtexte bleiben erhalten.
+
+## Umkreissuche – ursprüngliche dunkle Gestaltung
+
+Das Headerfenster „Musicals in deiner Nähe“ verwendet auf die jüngste ausdrückliche Präzisierung wieder die ursprüngliche dunkle Gestaltung mit warmem dunklen Hintergrund, dunklen Eingabeflächen, weißer Schrift und goldenen Akzenten. Die zwischenzeitliche cremeweiße Farbwelt entfällt. Die Lupe-Suche bleibt genau wie im gelieferten Screenshot dunkel mit goldenen Akzenten und unverändertem Aufbau. Fokus, Hover und Zustände bleiben gut sichtbar. Nur die Farbüberlagerung des Umkreisfensters wird zurückgenommen; Lupe-Suche, Headerkreise, Headermaße, Seitenfilter, Beschriftungen, PLZ-/Standortfunktion, Radiusoptionen, Ergebnisrouting und geschützte Umsatzpfade bleiben unverändert. Auf Mobil und Desktop keine abgeschnittenen Bedienelemente oder seitlicher Überlauf.
 
 ## Standortzeile auf Stadtseiten
 
