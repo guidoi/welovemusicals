@@ -339,8 +339,8 @@
     color: var(--foreground);
   }
 
-  /* Eiskönigin, Aschenbrödel und Bibi & Tina: weiße Schrift auf den blauen Flächen. */
-  .musical-detail-page[data-testid="musical-detail-page"]:is([data-musical-id="eiskoenigin"], [data-musical-id="dreihaselnuesse"], [data-musical-id="weihnachten-mit-bibi-tina"]) :is([data-visual-surface="gallery"], [data-visual-surface="story"], [data-visual-surface="highlights"], [data-visual-surface="facts"]) {
+  /* Eiskönigin und Aschenbrödel: weiße Schrift auf den blauen Flächen. */
+  .musical-detail-page[data-testid="musical-detail-page"]:is([data-musical-id="eiskoenigin"], [data-musical-id="dreihaselnuesse"]) :is([data-visual-surface="gallery"], [data-visual-surface="story"], [data-visual-surface="highlights"], [data-visual-surface="facts"]) {
     --musical-foreground: #FFFFFF;
     --musical-color: #0873E6;
     --musical-color-deep: #0869D4;

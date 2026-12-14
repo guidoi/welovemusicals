@@ -20,7 +20,7 @@ export const MUSICAL_VISUAL_THEMES: Record<
   string,
   { color: string; deep: string }
 > = {
-  "weihnachten-mit-bibi-tina": { color: "#0C86EB", deep: "#0B7EDD" },
+  "weihnachten-mit-bibi-tina": { color: "#E60870", deep: "#CF0765" },
   dracula: { color: "#E60B1D", deep: "#CF0A1A" },
   moulinrouge: { color: "#E6140B", deep: "#CF120A" },
   "phantom-der-oper": { color: "#E61E0B", deep: "#CF1B0A" },

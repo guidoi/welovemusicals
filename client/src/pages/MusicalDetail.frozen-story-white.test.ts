@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { getMusicalVisualTheme } from "@/lib/musical-visual-theme";
 
 const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
-const selector = '.musical-detail-page[data-testid="musical-detail-page"]:is([data-musical-id="eiskoenigin"], [data-musical-id="dreihaselnuesse"], [data-musical-id="weihnachten-mit-bibi-tina"]) :is([data-visual-surface="gallery"], [data-visual-surface="story"], [data-visual-surface="highlights"], [data-visual-surface="facts"])';
+const selector = '.musical-detail-page[data-testid="musical-detail-page"]:is([data-musical-id="eiskoenigin"], [data-musical-id="dreihaselnuesse"]) :is([data-visual-surface="gallery"], [data-visual-surface="story"], [data-visual-surface="highlights"], [data-visual-surface="facts"])';
 const rule = css.slice(css.indexOf(selector)).match(/^[^{]+\{([^}]+)\}/)?.[1] ?? "";
 
 function whiteContrast(hex: string) {
@@ -14,8 +14,8 @@ function whiteContrast(hex: string) {
   return 1.05 / (values[0] * 0.2126 + values[1] * 0.7152 + values[2] * 0.0722 + 0.05);
 }
 
-describe("Eiskönigin, Aschenbrödel und Bibi & Tina – weiße Texte auf Blau", () => {
-  it("setzt nur Galerie-, Story-, Highlight- und Infoflächen der drei Shows lokal auf Weiß", () => {
+describe("Eiskönigin und Aschenbrödel – weiße Texte auf Blau", () => {
+  it("setzt nur Galerie-, Story-, Highlight- und Infoflächen der zwei Shows lokal auf Weiß", () => {
     expect(css.split(selector)).toHaveLength(2);
     expect(rule).toContain("--musical-foreground: #FFFFFF;");
     expect(css).toContain("color: var(--musical-foreground);");
@@ -32,7 +32,6 @@ describe("Eiskönigin, Aschenbrödel und Bibi & Tina – weiße Texte auf Blau",
   it("bewahrt die zentralen Paletten für Header, Pressestimmen und andere Bereiche", () => {
     expect(getMusicalVisualTheme("eiskoenigin")).toEqual({ color: "#0B88E6", deep: "#0A80D8" });
     expect(getMusicalVisualTheme("dreihaselnuesse")).toEqual({ color: "#0C82FA", deep: "#0C7DF0" });
-    expect(getMusicalVisualTheme("weihnachten-mit-bibi-tina")).toEqual({ color: "#0C86EB", deep: "#0B7EDD" });
     expect(rule.trim().split("\n").map(line => line.trim())).toEqual([
       "--musical-foreground: #FFFFFF;",
       "--musical-color: #0873E6;",
