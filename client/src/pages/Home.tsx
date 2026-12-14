@@ -534,9 +534,9 @@ export default function Home() {
 
         <NewsTicker articles={getLatestNews(3)} />
 
-        <a className="home-first-screen__scroll" data-testid="home-musicals-scroll" href="#top-musicals" aria-label="Alle Musicals entdecken">
+        <a className="home-first-screen__scroll" data-testid="home-musicals-scroll" href="#top-musicals" aria-label="Musicals entdecken">
           <ChevronDown size={28} strokeWidth={2} aria-hidden="true" />
-          <span>Alle Musicals entdecken</span>
+          <span>MUSICALS ENTDECKEN</span>
         </a>
       </div>
 

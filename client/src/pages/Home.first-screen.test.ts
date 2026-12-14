@@ -16,7 +16,7 @@ function rules(selector: string) {
   return matches;
 }
 
-describe("Mobiler erster Bildschirm: Bild, Ticker und kleiner Scrollhinweis", () => {
+describe("Mobiler erster Bildschirm: Bild, Ticker und gut lesbarer Scrollhinweis", () => {
   it("belässt Slider und Top-3-Ticker vor den unveränderten Top-Empfehlungen", () => {
     const wrapper = home.indexOf('data-testid="home-first-screen"');
     const slider = home.indexOf("<HomeShowCarousel");
@@ -24,8 +24,8 @@ describe("Mobiler erster Bildschirm: Bild, Ticker und kleiner Scrollhinweis", ()
     const scroll = home.indexOf('data-testid="home-musicals-scroll"');
     const shows = home.indexOf('id="musicals"');
     expect([wrapper, slider, ticker, scroll, shows]).toEqual([wrapper, slider, ticker, scroll, shows].sort((a, b) => a - b));
-    expect(home).toContain('href="#top-musicals" aria-label="Alle Musicals entdecken"');
-    expect(home).toContain("<span>Alle Musicals entdecken</span>");
+    expect(home).toContain('href="#top-musicals" aria-label="Musicals entdecken"');
+    expect(home).toContain("<span>MUSICALS ENTDECKEN</span>");
     expect(home).toContain('id="top-musicals" className="flex items-center gap-4 mb-3 scroll-mt-24"');
     expect(home).toContain('<ChevronDown size={28} strokeWidth={2} aria-hidden="true" />');
     expect(home).toContain('id="musicals" className="pt-12 pb-16 md:pt-14 md:pb-24 scroll-mt-24"');
@@ -38,11 +38,11 @@ describe("Mobiler erster Bildschirm: Bild, Ticker und kleiner Scrollhinweis", ()
     expect(css.indexOf("height: 100dvh;")).toBeGreaterThan(css.indexOf("height: 100svh;"));
     expect(css).not.toMatch(/!important/);
     expect(home).not.toMatch(/visualViewport|innerHeight/);
-    expect(rules(".home-first-screen__scroll")[1]["min-height"]).toBe("calc(68px + env(safe-area-inset-bottom, 0px))");
+    expect(rules(".home-first-screen__scroll")[1]["min-height"]).toBe("calc(88px + env(safe-area-inset-bottom, 0px))");
   });
 
   it("vergrößert Pfeil und Beschriftung mit ausreichend eigener Fläche", () => {
-    expect(rules(".home-first-screen__scroll")[1]).toMatchObject({ "font-size": "14px", "font-weight": "600", gap: "4px", "padding-top": "8px", "padding-bottom": "calc(8px + env(safe-area-inset-bottom, 0px))" });
+    expect(rules(".home-first-screen__scroll")[1]).toMatchObject({ "font-size": "16px", "font-weight": "600", gap: "4px", "padding-top": "8px", "padding-bottom": "calc(24px + env(safe-area-inset-bottom, 0px))", "letter-spacing": "0.08em" });
   });
 
   it("erzeugt auf Desktop keine neue Box und grenzt alle neuen Höhenregeln strikt auf Mobil ein", () => {
