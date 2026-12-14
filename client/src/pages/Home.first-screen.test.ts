@@ -45,6 +45,13 @@ describe("Mobiler erster Bildschirm: Bild, Ticker und gut lesbarer Scrollhinweis
     expect(rules(".home-first-screen__scroll")[1]).toMatchObject({ "font-size": "16px", "font-weight": "600", gap: "4px", "padding-top": "8px", "padding-bottom": "calc(24px + env(safe-area-inset-bottom, 0px))", "letter-spacing": "0.08em" });
   });
 
+  it("hält Highlights mit einem mobilen Puffer vom Rand fern und setzt den Hinweis tiefer, ohne die Fotohöhe zu ändern", () => {
+    expect(rules(".home-first-screen")[1]).toMatchObject({ height: "100dvh", "margin-bottom": "32px" });
+    expect(rules(".home-first-screen__scroll")[1]).toMatchObject({ position: "relative", top: "8px" });
+    expect(rules(".home-first-screen")[0]).not.toHaveProperty("margin-bottom");
+    expect(rules(".home-first-screen__scroll")[0]).not.toHaveProperty("top");
+  });
+
   it("erzeugt auf Desktop keine neue Box und grenzt alle neuen Höhenregeln strikt auf Mobil ein", () => {
     expect(rules(".home-first-screen")[0]).toEqual({ display: "contents" });
     expect(rules(".home-first-screen__scroll")[0]).toEqual({ display: "none" });

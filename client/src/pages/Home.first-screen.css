@@ -17,6 +17,8 @@
     /* Fill the current visible viewport, not Safari's smallest toolbar state. */
     height: 100dvh;
     min-height: 0;
+    /* Keep the next heading clear of the browser edge during small viewport shifts. */
+    margin-bottom: 32px;
   }
 
   .home-first-screen > [data-testid="home-show-carousel"] {
@@ -42,6 +44,8 @@
     gap: 4px;
     flex-shrink: 0;
     box-sizing: border-box;
+    position: relative;
+    top: 8px;
     min-height: calc(88px + env(safe-area-inset-bottom, 0px));
     padding-top: 8px;
     padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
