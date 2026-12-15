@@ -6,6 +6,10 @@ Die bestehende Website verwendet React 19, TypeScript, Tailwind 4, Vite, Wouter,
 
 Die vorhandene Theatrical-Noir-/Art-Deco-Gestaltung mit nahezu schwarzem Header, dunklen Grauflächen, goldenen Akzenten und kräftigen showbezogenen Detailfarben bleibt erhalten. Die Newsleiste nimmt das bestehende Gold als Hintergrund auf und verwendet dunkle, gut lesbare Schrift sowie kleine offene Herz-Linienicons als Trenner. Die Herzicons stammen aus der vorhandenen Lucide-Bibliothek, sind ungefüllt und für assistive Technik verborgen. Sie ersetzen den vierzackigen Stern. Die Leiste bleibt eine einzelne schmale Zeile, kein weiterer großflächiger Inhaltsblock.
 
+## Aktive Kategorie- und Länderfilter
+
+MusicalFilters.tsx behält seine bisherigen Zustände, Handler und aria-pressed-Auswertung. Die beiden vorhandenen Basis-Pillklassen setzen keine allgemeine Schriftstärke mehr; nur die bestehenden Auswahlzweige erhalten font-bold und text-gold. Nicht gewählte Kategorie- und Länderbuttons verwenden font-normal, text-white und border-white, mit weißer Hoverkontur statt einer optisch aktiven Goldmarkierung. Größen, Rundungen, dunkle Flächen, aktive Kategoriekontur und Fokus-/Reduced-Motion-Klassen bleiben erhalten. Keine globale CSS-Regel und keine Änderung an Header, Ortsfinder, Erlebniswelteinstiegen, Filterlogik oder Daten.
+
 ## Newsleiste
 
 `Home.tsx` bindet unmittelbar nach `HomeShowCarousel` die bestehende Komponente `NewsTicker` mit `getLatestNews(3)` ein. Die vorhandenen Newsdaten und ihre Sortierung bleiben die einzige Inhaltsquelle. Links nutzen `getNewsUrl` und Wouter.

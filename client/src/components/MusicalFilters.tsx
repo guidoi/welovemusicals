@@ -46,9 +46,9 @@ interface MusicalFiltersProps {
   onFiltersReset?: () => void;
 }
 
-const basePillClass = "rounded-full border px-3.5 py-2 text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97]";
+const basePillClass = "rounded-full border px-3.5 py-2 text-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97]";
 
-const categoryPillClass = "rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const categoryPillClass = "rounded-full border px-3.5 py-2 text-sm transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export default function MusicalFilters({
   categoryFilter,
@@ -104,7 +104,7 @@ export default function MusicalFilters({
           <button
             type="button"
             onClick={() => setCategoryFilter("alle")}
-            className={`${categoryPillClass} ${categoryFilter === "alle" ? "border-2 border-gold bg-transparent text-gold shadow-[0_0_0_1px_rgba(184,148,74,0.35)]" : "border-gold/45 bg-card/60 text-gold hover:border-gold"}`}
+            className={`${categoryPillClass} ${categoryFilter === "alle" ? "border-2 border-gold bg-transparent text-gold shadow-[0_0_0_1px_rgba(184,148,74,0.35)] font-bold" : "border-white bg-card/60 text-white hover:border-white font-normal"}`}
             aria-pressed={categoryFilter === "alle"}
           >
             Alle Musicals &amp; Shows
@@ -115,7 +115,7 @@ export default function MusicalFilters({
               type="button"
               onClick={() => setCategoryFilter(category.id)}
               title={category.description}
-              className={`${categoryPillClass} ${categoryFilter === category.id ? "border-2 border-gold bg-transparent text-gold shadow-[0_0_0_1px_rgba(184,148,74,0.35)]" : "border-gold/45 bg-card/60 text-gold hover:border-gold"}`}
+              className={`${categoryPillClass} ${categoryFilter === category.id ? "border-2 border-gold bg-transparent text-gold shadow-[0_0_0_1px_rgba(184,148,74,0.35)] font-bold" : "border-white bg-card/60 text-white hover:border-white font-normal"}`}
               aria-pressed={categoryFilter === category.id}
             >
               {category.shortLabel}
@@ -133,7 +133,7 @@ export default function MusicalFilters({
                 key={country.id}
                 type="button"
                 onClick={() => handleCountryChange(country.id)}
-                className={`${basePillClass} bg-transparent px-3 py-1.5 text-xs ${countryFilter === country.id ? "border-gold text-gold" : "border-white text-white hover:border-white"}`}
+                className={`${basePillClass} bg-transparent px-3 py-1.5 text-xs ${countryFilter === country.id ? "border-gold text-gold font-bold" : "border-white text-white hover:border-white font-normal"}`}
                 aria-pressed={countryFilter === country.id}
               >
                 {country.label}

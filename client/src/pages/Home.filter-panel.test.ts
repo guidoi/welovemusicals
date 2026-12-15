@@ -126,14 +126,14 @@ describe("Startseiten-Erlebnisfilter", () => {
   });
 
   it("markiert die aktive Erlebniswelt ruhig und klar", () => {
-    expect(filterSource).toContain('"border-2 border-gold bg-transparent text-gold shadow-[0_0_0_1px_rgba(184,148,74,0.35)]"');
+    expect(filterSource).toContain('"border-2 border-gold bg-transparent text-gold shadow-[0_0_0_1px_rgba(184,148,74,0.35)] font-bold"');
     expect(filterSource).not.toContain("theater-light-shine");
     expect(filterSource).not.toContain("shineTrigger");
   });
 
   it("hält Länderbuttons in weißer Lesefarbe und die aktive Auswahl gold", () => {
-    expect(filterSource).toContain('"border-gold text-gold"');
-    expect(filterSource).toContain('"border-white text-white hover:border-white"');
+    expect(filterSource).toContain('"border-gold text-gold font-bold"');
+    expect(filterSource).toContain('"border-white text-white hover:border-white font-normal"');
     expect(filterSource).toContain('border border-gold/45 bg-transparent px-4');
     expect(filterSource).toContain('rounded-xl border border-gold/20 bg-transparent');
   });

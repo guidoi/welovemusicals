@@ -36,7 +36,7 @@ describe("Erlebniswelt-Buttons: Goldkontur ohne Hover-Füllung oder Bewegung", (
       expect(cls).toContain("motion-reduce:transition-none");
       expect(cls).not.toMatch(/hover:bg-|hover:shadow-|hover:-?translate|active:scale|transition-all/);
     }
-    expect(categoryGroup).toContain("hover:border-gold");
+    expect(categoryGroup).toContain("hover:border-white");
   });
 
   it("erhält Kategorieauswahl, Beschriftungen und bestehenden Gold-Aktivzustand", () => {
