@@ -133,6 +133,7 @@ export default function TourDates({
   // Nach Stadt gruppieren (alphabetisch nach Stadtname sortiert)
   const grouped = groupByCity(filteredDates);
   const sortedCityEntries = Object.entries(grouped).sort(([a], [b]) => compareCities(a, b));
+  const hasSingleRenderedCard = sortedCityEntries.length + filteredAnnouncements.length === 1;
   const activeCities = getActiveCities();
 
   const formatDate = (dateStr: string) => {
@@ -153,7 +154,7 @@ export default function TourDates({
   return (
     <section className="pt-4 md:pt-16 pb-12 px-4 bg-gradient-to-b from-background to-muted/30">
       <div className="container max-w-6xl">
-        <h2 className="text-3xl font-bold mb-8 text-foreground">
+        <h2 className={`text-3xl font-bold mb-8 text-foreground${hasSingleRenderedCard ? " md:text-center" : ""}`}>
           Spielorte & Termine
         </h2>
 

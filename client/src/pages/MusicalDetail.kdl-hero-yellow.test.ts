@@ -46,7 +46,7 @@ describe("MusicalDetail: leuchtend gelber KDL-Hero mit eigenem unteren Fadeberei
   it("begrenzt sämtliche KDL-Regeln auf die vorhandene Show-ID und ihre Hero-Nachfahren", () => {
     expect(detail).toContain('data-testid="musical-detail-page" data-musical-id={musical.id}');
     expect(detail).toContain("style={getMusicalVisualThemeStyle(musical.id)}");
-    const kdlRules = rules.filter(rule => rule.selector.includes('data-musical-id="koenig-der-loewen"'));
+    const kdlRules = rules.filter(rule => rule.selector.includes('data-musical-id="koenig-der-loewen"') && /\.musical-(?:detail-hero|hero-overlay)/.test(rule.selector));
     expect(kdlRules.map(rule => rule.selector)).toEqual([
       heroSelector,
       overlaySelector,

@@ -34,7 +34,7 @@ describe("Das erwartet dich – offene Showfarbfläche auf allen Musicalseiten",
     expect(highlights).not.toContain("bg-card");
   });
 
-  it("zeigt ausschließlich KDL-Highlights auf klarem Showgelb ohne gedämpften Verlauf", () => {
+  it("zeigt ausschließlich KDL-Highlights auf der lokalen Contentfarbe ohne gedämpften Verlauf", () => {
     const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
     const selector = '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] [data-visual-surface="highlights"]';
     expect(css.split(selector)).toHaveLength(2);

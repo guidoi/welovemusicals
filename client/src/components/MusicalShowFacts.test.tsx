@@ -34,13 +34,13 @@ describe("Alles, was du wissen musst – einfarbige Showflächen", () => {
     expect(css).not.toMatch(/gradient|url\(|:hover|!important/);
   });
 
-  it("hellt nur die KDL-Infofelder auf und bewahrt die dunkleren Ton-in-Ton-Farben der übrigen Shows", () => {
-    const rule = css.match(/\[data-musical-id="koenig-der-loewen"\][^{]+\{([^}]+)\}/)?.[1];
-    expect(rule?.trim()).toBe("background: color-mix(in srgb, var(--musical-color) 82%, white);");
-    expect(new Set(Array.from(css.matchAll(/data-musical-id="([^"]+)"/g), match => match[1]))).toEqual(new Set(["koenig-der-loewen", "dreihaselnuesse"]));
+  it("übernimmt für KDL die lokale dunklere Orangefarbe statt aufgehellter gelber Infofelder", () => {
+    expect(css).not.toContain('data-musical-id="koenig-der-loewen"');
+    expect(css).not.toContain("color-mix");
+    expect(new Set(Array.from(css.matchAll(/data-musical-id="([^"]+)"/g), match => match[1]))).toEqual(new Set(["dreihaselnuesse"]));
     expect(css).not.toContain("und-julia");
     expect(css).toContain("background: var(--musical-color-deep, #302d2a)");
-    expect(contrast("#FFE32E", "#111111")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#B85000", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
   });
 
   it("setzt nur Aschenbrödels Infoabschnitt auf Weiß mit kontraststarkem Blau, nicht die übrigen Bereiche", () => {

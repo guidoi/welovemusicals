@@ -73,10 +73,18 @@ it("zeigt TINA weiß auf sattem Gold ohne gedämpften Verlauf und mit erhaltenem
   expect(whiteContrast("#8F5C00")).toBeGreaterThanOrEqual(4.5);
 });
 
-it("zeigt KDL-Schrift auf ausdrücklichen Wunsch weiß ohne Gelb oder Layout zu ändern", () => {
+it("zeigt KDL-Schrift weiß auf lokalem Orange bei unveränderter zentraler Gelbpalette", () => {
   const scope = '.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] :is([data-visual-surface="gallery"], [data-visual-surface="story"], [data-visual-surface="highlights"], [data-visual-surface="facts"])';
   const local = css.slice(css.indexOf(scope)).match(/^[^{]+\{([^}]+)\}/)?.[1] ?? "";
   expect(css.split(scope)).toHaveLength(2);
-  expect(local.trim()).toBe("--musical-foreground: #FFFFFF;");
+  expect(local.trim().split("\n").map(line => line.trim())).toEqual([
+    "--musical-foreground: #FFFFFF;",
+    "--musical-color: #BF5700;",
+    "--musical-color-deep: #B85000;",
+    "background-color: var(--musical-color);",
+    "background-image: none;",
+  ]);
+  expect(whiteContrast("#BF5700")).toBeGreaterThanOrEqual(4.5);
+  expect(whiteContrast("#B85000")).toBeGreaterThanOrEqual(4.5);
   expect(getMusicalVisualTheme("koenig-der-loewen")).toEqual({ color: "#FFDD00", deep: "#E6C700" });
 });

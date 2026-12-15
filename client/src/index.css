@@ -346,12 +346,16 @@
     --musical-color-deep: #0869D4;
   }
 
-  /* KDL: auf ausdrücklichen Wunsch Weiß, das leuchtende Gelb bleibt erhalten. */
+  /* KDL: kräftiges Orange aus der Keyvisual-Farbwelt für gut lesbare weiße Texte. */
   .musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] :is([data-visual-surface="gallery"], [data-visual-surface="story"], [data-visual-surface="highlights"], [data-visual-surface="facts"]) {
     --musical-foreground: #FFFFFF;
+    --musical-color: #BF5700;
+    --musical-color-deep: #B85000;
+    background-color: var(--musical-color);
+    background-image: none;
   }
 
-  /* KDL: Highlights ohne dunklere Tönung direkt auf dem klaren Showgelb. */
+  /* KDL: Highlights bleiben einfarbig auf dem lokalen Content-Orange. */
   .musical-detail-page[data-testid="musical-detail-page"][data-musical-id="koenig-der-loewen"] [data-visual-surface="highlights"] {
     background-color: var(--musical-color);
     background-image: none;
