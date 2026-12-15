@@ -14,7 +14,7 @@ Top-Shows werden nicht alphabetisch sortiert; alle übrigen Shows bleiben alphab
 
 In der Musical-Kategorieauswahl und der Länderauswahl ist jeweils ausschließlich der aktuell gewählte Button gelb im bestehenden Website-Gold und fett. Alle übrigen Buttons erhalten weiße Schrift und weiße Kontur mit normaler Schriftstärke, auch beim Hover; die Kategorieauswahl folgt damit der bereits weißen Länderauswahl. Dies gilt für Mobil und Desktop und ebenso für „Alle Musicals & Shows“ beziehungsweise „Alle Länder“, wenn diese ausgewählt sind. Dunkle Flächen, Rundungen, Abstände, Fokusmarkierung und bestehende aktive Kontur bleiben erhalten; Ortsauswahl, Headerwerkzeuge, Erlebniswelteinstiege und sämtliche Filter-/Ankerfunktionen werden nicht verändert.
 
-Der klickbare Ergebnistext „X passende Showtipps“ erhält auf ausdrücklichen Wunsch vollständig das Herzrot des Logos (rgb(239,68,68)), inklusive Zahl und der Einzahl „1 passender Showtipp“. Dies gilt bei jeder aktiven Auswahl auf Mobil und Desktop, auch beim Hover. Der vorhandene Pfeil und Fokus bleiben gold; ungefilterte „weitere Musicals & Shows“ und „Alle X Musicals & Shows“, Zählung, Wortlaut, Schriftstärken und Ergebnisanker bleiben unverändert.
+Die komplette klickbare Ergebniszeile erhält auf die jüngste ausdrückliche Präzisierung immer das Herzrot des Logos (rgb(239,68,68)): passende Showtipps, weitere Musicals & Shows und Alle X Musicals & Shows, jeweils einschließlich Zahl sowie Einzahl und null Ergebnissen. Die Farbe gilt mit oder ohne aktive Auswahl auf Mobil und Desktop, auch beim Hover. Der vorhandene Pfeil und Fokus bleiben gold; Zählung, Wortlaut, Schriftstärken und Ergebnisanker bleiben unverändert.
 
 ## Mobiler erster Bildschirm
 

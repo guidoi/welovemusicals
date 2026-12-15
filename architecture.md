@@ -10,9 +10,9 @@ Die vorhandene Theatrical-Noir-/Art-Deco-Gestaltung mit nahezu schwarzem Header,
 
 MusicalFilters.tsx behält seine bisherigen Zustände, Handler und aria-pressed-Auswertung. Die beiden vorhandenen Basis-Pillklassen setzen keine allgemeine Schriftstärke mehr; nur die bestehenden Auswahlzweige erhalten font-bold und text-gold. Nicht gewählte Kategorie- und Länderbuttons verwenden font-normal, text-white und border-white, mit weißer Hoverkontur statt einer optisch aktiven Goldmarkierung. Größen, Rundungen, dunkle Flächen, aktive Kategoriekontur und Fokus-/Reduced-Motion-Klassen bleiben erhalten. Keine globale CSS-Regel und keine Änderung an Header, Ortsfinder, Erlebniswelteinstiegen, Filterlogik oder Daten.
 
-## Herzroter Ergebnistext bei passender Auswahl
+## Durchgehend herzrote Ergebniszeile
 
-Home.tsx setzt ausschließlich am Text-Span und dessen Zahlen-Span des bestehenden result-anchor-link die Klasse text-red, wenn hasNarrowingFilter aktiv ist. Verwendet wird der bestehende Theme-Token --color-red:rgb(239,68,68), identisch mit der Logoherzkontur. Die ungefilterten Alternativen behalten ihre bisherigen Farben. ArrowDown/Fokus bleiben gold, Handler und dynamischer Texthelper unverändert; keine globale Farbänderung.
+Home.tsx setzt ausschließlich am Text-Span und dessen Zahlen-Span des bestehenden result-anchor-link unbedingt die Klasse text-red, unabhängig von hasNarrowingFilter. Verwendet wird der bestehende Theme-Token --color-red:rgb(239,68,68), identisch mit der Logoherzkontur. Dies gilt auch für weitere-/Alle-Labels; eine filterabhängige Farbumschaltung entfällt. ArrowDown/Fokus bleiben gold, Handler und dynamischer Texthelper unverändert; keine globale Farbänderung.
 
 ## Newsleiste
 

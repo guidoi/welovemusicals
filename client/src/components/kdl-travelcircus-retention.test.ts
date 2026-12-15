@@ -8,8 +8,8 @@ const projectRoot = new URL("../../../", import.meta.url);
 function sourceSha256(relativePath: string) {
   return createHash("sha256")
     .update(readFileSync(new URL(relativePath, projectRoot), "utf8")
-      .replace('<span className={`min-w-0 ${hasNarrowingFilter ? "text-red" : ""}`}>', '<span className="min-w-0">')
-      .replace('<span data-testid="result-count" className={`font-extrabold ${hasNarrowingFilter ? "text-red" : "text-gold"}`}>', '<span data-testid="result-count" className="font-extrabold text-gold">')
+      .replace('<span className="min-w-0 text-red">', '<span className="min-w-0">')
+      .replace('<span data-testid="result-count" className="font-extrabold text-red">', '<span data-testid="result-count" className="font-extrabold text-gold">')
       .replaceAll("? 80 : 80", "? 80 : 64")
       .replace("? 104 : 104", "? 104 : 88")
       .replace(relativePath.endsWith("/Header.tsx") ? "h-20 md:h-20" : "fixed inset-x-0 top-20 z-40",

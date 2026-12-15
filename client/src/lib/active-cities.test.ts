@@ -66,8 +66,8 @@ describe("Städte nur mit aktivem Musicalprogramm", () => {
       .replace("export function getFooterDachCities(catalog: Musical[] = musicals): City[] {", "export function getFooterDachCities(): City[] {")
       .replace("new Map(getActiveCities(catalog).map((city) => [city.slug, city]))", "new Map(cities.map((city) => [city.slug, city]))");
     const home = readFileSync("client/src/pages/Home.tsx", "utf8")
-      .replace('<span className={`min-w-0 ${hasNarrowingFilter ? "text-red" : ""}`}>', '<span className="min-w-0">')
-      .replace('<span data-testid="result-count" className={`font-extrabold ${hasNarrowingFilter ? "text-red" : "text-gold"}`}>', '<span data-testid="result-count" className="font-extrabold text-gold">')
+      .replace('<span className="min-w-0 text-red">', '<span className="min-w-0">')
+      .replace('<span data-testid="result-count" className="font-extrabold text-red">', '<span data-testid="result-count" className="font-extrabold text-gold">')
       .replaceAll("? 80 : 80", "? 80 : 64")
       .replace("? 104 : 104", "? 104 : 88")
       .replace("fixed inset-x-0 top-20 z-40", "fixed inset-x-0 top-16 z-40")
