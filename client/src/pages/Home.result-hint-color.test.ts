@@ -2,19 +2,21 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 const home = readFileSync(new URL("./Home.tsx", import.meta.url), "utf8");
-describe("Alle Ergebnisvarianten im unveränderten Herzrot", () => {
-  it("färbt immer den Ergebnistext samt Zahl, nicht den Goldpfeil", () => {
-    expect(home).toContain('<span className="min-w-0 text-red">');
-    expect(home).toContain('<span data-testid="result-count" className="font-extrabold text-red">');
-    expect(home).toContain('<ArrowDown className="mt-1 h-4 w-4 shrink-0 text-gold');
+describe("Ergebniszeile mit Weiß/Gold und transparentem Zahlenring", () => {
+  it("erhält weiße Ergebnislabels, einen transparenten goldenen Zahlenring und Goldpfeil", () => {
+    expect(home).toContain('<span className="min-w-0 inline-flex flex-wrap items-center gap-x-2 gap-y-1">');
+    expect(home).toContain('<span data-testid="result-count" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold bg-transparent font-extrabold text-gold">');
+    expect(home).toContain("text-cream/90 transition-colors hover:text-cream");
+    expect(home).toContain('<ArrowDown className="mt-2 h-4 w-4 shrink-0 text-gold');
     expect(home).toContain('onClick={scrollToUpdatedResults}');
-    const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
-    expect(css).toContain("--color-red: rgb(239, 68, 68)");
+    const hint = home.match(/<button[\s\S]*?data-testid="result-anchor-link"[\s\S]*?<\/button>/)?.[0] ?? "";
+    expect(hint).not.toContain("text-red");
   });
-  it("bewahrt sämtliche übrigen Startseitenbytes gegenüber a054cff", () => {
+  it("bewahrt außer den drei Zahlenring-Klassen sämtliche Startseitenbytes von a054cff", () => {
     const normalized = home
-      .replace('<span className="min-w-0 text-red">', '<span className="min-w-0">')
-      .replace('<span data-testid="result-count" className="font-extrabold text-red">', '<span data-testid="result-count" className="font-extrabold text-gold">')
+      .replace('<span className="min-w-0 inline-flex flex-wrap items-center gap-x-2 gap-y-1">', '<span className="min-w-0">')
+      .replace('<span data-testid="result-count" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold bg-transparent font-extrabold text-gold">', '<span data-testid="result-count" className="font-extrabold text-gold">')
+      .replace('<ArrowDown className="mt-2 h-4 w-4 shrink-0 text-gold', '<ArrowDown className="mt-1 h-4 w-4 shrink-0 text-gold')
       ;
     expect(createHash("sha256").update(normalized).digest("hex")).toBe("d81bbe487a209b9436a2a3871c4eed9d4f2184ba7aa802cc082be624f0618ce1");
   });

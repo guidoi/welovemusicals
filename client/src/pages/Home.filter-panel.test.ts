@@ -107,13 +107,13 @@ describe("Startseiten-Erlebnisfilter", () => {
     expect(filterSource).not.toContain('resultCount');
   });
 
-  it("führt mit herzroten passenden Showtipps und ansonsten unveränderten Ergebnisfarben", () => {
+  it("führt mit cremeweißen Ergebnislabels, goldener Zahl und goldenem Pfeil", () => {
     expect(homeSource).toContain('data-testid="result-anchor-link"');
     expect(homeSource).toContain('flex max-w-xl items-start gap-2 text-left text-sm font-semibold leading-relaxed text-cream/90');
-    expect(homeSource).toContain('<ArrowDown className="mt-1 h-4 w-4 shrink-0 text-gold');
-    expect(homeSource).toContain('<span className="min-w-0 text-red">');
+    expect(homeSource).toContain('<ArrowDown className="mt-2 h-4 w-4 shrink-0 text-gold');
+    expect(homeSource).toContain('<span className="min-w-0 inline-flex flex-wrap items-center gap-x-2 gap-y-1">');
     expect(homeSource).toContain('data-testid="result-count"');
-    expect(homeSource).toContain('<span data-testid="result-count" className="font-extrabold text-red">');
+    expect(homeSource).toContain('<span data-testid="result-count" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold bg-transparent font-extrabold text-gold">');
     expect(homeSource).not.toContain('data-testid="result-count-heart"');
     expect(homeSource).not.toContain('<Heart');
   });

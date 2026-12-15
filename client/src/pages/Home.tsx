@@ -600,10 +600,10 @@ export default function Home() {
             aria-label={dynamicResultHint.ariaLabel}
             className={`group mt-3 flex max-w-xl items-start gap-2 text-left text-sm font-semibold leading-relaxed text-cream/90 transition-colors hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${includeHighlightsInOverview ? "mb-6" : "mb-10"}`}
           >
-            <ArrowDown className="mt-1 h-4 w-4 shrink-0 text-gold transition-transform duration-150 group-hover:translate-y-0.5" aria-hidden="true" />
-            <span className="min-w-0 text-red">
+            <ArrowDown className="mt-2 h-4 w-4 shrink-0 text-gold transition-transform duration-150 group-hover:translate-y-0.5" aria-hidden="true" />
+            <span className="min-w-0 inline-flex flex-wrap items-center gap-x-2 gap-y-1">
               {dynamicResultHint.beforeCount}{" "}
-              <span data-testid="result-count" className="font-extrabold text-red">
+              <span data-testid="result-count" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold bg-transparent font-extrabold text-gold">
                 {dynamicResultHint.count}
               </span>{" "}
               {dynamicResultHint.afterCount}

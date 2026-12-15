@@ -10,9 +10,9 @@ Die vorhandene Theatrical-Noir-/Art-Deco-Gestaltung mit nahezu schwarzem Header,
 
 MusicalFilters.tsx behält seine bisherigen Zustände, Handler und aria-pressed-Auswertung. Die beiden vorhandenen Basis-Pillklassen setzen keine allgemeine Schriftstärke mehr; nur die bestehenden Auswahlzweige erhalten font-bold und text-gold. Nicht gewählte Kategorie- und Länderbuttons verwenden font-normal, text-white und border-white, mit weißer Hoverkontur statt einer optisch aktiven Goldmarkierung. Größen, Rundungen, dunkle Flächen, aktive Kategoriekontur und Fokus-/Reduced-Motion-Klassen bleiben erhalten. Keine globale CSS-Regel und keine Änderung an Header, Ortsfinder, Erlebniswelteinstiegen, Filterlogik oder Daten.
 
-## Durchgehend herzrote Ergebniszeile
+## Ergebniszeile in ursprünglichem Weiß und Gold
 
-Home.tsx setzt ausschließlich am Text-Span und dessen Zahlen-Span des bestehenden result-anchor-link unbedingt die Klasse text-red, unabhängig von hasNarrowingFilter. Verwendet wird der bestehende Theme-Token --color-red:rgb(239,68,68), identisch mit der Logoherzkontur. Dies gilt auch für weitere-/Alle-Labels; eine filterabhängige Farbumschaltung entfällt. ArrowDown/Fokus bleiben gold, Handler und dynamischer Texthelper unverändert; keine globale Farbänderung.
+Home.tsx verwendet nach der ausdrücklichen Farbrücknahme wieder unverändertes text-cream/90 am result-anchor-link mit hover:text-cream. Der Text-Span erbt diese ursprüngliche Farbe; dessen Zahlen-Span trägt font-extrabold text-gold. ArrowDown/Fokus bleiben gold, Handler und dynamischer Texthelper unverändert. Die anschließende Zahlenringpräzisierung ergänzt ausschließlich drei Klassenstellen: result-count wird inline-flex/h-8/w-8/shrink-0 mit zentrierter Zahl, rounded-full/border/border-gold/bg-transparent; Textwrapper inline-flex/flex-wrap/items-center/gap-x-2/gap-y-1 und ArrowDown mt-2 zur vertikalen32px-Ausrichtung. Kein Schatten, keine neue Schaltfläche oder Funktion. Mit Rücknormalisierung nur dieser drei Klassen ist Home.tsx bytegleich mit a054cff vor den Rotversuchen; die neuere Kategorie-/Länderfiltergestaltung bleibt erhalten.
 
 ## Newsleiste
 

@@ -56,8 +56,9 @@ const cases: [string, [string, string][], string][] = [
   [
     "pages/Home.tsx",
     [
-      ["<span className=\"min-w-0 text-red\">", "<span className=\"min-w-0\">"],
-      ["<span data-testid=\"result-count\" className=\"font-extrabold text-red\">", "<span data-testid=\"result-count\" className=\"font-extrabold text-gold\">"],
+      ["<span className=\"min-w-0 inline-flex flex-wrap items-center gap-x-2 gap-y-1\">", "<span className=\"min-w-0\">"],
+      ["<span data-testid=\"result-count\" className=\"inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold bg-transparent font-extrabold text-gold\">", "<span data-testid=\"result-count\" className=\"font-extrabold text-gold\">"],
+      ["<ArrowDown className=\"mt-2 h-4 w-4 shrink-0 text-gold", "<ArrowDown className=\"mt-1 h-4 w-4 shrink-0 text-gold"],
       [
         "? 80 : 80",
         "? 80 : 64"
