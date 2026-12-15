@@ -56,6 +56,8 @@ const cases: [string, [string, string][], string][] = [
   [
     "pages/Home.tsx",
     [
+      ["<span className={`min-w-0 ${hasNarrowingFilter ? \"text-red\" : \"\"}`}>", "<span className=\"min-w-0\">"],
+      ["<span data-testid=\"result-count\" className={`font-extrabold ${hasNarrowingFilter ? \"text-red\" : \"text-gold\"}`}>", "<span data-testid=\"result-count\" className=\"font-extrabold text-gold\">"],
       [
         "? 80 : 80",
         "? 80 : 64"

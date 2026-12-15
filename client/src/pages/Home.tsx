@@ -601,9 +601,9 @@ export default function Home() {
             className={`group mt-3 flex max-w-xl items-start gap-2 text-left text-sm font-semibold leading-relaxed text-cream/90 transition-colors hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${includeHighlightsInOverview ? "mb-6" : "mb-10"}`}
           >
             <ArrowDown className="mt-1 h-4 w-4 shrink-0 text-gold transition-transform duration-150 group-hover:translate-y-0.5" aria-hidden="true" />
-            <span className="min-w-0">
+            <span className={`min-w-0 ${hasNarrowingFilter ? "text-red" : ""}`}>
               {dynamicResultHint.beforeCount}{" "}
-              <span data-testid="result-count" className="font-extrabold text-gold">
+              <span data-testid="result-count" className={`font-extrabold ${hasNarrowingFilter ? "text-red" : "text-gold"}`}>
                 {dynamicResultHint.count}
               </span>{" "}
               {dynamicResultHint.afterCount}
