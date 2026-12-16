@@ -47,7 +47,7 @@ describe("Mobiler erster Bildschirm: Bild, Ticker und gut lesbarer Scrollhinweis
 
   it("hält Highlights mit einem mobilen Puffer vom Rand fern und setzt den Hinweis tiefer, ohne die Fotohöhe zu ändern", () => {
     expect(rules(".home-first-screen")[1]).toMatchObject({ height: "100dvh", "margin-bottom": "32px" });
-    expect(rules(".home-first-screen__scroll")[1]).toMatchObject({ position: "relative", top: "8px" });
+    expect(rules(".home-first-screen__scroll")[1]).toMatchObject({ position: "relative", top: "24px" });
     expect(rules(".home-first-screen")[0]).not.toHaveProperty("margin-bottom");
     expect(rules(".home-first-screen__scroll")[0]).not.toHaveProperty("top");
   });

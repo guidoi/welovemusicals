@@ -1,0 +1,52 @@
+.home-first-screen.home-hero-height-reference {
+  display: none;
+}
+
+[data-testid="musical-detail-page"] > .musical-detail-hero {
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .home-first-screen.home-hero-height-reference {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: -200vw;
+    width: 100%;
+    visibility: hidden;
+    pointer-events: none;
+    contain: layout style;
+  }
+
+  .home-hero-height-reference__photo {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: 81px;
+  }
+
+  [data-testid="musical-detail-page"] > .musical-detail-hero {
+    height: var(--home-reference-hero-height, calc(100vh - 213px - env(safe-area-inset-bottom, 0px)));
+    height: var(--home-reference-hero-height, calc(100svh - 213px - env(safe-area-inset-bottom, 0px)));
+    height: var(--home-reference-hero-height, calc(100dvh - 213px - env(safe-area-inset-bottom, 0px)));
+    min-height: 0;
+  }
+
+  [data-testid="musical-detail-page"] > .musical-detail-hero > .container {
+    padding-top: clamp(16px, 6vh, 48px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  [data-testid="musical-detail-page"] > .musical-detail-hero {
+    height: 70vh;
+    min-height: 32rem;
+  }
+}
+
+/* Fixed photo heights must not clip long titles or city lines on short screens. */
+[data-testid="musical-detail-page"] > .musical-detail-hero > .container {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}

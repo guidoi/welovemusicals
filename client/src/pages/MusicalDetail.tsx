@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HomeHeroHeightReference from "@/components/HomeHeroHeightReference";
 import MusicalCard from "@/components/MusicalCard";
 import MusicalKeyVisual from "@/components/MusicalKeyVisual";
 import { getCityTicketSelection } from "@/lib/city-ticket-links";
@@ -291,6 +292,7 @@ export default function MusicalDetail() {
       />
       <SchemaOrg musical={musical} />
       <Header />
+      <HomeHeroHeightReference />
 
       {/* Floating Back Button */}
       <Link
