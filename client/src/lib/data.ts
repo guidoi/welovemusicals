@@ -502,7 +502,7 @@ export const musicals: Musical[] = [
     seoTitle: "Moulin Rouge! Das Musical Tickets – Hamburg | We Love Musicals",
     seoDescription: "Moulin Rouge! Das Musical – seit Herbst 2026 im Theater am Großmarkt Hamburg. Tickets ab 59,99 € über ATG Tickets!",
     tourDates: [
-      { city: "Hamburg", venue: "Theater am Großmarkt Hamburg", startDate: "2026-10-28", endDate: "2027-12-31", premiereDate: "2026-11-05", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.moulinRouge, "moulinrouge-hamburg-dates") },
+      { city: "Hamburg", venue: "Theater am Großmarkt Hamburg", startDate: "2026-10-28", endDate: "2027-12-31", displayLabel: "bis 31.12.2027", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.moulinRouge, "moulinrouge-hamburg-dates") },
     ],
     quotes: [
       { text: "Hereinspaziert, Platz nehmen, Welt vergessen.", source: "Süddeutsche Zeitung" },

@@ -67,7 +67,7 @@ function createPageSchema(
   page: Pick<SeoPage, "title" | "description" | "image" | "imageAlt" | "canonicalUrl">,
   breadcrumbs: Array<Record<string, unknown>>,
   mainEntity?: Record<string, unknown>,
-) {
+): { "@context": string; "@graph": object[] } {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -275,7 +275,7 @@ function createMusicalContent(musical: Musical, heading: string, priceFrom?: str
       const duration = date.endDate && date.endDate !== date.startDate
         ? `${formatGermanDate(date.startDate)} bis ${formatGermanDate(date.endDate)}`
         : formatGermanDate(date.startDate);
-      return `<li><strong>${escapeHtml(date.city)}</strong> · ${escapeHtml(date.venue)} · ${escapeHtml(duration)}</li>`;
+      return `<li><strong>${escapeHtml(date.city)}</strong> · ${escapeHtml(date.venue)} · ${escapeHtml(musical.id === "moulinrouge" && date.displayLabel ? date.displayLabel : duration)}</li>`;
     })
     .join("");
   const faqItems = getVisibleFaqItems(musical);

@@ -23,7 +23,7 @@ describe("Moulin Rouge: aktueller Spielort in Showfakten und FAQ", () => {
     expect(musical.tourDates).toEqual([{
       city: "Hamburg",
       venue: "Theater am Großmarkt Hamburg", startDate: "2026-10-28", endDate: "2027-12-31",
-      premiereDate: "2026-11-05",
+      displayLabel: "bis 31.12.2027",
       eventimUrl: "https://www.awin1.com/awclick.php?gid=597568&mid=111888&awinaffid=2865727&linkid=4845203&clickref=moulinrouge-hamburg-dates",
     }]);
     expect(musical.priceFrom).toBe("59,90");
