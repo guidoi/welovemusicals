@@ -12,21 +12,21 @@ import AwinShowCampaignBanner, {
 const GLOECKNER_CREATIVES = [
   {
     format: "wide",
-    creativeId: "4804814",
-    imageUrl: "/images/atg-gloeckner-4804814.jpg",
+    creativeId: "4882556",
+    imageUrl: "/images/atg-gloeckner-4882556.jpg",
     width: 728,
     height: 90,
-    bytes: 37491,
-    sha256: "69cb89abb30c770944001c392fae5e8577123f56bd27184ed2bc8a8b8be60631",
+    bytes: 46706,
+    sha256: "e48632bffcfaf3d388b1d00f9e6caa41105b5b2bde632bfac66ff572d11a2bec",
   },
   {
     format: "square",
-    creativeId: "4804793",
-    imageUrl: "/images/atg-gloeckner-4804793.jpg",
+    creativeId: "4882597",
+    imageUrl: "/images/atg-gloeckner-4882597.jpg",
     width: 160,
     height: 600,
-    bytes: 50964,
-    sha256: "35d32f3891e48cab6d4c09c3ae97462f418eb910aa7ff45a07a03e55b7f0688d",
+    bytes: 57584,
+    sha256: "2cbbc688550b4ae2f8996813915f6024ca3862b324e8549b565842a4900263ff",
   },
 ] as const;
 

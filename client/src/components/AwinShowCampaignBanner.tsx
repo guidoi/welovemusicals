@@ -137,18 +137,18 @@ export const AWIN_SHOW_CAMPAIGNS: readonly AwinShowCampaign[] = [
     wideDetailParagraphIndex: 4,
     creatives: {
       wide: createAwinCreative({
-        creativeId: "4804814",
+        creativeId: "4882556",
         merchantId: "111888",
         queryId: "614926",
-        imageUrl: "/images/atg-gloeckner-4804814.jpg",
+        imageUrl: "/images/atg-gloeckner-4882556.jpg",
         width: 728,
         height: 90,
       }),
       square: createAwinCreative({
-        creativeId: "4804793",
+        creativeId: "4882597",
         merchantId: "111888",
         queryId: "614926",
-        imageUrl: "/images/atg-gloeckner-4804793.jpg",
+        imageUrl: "/images/atg-gloeckner-4882597.jpg",
         width: 160,
         height: 600,
       }),

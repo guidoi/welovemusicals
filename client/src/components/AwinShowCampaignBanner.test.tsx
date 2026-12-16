@@ -78,8 +78,8 @@ describe("AwinShowCampaignBanner", () => {
     const phantomSquare = renderBanner("phantom-der-oper", "square");
 
     expect(gloeckner?.partner).toBe("atg");
-    expect(gloeckner?.creatives.wide.clickUrl).toContain("s=4804814");
-    expect(gloeckner?.creatives.square.clickUrl).toContain("s=4804793");
+    expect(gloeckner?.creatives.wide.clickUrl).toContain("s=4882556");
+    expect(gloeckner?.creatives.square.clickUrl).toContain("s=4882597");
     expect(phantom?.creatives.wide.clickUrl).toContain("s=4804894");
     expect(phantom?.creatives.square.clickUrl).toContain("s=4804879");
     expect(phantomSquare).toContain('width="160"');
