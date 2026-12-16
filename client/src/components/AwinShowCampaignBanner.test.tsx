@@ -78,12 +78,12 @@ describe("AwinShowCampaignBanner", () => {
     const phantomSquare = renderBanner("phantom-der-oper", "square");
 
     expect(gloeckner?.partner).toBe("atg");
-    expect(gloeckner?.creatives.wide.clickUrl).toContain("s=4882557");
-    expect(gloeckner?.creatives.square.clickUrl).toContain("s=4882583");
+    expect(gloeckner?.creatives.wide.clickUrl).toContain("s=4804814");
+    expect(gloeckner?.creatives.square.clickUrl).toContain("s=4804793");
     expect(phantom?.creatives.wide.clickUrl).toContain("s=4804894");
-    expect(phantom?.creatives.square.clickUrl).toContain("s=4804889");
-    expect(phantomSquare).toContain('width="320"');
-    expect(phantomSquare).toContain('height="480"');
+    expect(phantom?.creatives.square.clickUrl).toContain("s=4804879");
+    expect(phantomSquare).toContain('width="160"');
+    expect(phantomSquare).toContain('height="600"');
     expect(phantomSquare).toContain("ATG Tickets");
   });
 
@@ -98,9 +98,9 @@ describe("AwinShowCampaignBanner", () => {
     expect(moulinRouge?.partner).toBe("atg");
     expect(moulinRouge?.wideDetailParagraphIndex).toBe(4);
     expect(moulinRouge?.creatives.wide.clickUrl).toContain("s=5030563");
-    expect(moulinRouge?.creatives.square.clickUrl).toContain("s=4782560");
+    expect(moulinRouge?.creatives.square.clickUrl).toContain("s=5030565");
     expect(moulinRouge?.creatives.wide.imageUrl).toBe("/images/atg-moulin-5030563.jpg");
-    expect(moulinRouge?.creatives.square.imageUrl).toContain("LLbYiHYYucAcIsfS.jpg");
+    expect(moulinRouge?.creatives.square.imageUrl).toBe("/images/atg-moulin-5030565.jpg");
     expect(moulinRougeSquare).toContain('width="600"');
     expect(moulinRougeSquare).toContain('height="600"');
     expect(moulinRougeSquare).toContain('loading="eager"');
@@ -108,12 +108,12 @@ describe("AwinShowCampaignBanner", () => {
 
     expect(starlight?.partner).toBe("atg");
     expect(starlight?.wideDetailParagraphIndex).toBe(2);
-    expect(starlight?.creatives.wide.clickUrl).toContain("s=4785482");
-    expect(starlight?.creatives.square.clickUrl).toContain("s=4785481");
-    expect(starlight?.creatives.wide.imageUrl).toContain("cNjssQMFzIxxObAw.jpg");
-    expect(starlight?.creatives.square.imageUrl).toContain("aVLvtLqeZGZpSyOm.jpg");
-    expect(starlightSquare).toContain('width="320"');
-    expect(starlightSquare).toContain('height="480"');
+    expect(starlight?.creatives.wide.clickUrl).toContain("s=3861515");
+    expect(starlight?.creatives.square.clickUrl).toContain("s=3861568");
+    expect(starlight?.creatives.wide.imageUrl).toBe("/images/atg-stex-3861515.jpg");
+    expect(starlight?.creatives.square.imageUrl).toBe("/images/atg-stex-3861568.jpg");
+    expect(starlightSquare).toContain('width="160"');
+    expect(starlightSquare).toContain('height="600"');
 
     expect(biest?.partner).toBe("eventim");
     expect(biest?.wideDetailParagraphIndex).toBe(3);

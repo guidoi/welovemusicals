@@ -60,16 +60,15 @@ describe("Moulin Rouge ATG wide creative 2026-12-16", () => {
     expect(bytes.subarray(0, 2).toString("hex")).toBe("ffd8");
   });
 
-  it("keeps the original Moulin Rouge square creative unchanged", () => {
+  it("keeps the existing square display size with the separately approved replacement", () => {
     const campaign = getAwinShowCampaign("moulinrouge");
     const square = campaign?.creatives.square;
 
     expect(square).toMatchObject({
-      creativeId: "4782560",
-      clickUrl: "https://www.awin1.com/cread.php?s=4782560&v=111888&q=597568&r=2865727",
-      impressionUrl: "https://www.awin1.com/cshow.php?s=4782560&v=111888&q=597568&r=2865727",
-      imageUrl:
-        "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/LLbYiHYYucAcIsfS.jpg",
+      creativeId: "5030565",
+      clickUrl: "https://www.awin1.com/cread.php?s=5030565&v=111888&q=597568&r=2865727",
+      impressionUrl: "https://www.awin1.com/cshow.php?s=5030565&v=111888&q=597568&r=2865727",
+      imageUrl: "/images/atg-moulin-5030565.jpg",
       width: 600,
       height: 600,
     });
