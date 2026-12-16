@@ -1,0 +1,10 @@
+/* Only the two requested detail heroes; Home photos and content palettes stay unchanged. */
+.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="eiskoenigin"] .musical-detail-hero {
+  --musical-hero-color: #1178CA;
+  --musical-hero-deep: #0758A8;
+}
+
+.musical-detail-page[data-testid="musical-detail-page"][data-musical-id="dreihaselnuesse"] .musical-detail-hero {
+  --musical-hero-color: #BE2543;
+  --musical-hero-deep: #8F1634;
+}

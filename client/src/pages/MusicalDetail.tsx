@@ -64,6 +64,7 @@ import { useAffiliateLinkFallbackLogging, type AffiliateFallbackLogEntry } from 
 import { useConsent } from "@/contexts/ConsentContext";
 import { trackAffiliateTicketClick, type AffiliateClickPlacement } from "@/lib/category-analytics";
 import { getMusicalVisualThemeStyle } from "@/lib/musical-visual-theme";
+import "./MusicalDetail.hero-artwork.css";
 
 function getAffiliatePartner(ticketUrl: string): "eventim" | "atg" | "stage" {
   if (ticketUrl.includes("stage-entertainment.de") || getAffiliateOverridePartner(ticketUrl) === "stage") return "stage";

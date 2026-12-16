@@ -2196,3 +2196,9 @@ MittelfristigerNutzerwunsch08:31:58: neuesHeaderkonzept mit klarerTrennungBildmo
 
 - Nutzerfreigabe10:45: abgerundeter Goldrahmen, transparenter Hintergrund, goldene Beschriftung; separaten Pfeil entfernt. Mindestens44px hohe Buttonfläche mit8px/18px Innenabstand und sichtbarem Tastaturfokus.
 - Bestehender Link zu #top-musicals, untere Position,88px-Hinweisbereich, Bildhöhe und100dvh-Einstieg bleiben erhalten. Unsichtbare Detailhöhenreferenz gleichgezogen; Desktop unverändert. Keine Affiliate-/Daten-/Fotoänderung, ältere offene Stage-/Sale-Arbeit bleibt separat.
+
+
+## 16.12.2026 – Deutlichere Artwork-Farben in zwei Detailheadern
+
+- Nutzer11:00: Eiskönigin Eisblau, Drei Haselnüsse für Aschenbrödel warmes Artwork-Rot statt neutralgrauer Hero-Ableitung. Ausschließlich zwei lokale Hero-Farbvariablen pro Show; transparente Fotobereiche, weiche neutrale Unterkante, Startslider und alle weiteren Flächen unverändert.
+- Gezielte Header-/Foto-/Verlaufs-/Desktoptests, TypeScript und Produktionsbuild mit Affiliate-/Bild-/SEO-Gates PASS. Acht geschützte Chromium/WebKit-Fälle393/1440 mit echten internen Sliderklicks, geladenen identischen Fotos, unveränderter Höhe/Crop/Contentpalette und sichtbarer Farbänderung PASS. Mobil/Desktop beider Shows visuell geprüft. Ältere offene Stage-/Sale-/Datendiffs nicht übernommen. Rollback-Basisd89232d.

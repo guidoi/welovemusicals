@@ -117,3 +117,8 @@ Auf ausdrücklichen Wunsch rendert NewsList.tsx alle getNewsArticles()-Einträge
 ## Backstage-Ticker-Hinterlegung identisch zum Startheader
 
 NewsTeaserSection.css kapselt ausschließlich .news-backstage-label mit exakt denselben CSS-Deklarationen wie .home-show-title-backdrop im Startslider:0.08em/0.22em-Padding,0.2em-Rundung, neutrale46%-Fläche rgb(10 10 10), neutraler16%-Flächenschatten, box-decoration-break:clone und kein Textschatten. Die missverstandene blaue Fläche wird ersetzt, ohne Startslider-CSS zu verändern. NewsTeaserSection importiert die Datei; dadurch erhält auch NewsList über seinen bestehenden NewsCard-Import dieselbe Darstellung. Klasse und Testid bleiben nur an den beiden vorhandenen Backstage-Eyebrow-Spans. Schrift/Icon bleiben gold. Keine globalen CSS-Regeln, Fotofilter, Headeroverlay, Daten-/Text-/Linkänderung oder Änderung der goldenen Startseiten-Laufschrift; Startslider-Titel, große Newsüberschrift und Foto bleiben unverändert.
+
+
+## Lokale Artwork-Farben für Eiskönigin und Aschenbrödel im Detailhero
+
+MusicalDetail.hero-artwork.css wird ausschließlich von MusicalDetail importiert. Zwei Selektoren mit Detailtestid, exakter Show-ID und .musical-detail-hero überschreiben nur --musical-hero-color/--musical-hero-deep: Eiskönigin #1178CA/#0758A8, Aschenbrödel #BE2543/#8F1634. Die vorhandenen responsiven Overlayverläufe übernehmen diese Werte unverändert einschließlich transparenter Fotobereiche und neutraler Unterkante. Die vorherige Grauwirkung entstand durch die neutrale Hero-Ableitung bei hellen Showfarben. Keine Änderung an zentraler Palette, Show-Contentfarben, Fotoquellen, Geometrie, Startslider oder anderen Shows; Rollback durch Entfernen des CSS-Imports und der neuen lokalen Datei.
