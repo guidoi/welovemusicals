@@ -2190,3 +2190,9 @@ MittelfristigerNutzerwunsch08:31:58: neuesHeaderkonzept mit klarerTrennungBildmo
 - Alle Musical-Detailheader folgen derselben tatsächlichen Fotohöhe wie der Startslider bei gleichem Viewport. Unsichtbare/inert mobile Referenz mit gleichen News und Safe-Area berücksichtigt reduzierte Bewegung, Fontladen und Resize; Tablet70vh/min32rem, große Desktopregeln erhalten. Lange Headertexte bleiben per internem Scrollen zugänglich. Fotos, Crops, Showfarbverläufe, Titel, Ortsangaben und Affiliatepfade bleiben unverändert.
 - Prüfung:48gezielte Tests, TypeScript und Produktionsbuild einschließlich Affiliate-/Bild-/SEO-Gates PASS; zusätzlich isolierter vorgemerkter Veröffentlichungsstand gebaut.135Headerpaare inChromium/WebKit mit21Shows mobil/Desktop, reduzierter Bewegung und Randformaten320/767/768/1279/1280 PASS. Scrollhinweis8Mobil/Desktopfälle und unveränderte Fotohöhe/Anker PASS.
 - Ältere offene Stage-/Sale-/Datenänderungen bleiben separat und werden nicht mitgesichert. Rollback-Basis072eb39.
+
+
+## 16.12.2026 – MUSICALS ENTDECKEN als transparenter Goldbutton
+
+- Nutzerfreigabe10:45: abgerundeter Goldrahmen, transparenter Hintergrund, goldene Beschriftung; separaten Pfeil entfernt. Mindestens44px hohe Buttonfläche mit8px/18px Innenabstand und sichtbarem Tastaturfokus.
+- Bestehender Link zu #top-musicals, untere Position,88px-Hinweisbereich, Bildhöhe und100dvh-Einstieg bleiben erhalten. Unsichtbare Detailhöhenreferenz gleichgezogen; Desktop unverändert. Keine Affiliate-/Daten-/Fotoänderung, ältere offene Stage-/Sale-Arbeit bleibt separat.

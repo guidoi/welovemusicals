@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef } from "react";
-import { ChevronDown } from "lucide-react";
 import NewsTicker from "@/components/NewsTicker";
 import { getLatestNews } from "@/lib/news";
 import "@/pages/Home.first-screen.css";
@@ -31,7 +30,6 @@ export default function HomeHeroHeightReference() {
       <div ref={photoRef} className="home-hero-height-reference__photo" />
       <NewsTicker articles={getLatestNews(3)} />
       <div className="home-first-screen__scroll">
-        <ChevronDown size={28} strokeWidth={2} aria-hidden="true" />
         <span>MUSICALS ENTDECKEN</span>
       </div>
     </div>

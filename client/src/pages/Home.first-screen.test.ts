@@ -27,7 +27,7 @@ describe("Mobiler erster Bildschirm: Bild, Ticker und gut lesbarer Scrollhinweis
     expect(home).toContain('href="#top-musicals" aria-label="Musicals entdecken"');
     expect(home).toContain("<span>MUSICALS ENTDECKEN</span>");
     expect(home).toContain('id="top-musicals" className="flex items-center gap-4 mb-3 scroll-mt-24"');
-    expect(home).toContain('<ChevronDown size={28} strokeWidth={2} aria-hidden="true" />');
+    expect(home.match(/data-testid="home-musicals-scroll"[\s\S]*?<\/a>/)?.[0]).not.toContain("ChevronDown");
     expect(home).toContain('id="musicals" className="pt-12 pb-16 md:pt-14 md:pb-24 scroll-mt-24"');
   });
 
@@ -43,6 +43,14 @@ describe("Mobiler erster Bildschirm: Bild, Ticker und gut lesbarer Scrollhinweis
 
   it("vergrößert Pfeil und Beschriftung mit ausreichend eigener Fläche", () => {
     expect(rules(".home-first-screen__scroll")[1]).toMatchObject({ "font-size": "16px", "font-weight": "600", gap: "4px", "padding-top": "8px", "padding-bottom": "calc(24px + env(safe-area-inset-bottom, 0px))", "letter-spacing": "0.08em" });
+  });
+
+  it("zeigt einen transparenten Goldrahmen mit runden Enden und ausreichendem Textabstand", () => {
+    expect(rules(".home-first-screen__scroll > span")[0]).toMatchObject({
+      "min-height": "44px", padding: "8px 18px", border: "1px solid var(--color-gold)",
+      "border-radius": "9999px", background: "transparent",
+    });
+    expect(rules(".home-first-screen__scroll:focus-visible > span")[0]).toMatchObject({ outline: "2px solid var(--color-gold)" });
   });
 
   it("hält Highlights mit einem mobilen Puffer vom Rand fern und setzt den Hinweis tiefer, ohne die Fotohöhe zu ändern", () => {
