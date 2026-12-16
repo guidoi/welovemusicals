@@ -190,7 +190,7 @@ export const AWIN_SHOW_CAMPAIGNS: readonly AwinShowCampaign[] = [
         creativeId: "5030563",
         merchantId: "111888",
         queryId: "597568",
-        imageUrl: "/manus-storage/public/atg-moulin-5030563_34160465.jpg",
+        imageUrl: "/images/atg-moulin-5030563.jpg",
         width: 728,
         height: 90,
       }),
