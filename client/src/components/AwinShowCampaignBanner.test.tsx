@@ -97,9 +97,9 @@ describe("AwinShowCampaignBanner", () => {
 
     expect(moulinRouge?.partner).toBe("atg");
     expect(moulinRouge?.wideDetailParagraphIndex).toBe(4);
-    expect(moulinRouge?.creatives.wide.clickUrl).toContain("s=4782564");
+    expect(moulinRouge?.creatives.wide.clickUrl).toContain("s=5030563");
     expect(moulinRouge?.creatives.square.clickUrl).toContain("s=4782560");
-    expect(moulinRouge?.creatives.wide.imageUrl).toContain("UgTcyxPlEFQcQEfj.jpg");
+    expect(moulinRouge?.creatives.wide.imageUrl).toBe("/manus-storage/public/atg-moulin-5030563_34160465.jpg");
     expect(moulinRouge?.creatives.square.imageUrl).toContain("LLbYiHYYucAcIsfS.jpg");
     expect(moulinRougeSquare).toContain('width="600"');
     expect(moulinRougeSquare).toContain('height="600"');

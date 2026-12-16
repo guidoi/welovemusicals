@@ -187,10 +187,10 @@ export const AWIN_SHOW_CAMPAIGNS: readonly AwinShowCampaign[] = [
     wideDetailParagraphIndex: 4,
     creatives: {
       wide: createAwinCreative({
-        creativeId: "4782564",
+        creativeId: "5030563",
         merchantId: "111888",
         queryId: "597568",
-        imageUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/UgTcyxPlEFQcQEfj.jpg",
+        imageUrl: "/manus-storage/public/atg-moulin-5030563_34160465.jpg",
         width: 728,
         height: 90,
       }),
