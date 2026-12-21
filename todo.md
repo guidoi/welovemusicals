@@ -2218,3 +2218,7 @@ MittelfristigerNutzerwunsch08:31:58: neuesHeaderkonzept mit klarerTrennungBildmo
 Auf ausdrücklichen Nutzerauftrag um23:36 entfällt ausschließlich der unbestätigte Dracula-Block21.–23.04.2027 aus der zentralen Tourliste; damit verschwindet auch sein bisheriger Bestätigungshinweis. Der bestätigte Innsbruck-Block10.–11.12.2027 bleibt samt Spielstätte und Ticketlink erhalten. Es bleiben20bestätigteTourblöcke in18Städten. Stadtprogramm und Detailtermine folgen weiterhin derselben Quelle. Allgemeine Bestätigungstypen/-Schemafilter, Cast, News, Bilder, Preise, Google-Suchtexte und Affiliatepfade bleiben unverändert. Historische Quellfixtures bleiben als Nachweis erhalten; gezielte Regressionen werden an die neue ausdrückliche Freigabe angepasst. Ältere offeneStage-/Sale-/Bannerdiffs nicht übernommen.
 
 Gezielte57Tour-/Cast-/Stadtprogramm-/Schema-Tests im isolierten Veröffentlichungsbaum bestanden; der bekannte fachfremde Fremdmusical-Hashfehler gezielt ausgeschlossen. TypeScript und Produktionsbuild mit48SEO-Routen bestanden. Produktionsdiff bytegenau ausschließlich eine gelöschte Dracula-Tourzeile; alle übrigen Katalogbytes und Partnerpfade erhalten.
+
+## 21.12.2026 – Newsbeschreibung kürzen
+
+- [x] Nutzer23:43: Ausschließlich „und wichtige Spielplanänderungen“ aus dem sichtbaren Einleitungsabsatz auf /news entfernt. Restlicher Wortlaut, Überschrift, Google-Suchtexte, Artikel, Fotos, Instagram-Einbindung und Affiliatepfade unverändert. Bestehende Textregression gezielt angepasst; ältere offene Änderungen nicht übernommen.

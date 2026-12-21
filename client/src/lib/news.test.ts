@@ -150,9 +150,10 @@ describe("News-Einbindung", () => {
     expect(hero).not.toContain("shadow");
     expect(list).toContain('data-testid="news-list-content" className="container pt-6 pb-10 md:pt-8 md:pb-14"');
   });
-  it("verbindet den emotionalen News-Einstieg mit Tourterminen und Spielplanänderungen", () => {
+  it("verbindet den emotionalen News-Einstieg mit Tourterminen ohne den gestrichenen Zusatz", () => {
     const list = read("client/src/pages/NewsList.tsx");
-    expect(list).toContain("Neue Shows, große Premieren und Bühnenmomente, die dein Herz berühren – dazu aktuelle Tourtermine und wichtige Spielplanänderungen. Entdecke, was die Musicalwelt bewegt.");
+    expect(list).toContain("Neue Shows, große Premieren und Bühnenmomente, die dein Herz berühren – dazu aktuelle Tourtermine. Entdecke, was die Musicalwelt bewegt.");
+    expect(list).not.toContain("und wichtige Spielplanänderungen");
     expect(list).toContain('title: withSeoTitleHeart(NEWS_LIST_SEO.title)');
     expect(list).toContain('description: NEWS_LIST_SEO.description');
   });

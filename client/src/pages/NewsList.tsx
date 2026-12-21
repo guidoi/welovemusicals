@@ -49,7 +49,7 @@ export default function NewsList() {
             <span className="text-sm font-medium">Zurück zur Startseite</span>
           </Link>
           <p className="mb-8 max-w-3xl text-base leading-relaxed text-foreground/85">
-            Neue Shows, große Premieren und Bühnenmomente, die dein Herz berühren – dazu aktuelle Tourtermine und wichtige Spielplanänderungen. Entdecke, was die Musicalwelt bewegt.
+            Neue Shows, große Premieren und Bühnenmomente, die dein Herz berühren – dazu aktuelle Tourtermine. Entdecke, was die Musicalwelt bewegt.
           </p>
 
           {articles.length > 0 ? (
