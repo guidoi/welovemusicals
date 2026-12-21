@@ -1,17 +1,62 @@
 import type { MusicalGalleryImage } from "@/lib/data";
+import type { MusicalInstagramPost } from "@/lib/musical-instagram";
+import { parseInstagramUrl } from "@/lib/instagram";
+import { useConsent } from "@/contexts/ConsentContext";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Expand, Instagram, Play, X } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import InstagramEmbed from "./InstagramEmbed";
 import "./MusicalGallery.css";
 
 interface MusicalGalleryProps {
   images: MusicalGalleryImage[];
   // Bestehende Aufrufe bleiben kompatibel; Originalformat gilt in der Großansicht.
   preserveAspectRatio?: boolean;
+  instagramPosts?: readonly MusicalInstagramPost[];
 }
 
-export default function MusicalGallery({ images }: MusicalGalleryProps) {
+const EMPTY_INSTAGRAM_POSTS: readonly MusicalInstagramPost[] = [];
+
+function GalleryInstagramDialog({ post, onClose, openerRef }: {
+  post: MusicalInstagramPost;
+  onClose: () => void;
+  openerRef: React.RefObject<HTMLButtonElement | null>;
+}) {
+  const { settingsOpen } = useConsent();
+
+  // Die Datenschutzeinstellungen haben ihren eigenen Fokusbereich. Solange sie
+  // offen sind, darf kein zweiter modaler Dialog den Fokus zurückziehen.
+  return (
+    <Dialog.Root open={!settingsOpen} onOpenChange={open => { if (!open && !settingsOpen) onClose(); }}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="musical-gallery-lightbox-overlay" />
+        <Dialog.Content
+          className="musical-gallery-lightbox musical-gallery-instagram-dialog"
+          data-testid="gallery-instagram-lightbox"
+          onCloseAutoFocus={event => {
+            event.preventDefault();
+            if (!settingsOpen) openerRef.current?.focus({ preventScroll: true });
+          }}
+        >
+          <Dialog.Title className="sr-only">{post.title}</Dialog.Title>
+          <Dialog.Description className="sr-only">Instagram-Einblick. Der Beitrag wird erst nach Zustimmung zu externen Medien und einem zusätzlichen Ladeklick geladen. Mit Escape schließen.</Dialog.Description>
+          <div className="musical-gallery-lightbox-toolbar">
+            <span className="musical-gallery-instagram-label"><Instagram size={18} aria-hidden="true" /> Instagram-Reel</span>
+            <Dialog.Close className="musical-gallery-arrow" aria-label="Instagram-Ansicht schließen"><X size={24} /></Dialog.Close>
+          </div>
+          <div className="musical-gallery-instagram-content">
+            <InstagramEmbed {...post} />
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+export default function MusicalGallery({ images, instagramPosts = EMPTY_INSTAGRAM_POSTS }: MusicalGalleryProps) {
   const photos = images ?? [];
+  const posts = useMemo(() => instagramPosts.filter(post => parseInstagramUrl(post.url)), [instagramPosts]);
+  const total = photos.length + posts.length;
   const railRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
@@ -19,11 +64,13 @@ export default function MusicalGallery({ images }: MusicalGalleryProps) {
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [activeInstagramIndex, setActiveInstagramIndex] = useState<number | null>(null);
   const activePhoto = activeIndex === null ? undefined : photos[activeIndex];
+  const activeInstagram = activeInstagramIndex === null ? undefined : posts[activeInstagramIndex];
 
   const updateScrollState = useCallback(() => {
     const rail = railRef.current;
-    if (!rail) return;
+    if (!rail || rail.children.length === 0) return;
     const slides = Array.from(rail.children) as HTMLElement[];
     const nearest = slides.reduce((best, slide, index) =>
       Math.abs(slide.offsetLeft - rail.scrollLeft) < Math.abs(slides[best].offsetLeft - rail.scrollLeft) ? index : best, 0);
@@ -39,16 +86,18 @@ export default function MusicalGallery({ images }: MusicalGalleryProps) {
     const observer = new ResizeObserver(updateScrollState);
     observer.observe(rail);
     return () => observer.disconnect();
-  }, [photos.length, updateScrollState]);
+  }, [total, updateScrollState]);
 
-  // Verhindert einen offenen Dialog mit veralteten Bildern beim Showwechsel.
+  // Verhindert einen offenen Dialog mit veralteten Medien beim Showwechsel.
   useEffect(() => {
     setActiveIndex(null);
+    setActiveInstagramIndex(null);
     setCurrent(0);
+    swipeStart.current = null;
     railRef.current?.scrollTo({ left: 0, behavior: "instant" });
-  }, [images]);
+  }, [images, instagramPosts]);
 
-  const scrollToPhoto = (index: number) => {
+  const scrollToItem = (index: number) => {
     const rail = railRef.current;
     const slide = rail?.children[index] as HTMLElement | undefined;
     if (!rail || !slide) return;
@@ -62,7 +111,7 @@ export default function MusicalGallery({ images }: MusicalGalleryProps) {
     setActiveIndex(index => index === null ? null : (index + direction + photos.length) % photos.length);
   };
 
-  if (!images || images.length === 0) return null;
+  if (total === 0) return null;
 
   return (
     <section data-visual-surface="gallery" data-testid="musical-gallery" className="musical-tone-section musical-gallery py-12 mb-8 md:py-16 md:mb-0">
@@ -86,17 +135,39 @@ export default function MusicalGallery({ images }: MusicalGalleryProps) {
               <span className="musical-gallery-expand" aria-hidden="true"><Expand size={20} /></span>
             </button>
           ))}
+          {posts.map((post, index) => (
+            <button
+              key={post.url}
+              type="button"
+              className="musical-gallery-card musical-gallery-instagram-card"
+              data-testid="gallery-instagram"
+              aria-label={`Instagram-Reel ansehen: ${post.title}`}
+              aria-haspopup="dialog"
+              onClick={event => {
+                openerRef.current = event.currentTarget;
+                setActiveInstagramIndex(index);
+              }}
+            >
+              <span className="musical-gallery-instagram-label"><Instagram size={18} aria-hidden="true" /> Instagram-Reel</span>
+              <span className="musical-gallery-instagram-play" aria-hidden="true"><Play size={32} /></span>
+              <span className="musical-gallery-instagram-copy">
+                <span className="musical-gallery-instagram-title">{post.title}</span>
+                <span className="musical-gallery-instagram-account">{post.account}</span>
+                <span className="musical-gallery-instagram-note">Erst nach deiner Zustimmung laden</span>
+              </span>
+            </button>
+          ))}
         </div>
-        {photos.length > 1 && (
+        {total > 1 && (
           <div className="musical-gallery-navigation">
-            <button type="button" className="musical-gallery-arrow" disabled={!canScrollLeft} onClick={() => scrollToPhoto(Math.max(0, current - 1))} aria-label="Vorheriges Bild"><ChevronLeft size={24} /></button>
-            <div className="musical-gallery-dots" aria-label="Bild auswählen">
-              {photos.map((_, index) => (
-                <button key={index} type="button" className="musical-gallery-dot" aria-label={`Bild ${index + 1}`} aria-current={current === index ? "true" : undefined} onClick={() => scrollToPhoto(index)}><span /></button>
+            <button type="button" className="musical-gallery-arrow" disabled={!canScrollLeft} onClick={() => scrollToItem(Math.max(0, current - 1))} aria-label={posts.length ? "Vorheriger Einblick" : "Vorheriges Bild"}><ChevronLeft size={24} /></button>
+            <div className="musical-gallery-dots" aria-label={posts.length ? "Einblick auswählen" : "Bild auswählen"}>
+              {Array.from({ length: total }, (_, index) => (
+                <button key={index} type="button" className="musical-gallery-dot" aria-label={index < photos.length ? `Bild ${index + 1}` : `Instagram-Beitrag ${index - photos.length + 1}`} aria-current={current === index ? "true" : undefined} onClick={() => scrollToItem(index)}><span /></button>
               ))}
             </div>
-            <span className="sr-only" aria-live="polite">{current + 1} / {photos.length}</span>
-            <button type="button" className="musical-gallery-arrow" disabled={!canScrollRight} onClick={() => scrollToPhoto(Math.min(photos.length - 1, current + 1))} aria-label="Nächstes Bild"><ChevronRight size={24} /></button>
+            <span className="sr-only" aria-live="polite">{current + 1} / {total}</span>
+            <button type="button" className="musical-gallery-arrow" disabled={!canScrollRight} onClick={() => scrollToItem(Math.min(total - 1, current + 1))} aria-label={posts.length ? "Nächster Einblick" : "Nächstes Bild"}><ChevronRight size={24} /></button>
           </div>
         )}
       </div>
@@ -150,6 +221,7 @@ export default function MusicalGallery({ images }: MusicalGalleryProps) {
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+      {activeInstagram && <GalleryInstagramDialog post={activeInstagram} onClose={() => setActiveInstagramIndex(null)} openerRef={openerRef} />}
     </section>
   );
 }

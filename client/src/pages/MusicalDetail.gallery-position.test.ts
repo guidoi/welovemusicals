@@ -30,7 +30,7 @@ describe("Musical-Detailseiten – Galerie früh nach kurzer Einleitung", () => 
   it("zeigt genau eine Galerie und nur bei vorhandenen Aufnahmen", () => {
     expect(source.match(/<MusicalGallery\b/g)).toHaveLength(1);
     expect(source).toContain('musical.gallery && musical.gallery.length > 0');
-    expect(source).toContain('<MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} />');
+    expect(source).toContain('<MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} instagramPosts={getMusicalInstagramPosts(musical.id)} />');
   });
 
   it("verwendet einen vorhandenen Kurztext statt abgeschnittener oder neu erfundener Beschreibung", () => {

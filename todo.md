@@ -2222,3 +2222,7 @@ Gezielte57Tour-/Cast-/Stadtprogramm-/Schema-Tests im isolierten Veröffentlichun
 ## 21.12.2026 – Newsbeschreibung kürzen
 
 - [x] Nutzer23:43: Ausschließlich „und wichtige Spielplanänderungen“ aus dem sichtbaren Einleitungsabsatz auf /news entfernt. Restlicher Wortlaut, Überschrift, Google-Suchtexte, Artikel, Fotos, Instagram-Einbindung und Affiliatepfade unverändert. Bestehende Textregression gezielt angepasst; ältere offene Änderungen nicht übernommen.
+
+## 21.12.2026 – Instagram in Galerie und News, nicht zusätzlich am Detailseitenende
+
+- [x] Nutzer23:47–23:48 ausdrücklich präzisiert: Dracula-Reel in „Einblicke in die Show“ UND im passenden Newsartikel, separaten unteren Detailseitenblock entfernen. Gemeinsame Galerie ergänzt gültige redaktionelle Reels nach allen unveränderten Fotos; keine Fotoquelle/-reihenfolge oder vollständige Fotoansicht geändert. Neue lokale Reelkachel ohne Meta-Vorschaubild, eigener zugänglicher Dialog mit bestehender Einwilligung und zusätzlichem Ladeklick; Fokusbereich pausiert während der Datenschutzeinstellungen. News-Einbettung, Tourdaten, Suchtexte und sämtliche Affiliatepfade unverändert. Ältere offene Stage-/Sale-/Bannerdiffs nicht Bestandteil dieses Auftrags.

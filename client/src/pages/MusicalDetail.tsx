@@ -39,7 +39,7 @@ import AschenbroedelHeroCities from "@/components/AschenbroedelHeroCities";
 import MusicalQuotes from "@/components/MusicalQuotes";
 import MusicalGallery from "@/components/MusicalGallery";
 import NewsTeaserSection from "@/components/NewsTeaserSection";
-import MusicalInstagramSection from "@/components/MusicalInstagramSection";
+import { getMusicalInstagramPosts } from "@/lib/musical-instagram";
 import { getNewsForMusical } from "@/lib/news";
 import MusicalShowFacts from "@/components/MusicalShowFacts";
 import TourDates from "@/components/TourDates";
@@ -428,7 +428,7 @@ export default function MusicalDetail() {
 
       {/* Gallery */}
       {musical.id !== "salon-rosie" && musical.gallery && musical.gallery.length > 0 && (
-        <MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} />
+        <MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} instagramPosts={getMusicalInstagramPosts(musical.id)} />
       )}
 
       {/* Tour Dates */}
@@ -801,8 +801,6 @@ export default function MusicalDetail() {
       )}
 
       {/* Related Musicals – available on every active musical detail page. */}
-      <MusicalInstagramSection musicalId={musical.id} />
-
       {related.length > 0 && (
         <section className="py-12 md:py-16 bg-card/50">
           <div className="container">

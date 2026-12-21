@@ -13,8 +13,8 @@ const render = (id: string) => renderToStaticMarkup(
   <ConsentProvider><MusicalInstagramSection musicalId={id} /></ConsentProvider>,
 );
 
-describe("Redaktionelle Instagram-Einblicke auf Musical-Landingpages", () => {
-  it("verwendet für News und Dracula-Landingpage genau denselben bestätigten Beitrag", () => {
+describe("MusicalInstagramSection – beibehaltene, nicht auf Detailseiten eingebundene Komponente", () => {
+  it("verwendet für News und die Dracula-Zuordnung genau denselben bestätigten Beitrag", () => {
     const article = getNewsBySlug("dracula-star-cast-borchert-ammann-strocchi-2027-2028")!;
     expect(article.instagram).toEqual(DRACULA_CAST_INSTAGRAM);
     expect(getMusicalInstagramPosts("dracula")).toEqual([article.instagram]);

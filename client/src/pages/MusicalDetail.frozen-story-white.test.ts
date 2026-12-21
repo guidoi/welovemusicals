@@ -57,7 +57,7 @@ describe("Salon Rosie – weiß auf Orange", () => {
 it("entfernt ausschließlich Salon Rosies Galerie, ohne deren Bilddaten zu löschen", () => {
   const detail = readFileSync(new URL("./MusicalDetail.tsx", import.meta.url), "utf8");
   expect(detail).toContain('{musical.id !== "salon-rosie" && musical.gallery && musical.gallery.length > 0 && (');
-  expect(detail).toContain("<MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} />");
+  expect(detail).toContain("<MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} instagramPosts={getMusicalInstagramPosts(musical.id)} />");
 });
 
 it("zeigt TINA weiß auf sattem Gold ohne gedämpften Verlauf und mit erhaltenem Kontrast", () => {

@@ -96,3 +96,25 @@
 @media (prefers-reduced-motion: reduce) {
   .musical-gallery-arrow { transition: none; }
 }
+
+/* Zusätzliche redaktionelle Reelkachel: keine fremden Vorschaubilder oder Skripte. */
+.musical-gallery-instagram-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 3vw, 28px);
+  background: linear-gradient(155deg, var(--musical-color-deep, #751b2b), #160b0d 80%);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.musical-gallery-instagram-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.musical-gallery-instagram-play { display: grid; place-items: center; align-self: center; flex-shrink: 0; width: 76px; height: 76px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 50%; }
+.musical-gallery-instagram-play svg { margin-left: 4px; }
+.musical-gallery-instagram-copy { display: flex; flex-direction: column; gap: 10px; }
+.musical-gallery-instagram-title { font-size: clamp(21px, 2.4vw, 27px); font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
+.musical-gallery-instagram-account { font-size: 14px; line-height: 1.4; }
+.musical-gallery-instagram-note { font-size: 11px; line-height: 1.5; color: rgb(255 255 255 / 80%); }
+.musical-gallery-instagram-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 0 16px; }
