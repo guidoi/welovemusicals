@@ -17,7 +17,6 @@ import originalFixture from "./__fixtures__/dracula-tour-source-2026-11-22.json"
 const TODAY = "2026-12-21";
 const CAST = ["Thomas Borchert", "Jan Ammann", "Filippo Strocchi"];
 const CAST_NEWS_SLUG = "dracula-star-cast-borchert-ammann-strocchi-2027-2028";
-const PENDING_LABEL = "21.04.2027 – 23.04.2027 · aktuell nicht bestätigt";
 const dracula = musicals.find(({ id }) => id === "dracula")!;
 const byDateAndCity = (first: { startDate: string; city: string }, second: { startDate: string; city: string }) =>
   first.startDate.localeCompare(second.startDate) || first.city.localeCompare(second.city, "de");
@@ -56,20 +55,19 @@ describe("Dracula – autorisierte Cast- und Touraktualisierung vom 21.12.2026",
     expect(confirmed).toHaveLength(20);
     expect([...confirmed].sort(byDateAndCity))
       .toEqual([...tourFixture.confirmedTourDates].sort(byDateAndCity));
-    expect(dracula.tourDates).toHaveLength(21);
+    expect(dracula.tourDates).toHaveLength(20);
+    expect(new Set(dracula.tourDates!.map(({ city }) => city)).size).toBe(18);
   });
 
-  it("erhält Innsbrucks Aprilbestand inklusive Original-Link und zeigt seine fehlende Bestätigung auch im Stadtprogramm", () => {
-    const originalApril = originalFixture.baseline.dracula.tourDates.find(({ city }) => city === "Innsbruck")!;
-    expect(dracula.tourDates!.filter(({ confirmationPending }) => confirmationPending)).toEqual([{
-      ...originalApril,
-      confirmationPending: true,
-      displayLabel: PENDING_LABEL,
-    }]);
-    expect(getCityCardProgram(dracula, "Innsbruck", TODAY)).toEqual([
-      { venue: originalApril.venue, startDate: "2027-04-21", endDate: "2027-04-23", label: PENDING_LABEL },
-      { venue: originalApril.venue, startDate: "2027-12-10", endDate: "2027-12-11", label: "10.12.2027 – 11.12.2027" },
+  it("entfernt nur Innsbrucks unbestätigten Aprilblock und zeigt genau das unveränderte Dezembergastspiel im Stadtprogramm", () => {
+    const confirmedDecember = tourFixture.confirmedTourDates.find(({ city }) => city === "Innsbruck")!;
+    expect(dracula.tourDates!.filter(({ confirmationPending }) => confirmationPending)).toEqual([]);
+    expect(dracula.tourDates!.filter(({ city }) => city === "Innsbruck")).toEqual([confirmedDecember]);
+    const program = getCityCardProgram(dracula, "Innsbruck", TODAY);
+    expect(program).toEqual([
+      { venue: confirmedDecember.venue, startDate: "2027-12-10", endDate: "2027-12-11", label: "10.12.2027 – 11.12.2027" },
     ]);
+    expect(JSON.stringify(program)).not.toMatch(/2027-04|21\.04\.2027|23\.04\.2027|aktuell nicht bestätigt/);
   });
 
   it("liefert genau die 20 bestätigten Gastspiele als MusicEvent und ItemList, ohne April-Innsbruck oder Einzelcast", () => {
@@ -121,9 +119,7 @@ describe("Dracula – autorisierte Cast- und Touraktualisierung vom 21.12.2026",
 
   it("ordnet keinen Tourblock einem einzelnen Darsteller zu", () => {
     for (const stop of dracula.tourDates!) {
-      expect(Object.keys(stop).sort()).toEqual((stop.confirmationPending
-        ? ["city", "venue", "startDate", "endDate", "eventimUrl", "confirmationPending", "displayLabel"]
-        : ["city", "venue", "startDate", "endDate", "eventimUrl"]).sort());
+      expect(Object.keys(stop).sort()).toEqual(["city", "venue", "startDate", "endDate", "eventimUrl"].sort());
       for (const name of CAST) expect(JSON.stringify(stop)).not.toContain(name);
     }
   });

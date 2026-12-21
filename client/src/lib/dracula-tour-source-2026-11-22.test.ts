@@ -8,6 +8,7 @@ import {
   getActiveMusicalsByCity,
   getMusicalsByCity,
   musicals,
+  type MusicalTourDate,
 } from "./data";
 import fixture from "./__fixtures__/dracula-tour-source-2026-11-22.json";
 
@@ -21,19 +22,18 @@ const stopKey = ({ city, startDate, endDate }: {
   city: string; startDate: string; endDate?: string;
 }) => `${city}|${startDate}|${endDate ?? ""}`;
 const originalKeys = new Set(original.tourDates.map(stopKey));
-// Freigabe 21.12.2026: ausschließlich Köln um einen Tag korrigieren und den
-// geschützten Innsbruck-Aprilbestand als unbestätigt kennzeichnen. Für den
-// historischen Vergleich nur diese beiden Änderungen gezielt zurücknehmen;
-// die echten neuen Werte werden unten und im Cast-/Tourtest separat geprüft.
-const historicalTourDates = () => dracula().tourDates!.map((stop) => {
+const removedOriginalApril = original.tourDates.find(({ city, startDate, endDate }) =>
+  city === "Innsbruck" && startDate === "2027-04-21" && endDate === "2027-04-23",
+)!;
+// Freigabe 21.12.2026: Kölns Start korrigieren und den unbestätigten Aprilblock
+// in Innsbruck entfernen. Ausschließlich für den historischen Vergleich den
+// statischen Originalblock an seiner früheren Position direkt vor Köln einfügen
+// und Köln zurückdatieren. Die echte 20er-Liste wird separat exakt geprüft.
+const historicalTourDates = (): MusicalTourDate[] => dracula().tourDates!.flatMap((stop) => {
   if (stop.city === "Köln" && stop.startDate === "2027-10-29" && stop.endDate === "2027-10-31") {
-    return { ...stop, startDate: "2027-10-28" };
+    return [removedOriginalApril, { ...stop, startDate: "2027-10-28" }];
   }
-  if (stop.city === "Innsbruck" && stop.startDate === "2027-04-21" && stop.endDate === "2027-04-23") {
-    const { confirmationPending: _pending, displayLabel: _label, ...unchanged } = stop;
-    return unchanged;
-  }
-  return stop;
+  return [stop];
 });
 const additions = () => historicalTourDates().filter((stop) => !originalKeys.has(stopKey(stop)));
 const projectStop = ({ city, venue, startDate, endDate }: {
@@ -87,7 +87,7 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     expect(new Set(fixture.source.rows.map(({ sourcePage }) => sourcePage))).toEqual(new Set([1, 2]));
   });
 
-  it("behält die neun aktuellen Originalblöcke mit allen Feldern, URLs und relativer Reihenfolge; entfernt genau vier alte Blöcke", () => {
+  it("schützt historisch die neun aktuellen Originalblöcke mit allen Feldern, URLs und relativer Reihenfolge; entfernt genau vier alte Blöcke", () => {
     expect(original.tourDates).toHaveLength(13);
     expect(retainedOriginalStops).toHaveLength(9);
     const retained = historicalTourDates().filter((stop) => originalKeys.has(stopKey(stop)));
@@ -106,13 +106,13 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     }
   });
 
-  it("behält exakt 12 ergänzte Gastspiele und nach Altterminbereinigung 21 eindeutige Blöcke in 18 Städten", () => {
+  it("behält exakt 12 ergänzte Gastspiele und nach gezielter April-Entfernung 20 eindeutige Blöcke in 18 Städten", () => {
     expect(fixture.additions).toHaveLength(12);
     expect(additions()).toHaveLength(12);
     expect(additions().map(projectStop).sort(byStop))
       .toEqual(fixture.additions.map(projectStop).sort(byStop));
-    expect(dracula().tourDates).toHaveLength(21);
-    expect(new Set(dracula().tourDates!.map(stopKey)).size).toBe(21);
+    expect(dracula().tourDates).toHaveLength(20);
+    expect(new Set(dracula().tourDates!.map(stopKey)).size).toBe(20);
     expect(new Set(dracula().tourDates!.map(({ city }) => city)).size).toBe(18);
     expect(new Set(dracula().tourDates!.map(({ city }) => city)))
       .toEqual(new Set(fixture.source.rows.map(({ city }) => city)));
@@ -120,7 +120,7 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     expect(additions().filter(({ city }) => !original.cities.includes(city))).toHaveLength(5);
   });
 
-  it("bewahrt die vollständige bisherige Blockreihenfolge trotz der zwei gezielten Terminänderungen", () => {
+  it("bewahrt historisch die vollständige bisherige Blockreihenfolge trotz Köln-Korrektur und April-Entfernung", () => {
     expect(historicalTourDates().map(projectStop)).toEqual([
       ...retainedOriginalStops.map(projectStop),
       ...fixture.additions.map(projectStop),
@@ -188,14 +188,22 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
         .map((stop) => ({ ...stop, startDate: "2027-10-29" })));
   });
 
-  it("löscht Innsbruck am 21.–23. April 2027 nicht und markiert nur diesen Bestandsblock als unbestätigt", () => {
-    const retainedInnsbruck = original.tourDates.find(({ city }) => city === "Innsbruck")!;
-    expect(dracula().tourDates!.filter(({ confirmationPending }) => confirmationPending)).toEqual([{
-      ...retainedInnsbruck,
-      confirmationPending: true,
-      displayLabel: "21.04.2027 – 23.04.2027 · aktuell nicht bestätigt",
+  it("entfernt exakt Innsbruck am 21.–23. April 2027, erhält Dezember vollständig und lässt keine unbestätigten Blöcke zurück", () => {
+    expect(removedOriginalApril).toBeDefined();
+    expect(dracula().tourDates!.some((stop) => stopKey(stop) === stopKey(removedOriginalApril))).toBe(false);
+    expect(dracula().tourDates!.filter(({ confirmationPending }) => confirmationPending)).toEqual([]);
+    expect(dracula().tourDates!.filter(({ city }) => city === "Innsbruck")).toEqual([{
+      city: removedOriginalApril.city,
+      venue: removedOriginalApril.venue,
+      startDate: "2027-12-10",
+      endDate: "2027-12-11",
+      eventimUrl: removedOriginalApril.eventimUrl,
     }]);
-    expect(dracula().tourDates!.filter(({ city }) => city === "Innsbruck")).toHaveLength(2);
+    expect(dracula().tourDates!.map(projectStop)).toEqual([
+      ...retainedOriginalStops.filter((stop) => stopKey(stop) !== stopKey(removedOriginalApril))
+        .map((stop) => projectStop(stop.city === "Köln" ? { ...stop, startDate: "2027-10-29" } : stop)),
+      ...fixture.additions.map(projectStop),
+    ]);
   });
 
   it("schützt alle übrigen Dracula-Felder inklusive Preis, Awin-Hauptpfaden, Fotos, SEO, übrigen Texten, Kategorien und Trailer", () => {
