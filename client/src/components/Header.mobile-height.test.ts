@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import approvedEditorialChanges from "../lib/__fixtures__/approved-header-byteguard-fragments-2026-12-21.json";
 
 // Vorherige Version: 7c7a141. Nur die freigegebene mobile +16px-Geometrie wird normalisiert.
 // Alle Funktionen, Partnerpfade, Farben, Fotoquellen und Desktopklassen bleiben bytegeschützt.
@@ -151,6 +152,16 @@ const cases: [string, [string, string][], string][] = [
 describe("Mobile Navigation: zusätzliche Luft ohne sonstige Layout- oder Funktionsänderung", () => {
   it.each(cases)("bewahrt alle übrigen Bytes von %s", (path, replacements, baselineHash) => {
     let source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+    // Nutzer 21.12.2026: nur die exakten freigegebenen Editorial-/Instagramfragmente
+    // aus HEAD 0145fcb vs. intended.index zurücknehmen. Keine aktuellen Datenimporte,
+    // Regex-Ausnahmen oder Änderungen an alten Hashes bzw. anderen Seiten.
+    if (path === "pages/NewsArticle.tsx" || path === "pages/Datenschutz.tsx") {
+      for (const { current, previous, atEnd } of approvedEditorialChanges.files[path].fragments) {
+        expect(source.split(current)).toHaveLength(2);
+        if (atEnd) expect(source.endsWith(current)).toBe(true);
+        source = source.replace(current, () => previous);
+      }
+    }
     for (const [current, previous] of replacements) {
       expect(source).toContain(current);
       source = source.replaceAll(current, previous);

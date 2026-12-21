@@ -39,6 +39,7 @@ import AschenbroedelHeroCities from "@/components/AschenbroedelHeroCities";
 import MusicalQuotes from "@/components/MusicalQuotes";
 import MusicalGallery from "@/components/MusicalGallery";
 import NewsTeaserSection from "@/components/NewsTeaserSection";
+import MusicalInstagramSection from "@/components/MusicalInstagramSection";
 import { getNewsForMusical } from "@/lib/news";
 import MusicalShowFacts from "@/components/MusicalShowFacts";
 import TourDates from "@/components/TourDates";
@@ -800,6 +801,8 @@ export default function MusicalDetail() {
       )}
 
       {/* Related Musicals – available on every active musical detail page. */}
+      <MusicalInstagramSection musicalId={musical.id} />
+
       {related.length > 0 && (
         <section className="py-12 md:py-16 bg-card/50">
           <div className="container">

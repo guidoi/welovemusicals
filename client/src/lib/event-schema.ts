@@ -137,7 +137,7 @@ export function getMusicalEventSchemas(
   const today = options.today ?? new Date().toISOString().slice(0, 10);
 
   return (musical.tourDates ?? [])
-    .filter((date) => isCurrentOrFutureEvent(date, today))
+    .filter((date) => !date.confirmationPending && isCurrentOrFutureEvent(date, today))
     .map((date) => getMusicalEventSchema(musical, date, options));
 }
 

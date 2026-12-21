@@ -14,6 +14,7 @@
  * - sourceName: nur als Text, Quellen werden bewusst NICHT verlinkt (Nutzervorgabe)
  */
 import { getActiveMusicals, musicals, type Musical } from "./data";
+import { DRACULA_CAST_INSTAGRAM } from "./musical-instagram";
 
 export interface NewsArticle {
   slug: string;
@@ -26,10 +27,36 @@ export interface NewsArticle {
   cities: string[];
   image: string;
   imageAlt: string;
+  imageCredit?: string;
+  imagePosition?: string;
+  instagram?: { url: string; title: string; account?: string };
   sourceName?: string;
 }
 
 export const NEWS_ARTICLES: NewsArticle[] = [
+  {
+    slug: "dracula-star-cast-borchert-ammann-strocchi-2027-2028",
+    title: "DRACULA: Drei Musical-Stars für die Tour 2027/2028",
+    teaser: "Thomas Borchert, Jan Ammann und Filippo Strocchi werden zum Fürsten der Finsternis: Die drei Musical-Stars übernehmen abwechselnd die Titelrolle auf der DRACULA-Tour 2027/2028.",
+    body: [
+      "Eine Liebe, die den Tod überdauert – und drei Stimmen, die ihr eine ganz eigene Farbe geben: Für die Tour 2027/2028 von DRACULA – Das Musical stehen Thomas Borchert, Jan Ammann und Filippo Strocchi als Titelbesetzung fest. Sie verkörpern den Grafen abwechselnd an ausgewählten Terminen in Deutschland und Österreich.",
+      "Thomas Borchert ist mit der Rolle längst vertraut. Der Musicaldarsteller stand bereits mehrfach als Dracula auf der Bühne und ist unter anderem aus Jekyll & Hyde, Elisabeth, Rebecca und als Graf von Krolock bekannt. Auch mit Komponist Frank Wildhorn verbindet ihn eine besondere Geschichte: Wildhorn schrieb die Titelrolle in Der Graf von Monte Christo für ihn.",
+      "Auch Jan Ammann kehrt als Dracula zurück. Ob als Ludwig II., als Graf von Krolock oder in Rebecca und Doktor Schiwago: Mit seinen großen Musicalrollen hat er sich ein treues Publikum erspielt. Nun gibt er dem unsterblichen Grafen erneut seine Stimme.",
+      "Filippo Strocchi bringt internationale Bühnenerfahrung mit. Der gebürtige Italiener wurde an der Bernstein School of Musical Theater in Bologna ausgebildet und war unter anderem als Jean Valjean und Javert in Les Misérables, als Graf von Krolock und als Riff Raff in The Rocky Horror Show zu erleben.",
+      "Unter der Regie von Alex Balga trifft Frank Wildhorns Musik auf eine 8-köpfige Live-Band, ein viktorianisches Bühnenbild und die düster-romantische Welt von Bram Stokers Roman. Zwischen leidenschaftlichen Balladen und kraftvollen Rocksongs erzählt die Show von Sehnsucht, Verführung und einer Liebe jenseits aller Grenzen.",
+      "Die angekündigte Tour führt vom 10. September 2027 im Berliner BlueMax Theater bis zum 9. Februar 2028 in der Sporthalle Hamburg. Bestätigt sind 20 Gastspielblöcke in 18 Städten, darunter München, Köln, Wien, Frankfurt, Innsbruck und Graz. Duisburg und Wien werden jeweils zweimal besucht – mit getrennten Gastspielen statt einer durchgehenden Spielzeit.",
+      "Wichtig für deine Planung: Die drei Stars stehen nicht gemeinsam als Dracula auf der Bühne. Wer die Titelrolle übernimmt, hängt von der gewählten Vorstellung ab; Besetzungsänderungen bleiben vorbehalten. Prüfe die konkrete Besetzung vor deiner Buchung. Weitere Ensemblemitglieder sollen später bekanntgegeben werden. Alle Spielorte, Termine und Ticketmöglichkeiten findest du auf unserer Dracula-Seite.",
+    ],
+    publishedAt: "2026-12-21",
+    musicalIds: ["dracula"],
+    cities: ["Berlin", "München", "Köln", "Wien", "Hamburg", "Innsbruck", "Graz"],
+    image: "/images/news/dracula-szene-nico-moser.webp",
+    imageAlt: "DRACULA – Das Musical: düster-romantische Bühnenszene mit zwei Darstellern",
+    imageCredit: "Szenenfoto der Produktion · Foto: Nico Moser für ShowSlot",
+    imagePosition: "center 38%",
+    instagram: DRACULA_CAST_INSTAGRAM,
+    sourceName: "ShowSlot · Pressemitteilung zur Star-Cast-Ankündigung",
+  },
   {
     slug: "zurueck-in-die-zukunft-musical-stuttgart-2027",
     title: "ZURÜCK IN DIE ZUKUNFT kommt 2027 nach Stuttgart",
@@ -180,7 +207,7 @@ export function getNewsArticleSchema(article: NewsArticle) {
     "@id": `${seo.canonicalUrl}#article`,
     headline: article.title,
     description: article.teaser,
-    image: [article.image],
+    image: [new URL(article.image, NEWS_BASE_URL).href],
     datePublished: article.publishedAt,
     dateModified: article.updatedAt ?? article.publishedAt,
     inLanguage: "de-DE",

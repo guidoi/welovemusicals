@@ -1,0 +1,24 @@
+.news-editorial-figure {
+  margin-block: 2rem;
+}
+
+.news-editorial-image {
+  display: block;
+  width: 100%;
+  height: clamp(14rem, 68vw, 24rem);
+  max-height: 55svh;
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+.news-editorial-credit {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .news-editorial-image {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+  }
+}

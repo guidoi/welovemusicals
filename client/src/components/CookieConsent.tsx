@@ -26,7 +26,7 @@ const categories: Array<{
   {
     key: "externalMedia",
     title: "Externe Medien & Schriftarten",
-    description: "Lädt YouTube-Videos und externe Schriftarten erst nach deiner Zustimmung.",
+    description: "Erlaubt YouTube-Videos, Instagram-Beiträge und externe Schriftarten. Videos und Beiträge lädst du anschließend mit einem weiteren Klick.",
   },
 ];
 

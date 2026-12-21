@@ -1,0 +1,193 @@
+.instagram-embed {
+  --instagram-gold: #e6c675;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+  margin: 0 auto;
+  color: #fff8e8;
+  font-family: inherit;
+}
+
+.instagram-embed .instagram-embed__caption {
+  margin: 0 0 18px;
+}
+
+.instagram-embed .instagram-embed__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--instagram-gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.instagram-embed .instagram-embed__title {
+  margin: 9px 0 4px;
+  color: #fff8e8;
+  font-size: clamp(21px, 4vw, 27px);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.instagram-embed .instagram-embed__account {
+  margin: 0;
+  color: var(--instagram-gold);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.instagram-embed .instagram-embed__preview {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  min-height: 380px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid rgb(230 198 117 / 26%);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 75% 10%, #34200e 0%, #160e08 42%, #090706 80%);
+}
+
+.instagram-embed .instagram-embed__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.instagram-embed .instagram-embed__preview--image::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, rgb(9 7 6 / 5%) 5%, rgb(9 7 6 / 60%) 43%, #090706 92%);
+  pointer-events: none;
+}
+
+.instagram-embed .instagram-embed__prompt {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(22px, 5vw, 36px);
+}
+
+.instagram-embed .instagram-embed__symbol {
+  display: inline-flex;
+  margin-bottom: 20px;
+  color: var(--instagram-gold);
+}
+
+.instagram-embed .instagram-embed__prompt-title {
+  margin: 0 0 10px;
+  color: #fff8e8;
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.instagram-embed .instagram-embed__hint {
+  margin: 0 0 22px;
+  color: #f1e4ce;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.instagram-embed .instagram-embed__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 9px;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1px solid var(--instagram-gold);
+  border-radius: 999px;
+  background: var(--instagram-gold);
+  color: #160f07;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+}
+
+.instagram-embed .instagram-embed__button svg,
+.instagram-embed .instagram-embed__external svg {
+  flex-shrink: 0;
+}
+
+.instagram-embed .instagram-embed__button:hover {
+  background: #f6dba0;
+}
+
+.instagram-embed .instagram-embed__button:focus-visible,
+.instagram-embed .instagram-embed__details a:focus-visible {
+  outline: 3px solid #fff8e8;
+  outline-offset: 5px;
+}
+
+.instagram-embed .instagram-embed__frame-wrap {
+  overflow: hidden;
+  border: 1px solid rgb(230 198 117 / 26%);
+  border-radius: 16px;
+  background: #090706;
+}
+
+.instagram-embed .instagram-embed__frame {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: 720px;
+  border: 0;
+}
+
+.instagram-embed .instagram-embed__details {
+  padding: 16px 2px 0;
+}
+
+.instagram-embed .instagram-embed__privacy {
+  margin: 0;
+  color: #e5d7be;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.instagram-embed .instagram-embed__details a {
+  color: var(--instagram-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.instagram-embed .instagram-embed__details a:hover {
+  color: #fff0c7;
+}
+
+.instagram-embed .instagram-embed__external {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 360px) {
+  .instagram-embed .instagram-embed__prompt {
+    padding: 20px 16px;
+  }
+
+  .instagram-embed .instagram-embed__button {
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}

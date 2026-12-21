@@ -21,7 +21,21 @@ const stopKey = ({ city, startDate, endDate }: {
   city: string; startDate: string; endDate?: string;
 }) => `${city}|${startDate}|${endDate ?? ""}`;
 const originalKeys = new Set(original.tourDates.map(stopKey));
-const additions = () => dracula().tourDates!.filter((stop) => !originalKeys.has(stopKey(stop)));
+// Freigabe 21.12.2026: ausschließlich Köln um einen Tag korrigieren und den
+// geschützten Innsbruck-Aprilbestand als unbestätigt kennzeichnen. Für den
+// historischen Vergleich nur diese beiden Änderungen gezielt zurücknehmen;
+// die echten neuen Werte werden unten und im Cast-/Tourtest separat geprüft.
+const historicalTourDates = () => dracula().tourDates!.map((stop) => {
+  if (stop.city === "Köln" && stop.startDate === "2027-10-29" && stop.endDate === "2027-10-31") {
+    return { ...stop, startDate: "2027-10-28" };
+  }
+  if (stop.city === "Innsbruck" && stop.startDate === "2027-04-21" && stop.endDate === "2027-04-23") {
+    const { confirmationPending: _pending, displayLabel: _label, ...unchanged } = stop;
+    return unchanged;
+  }
+  return stop;
+});
+const additions = () => historicalTourDates().filter((stop) => !originalKeys.has(stopKey(stop)));
 const projectStop = ({ city, venue, startDate, endDate }: {
   city: string; venue: string; startDate: string; endDate?: string;
 }) => ({ city, venue, startDate, endDate });
@@ -76,10 +90,10 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
   it("behält die neun aktuellen Originalblöcke mit allen Feldern, URLs und relativer Reihenfolge; entfernt genau vier alte Blöcke", () => {
     expect(original.tourDates).toHaveLength(13);
     expect(retainedOriginalStops).toHaveLength(9);
-    const retained = dracula().tourDates!.filter((stop) => originalKeys.has(stopKey(stop)));
+    const retained = historicalTourDates().filter((stop) => originalKeys.has(stopKey(stop)));
     expect(retained).toEqual(retainedOriginalStops);
     for (const oldStop of retainedOriginalStops) {
-      expect(dracula().tourDates!.filter((stop) => stopKey(stop) === stopKey(oldStop)))
+      expect(historicalTourDates().filter((stop) => stopKey(stop) === stopKey(oldStop)))
         .toEqual([oldStop]);
     }
     const expired = original.tourDates.filter(({ endDate }) => endDate < AS_OF);
@@ -106,6 +120,13 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     expect(additions().filter(({ city }) => !original.cities.includes(city))).toHaveLength(5);
   });
 
+  it("bewahrt die vollständige bisherige Blockreihenfolge trotz der zwei gezielten Terminänderungen", () => {
+    expect(historicalTourDates().map(projectStop)).toEqual([
+      ...retainedOriginalStops.map(projectStop),
+      ...fixture.additions.map(projectStop),
+    ]);
+  });
+
   it("erweitert nur cities um die fünf neuen Städte und erhält den bisherigen Stadtbestand", () => {
     expect(dracula().cities).toHaveLength(18);
     expect(new Set(dracula().cities).size).toBe(18);
@@ -119,6 +140,13 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     const cityStops = dracula().tourDates!.filter(({ city }) => city === row.city);
     const exception = fixture.coverageExceptions.find(({ city }) => city === row.city);
     if (exception) {
+      // Die alte Quellfixture bleibt unverändert; Köln ist seit 21.12.2026
+      // ausdrücklich auf den aktuell bestätigten Start 29.10. korrigiert.
+      if (row.city === "Köln") {
+        expect(cityStops.map(({ startDate, endDate }) => ({ startDate, endDate })))
+          .toEqual([{ startDate: "2027-10-29", endDate: "2027-10-31" }]);
+        return;
+      }
       expect(cityStops.map(({ startDate, endDate }) => ({ startDate, endDate })))
         .toEqual(exception.ranges);
       if (exception.kind === "split") {
@@ -154,18 +182,34 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
       .toBe(false);
   });
 
-  it("behält Köln exakt vom 28. bis 31. Oktober 2027 ohne Quell-Doppelblock oder Verkürzung", () => {
+  it("korrigiert nur Kölns Start auf den 29. Oktober 2027 und erhält Spielstätte, Ende und Ticketlink", () => {
     expect(dracula().tourDates!.filter(({ city }) => city === "Köln"))
-      .toEqual(original.tourDates.filter(({ city }) => city === "Köln"));
-    expect(dracula().tourDates!.find(({ city }) => city === "Köln")?.startDate).toBe("2027-10-28");
+      .toEqual(original.tourDates.filter(({ city }) => city === "Köln")
+        .map((stop) => ({ ...stop, startDate: "2027-10-29" })));
   });
 
-  it("schützt alle übrigen Dracula-Felder inklusive Preis, Awin-Hauptpfaden, Fotos, SEO, Texten, Kategorien und Trailer", () => {
+  it("löscht Innsbruck am 21.–23. April 2027 nicht und markiert nur diesen Bestandsblock als unbestätigt", () => {
+    const retainedInnsbruck = original.tourDates.find(({ city }) => city === "Innsbruck")!;
+    expect(dracula().tourDates!.filter(({ confirmationPending }) => confirmationPending)).toEqual([{
+      ...retainedInnsbruck,
+      confirmationPending: true,
+      displayLabel: "21.04.2027 – 23.04.2027 · aktuell nicht bestätigt",
+    }]);
+    expect(dracula().tourDates!.filter(({ city }) => city === "Innsbruck")).toHaveLength(2);
+  });
+
+  it("schützt alle übrigen Dracula-Felder inklusive Preis, Awin-Hauptpfaden, Fotos, SEO, übrigen Texten, Kategorien und Trailer", () => {
     // Nutzerfreigabe 28.11.2026 02:16: nur Startseiten-Artwork ergänzt, alle übrigen Felder unverändert.
     const { homepageArtworkImage, homepageArtworkObjectPosition, ...currentProtected } = protectedFields(dracula()) as Record<string, unknown>;
     expect(homepageArtworkImage).toBe("https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/HCsqYSJSQxfUCgbR.webp");
     expect(homepageArtworkObjectPosition).toBe("right center");
-    expect(currentProtected).toEqual(protectedFields(original));
+    // Freigabe 21.12.2026: genau description/detailDescription informieren über
+    // Borchert/Ammann/Strocchi (separat geprüft); keine weiteren Felder freigeben.
+    expect({
+      ...currentProtected,
+      description: original.description,
+      detailDescription: original.detailDescription,
+    }).toEqual(protectedFields(original));
     expect(dracula().priceFrom).toBe("40,40");
   });
 

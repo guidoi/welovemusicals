@@ -1,0 +1,152 @@
+{
+  "asOf": "2026-12-21",
+  "sources": {
+    "showslotTickets": "https://showslot.com/de/musicals-shows/dracula/tickets/",
+    "showslotApiPages": [
+      "https://showslot.com/api/musical-events/?musicalUuids=f496c3ca-cfa6-4c0e-a894-6c90b925d88e&locale=de&stadt=&show=&seite=1&v=0981e36b1ee7",
+      "https://showslot.com/api/musical-events/?musicalUuids=f496c3ca-cfa6-4c0e-a894-6c90b925d88e&locale=de&stadt=&show=&seite=2&v=0981e36b1ee7"
+    ]
+  },
+  "confirmedTourDates": [
+    {
+      "city": "Berlin",
+      "venue": "BlueMax Theater",
+      "startDate": "2027-09-10",
+      "endDate": "2027-10-03",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-berlin-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DBerlin"
+    },
+    {
+      "city": "München",
+      "venue": "Deutsches Theater",
+      "startDate": "2027-10-05",
+      "endDate": "2027-10-24",
+      "eventimUrl": "https://www.deutsches-theater.de/dracula/"
+    },
+    {
+      "city": "Köln",
+      "venue": "Motorworld",
+      "startDate": "2027-10-29",
+      "endDate": "2027-10-31",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-koeln-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DK%C3%B6ln"
+    },
+    {
+      "city": "Halle (Saale)",
+      "venue": "Händel Halle",
+      "startDate": "2027-11-02",
+      "endDate": "2027-11-03",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-halle-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dhalle+saale"
+    },
+    {
+      "city": "Nürnberg",
+      "venue": "Meistersingerhalle",
+      "startDate": "2027-11-06",
+      "endDate": "2027-11-07",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-nuernberg-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DN%C3%BCrnberg"
+    },
+    {
+      "city": "Bremen",
+      "venue": "Metropol Theater",
+      "startDate": "2027-11-11",
+      "endDate": "2027-11-14",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-bremen-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DBremen"
+    },
+    {
+      "city": "Duisburg",
+      "venue": "Theater am Marientor",
+      "startDate": "2027-11-18",
+      "endDate": "2027-11-21",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-duisburg-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DDuisburg"
+    },
+    {
+      "city": "Wien",
+      "venue": "MuseumsQuartier Halle E",
+      "startDate": "2027-11-23",
+      "endDate": "2027-11-28",
+      "eventimUrl": "https://www.oeticket.com/artist/dracula-das-musical/?affiliate=P96&cityname=Wien&utm_medium=dp"
+    },
+    {
+      "city": "Frankfurt",
+      "venue": "myticket Jahrhunderthalle",
+      "startDate": "2027-12-03",
+      "endDate": "2027-12-05",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-frankfurt-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dfrankfurt"
+    },
+    {
+      "city": "Innsbruck",
+      "venue": "Congress Innsbruck (Dogana)",
+      "startDate": "2027-12-10",
+      "endDate": "2027-12-11",
+      "eventimUrl": "https://www.oeticket.com/artist/dracula-das-musical/?affiliate=P96&cityname=Innsbruck&utm_medium=dp"
+    },
+    {
+      "city": "Leipzig",
+      "venue": "QUARTERBACK Immobilien ARENA",
+      "startDate": "2027-12-14",
+      "endDate": "2027-12-15",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-leipzig-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dleipzig"
+    },
+    {
+      "city": "Stuttgart",
+      "venue": "Liederhalle (Hegel-Saal)",
+      "startDate": "2027-12-22",
+      "endDate": "2027-12-25",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-stuttgart-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DStuttgart"
+    },
+    {
+      "city": "Kiel",
+      "venue": "MERKUR Ostseehalle",
+      "startDate": "2028-01-01",
+      "endDate": "2028-01-02",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-kiel-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dkiel"
+    },
+    {
+      "city": "Braunschweig",
+      "venue": "Volkswagen Halle",
+      "startDate": "2028-01-05",
+      "endDate": "2028-01-06",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-braunschweig-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dbraunschweig"
+    },
+    {
+      "city": "Freiburg",
+      "venue": "SICK-ARENA, Messe Freiburg",
+      "startDate": "2028-01-08",
+      "endDate": "2028-01-09",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-freiburg-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dfreiburg%2Bim%2Bbreisgau"
+    },
+    {
+      "city": "Duisburg",
+      "venue": "Theater am Marientor",
+      "startDate": "2028-01-14",
+      "endDate": "2028-01-16",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-duisburg-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DDuisburg"
+    },
+    {
+      "city": "Bochum",
+      "venue": "RuhrCongress",
+      "startDate": "2028-01-18",
+      "endDate": "2028-01-19",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-bochum-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DBochum"
+    },
+    {
+      "city": "Graz",
+      "venue": "Helmut List Halle",
+      "startDate": "2028-01-21",
+      "endDate": "2028-01-22",
+      "eventimUrl": "https://www.oeticket.com/artist/dracula-das-musical/?affiliate=P96&cityname=Graz&utm_medium=dp"
+    },
+    {
+      "city": "Wien",
+      "venue": "MuseumsQuartier Halle E",
+      "startDate": "2028-01-27",
+      "endDate": "2028-01-30",
+      "eventimUrl": "https://www.oeticket.com/artist/dracula-das-musical/?affiliate=P96&cityname=Wien&utm_medium=dp"
+    },
+    {
+      "city": "Hamburg",
+      "venue": "Sporthalle Hamburg",
+      "startDate": "2028-02-08",
+      "endDate": "2028-02-09",
+      "eventimUrl": "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-hamburg-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dhamburg"
+    }
+  ]
+}

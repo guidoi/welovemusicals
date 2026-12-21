@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getActiveMusicals, musicals } from "./data";
 import {
@@ -29,7 +29,12 @@ describe("News-Datenbestand", () => {
       expect(article.publishedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(article.title.length).toBeGreaterThan(5);
       expect(article.body.length).toBeGreaterThan(0);
-      expect(article.image).toMatch(/^https:\/\//);
+      if (article.image.startsWith("/images/news/")) {
+        expect(article.image).toMatch(/^\/images\/news\/[a-z0-9-]+\.webp$/);
+        expect(existsSync(`client/public${article.image}`)).toBe(true);
+      } else {
+        expect(article.image).toMatch(/^https:\/\//);
+      }
       for (const id of article.musicalIds) expect(activeIds.has(id), `${article.slug}: ${id}`).toBe(true);
       expect(article.musicalIds).not.toContain("tarzan");
     }

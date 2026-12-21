@@ -180,6 +180,7 @@ function createNewsArticlePage(article: NewsArticle): SeoPage {
   const seo = getNewsArticleSeo(article);
   const title = withSeoTitleHeart(seo.title);
   const { description, canonicalUrl } = seo;
+  const image = new URL(article.image, BASE_URL).href;
   const breadcrumbs = [
     { "@type": "ListItem", position: 1, name: "We Love Musicals", item: BASE_URL },
     { "@type": "ListItem", position: 2, name: "News", item: `${BASE_URL}/news` },
@@ -196,16 +197,18 @@ function createNewsArticlePage(article: NewsArticle): SeoPage {
     path: getNewsUrl(article),
     title,
     description,
-    image: article.image,
+    image,
     imageAlt: article.imageAlt,
     canonicalUrl,
     schema: createPageSchema(
-      { title, description, image: article.image, imageAlt: article.imageAlt, canonicalUrl },
+      { title, description, image, imageAlt: article.imageAlt, canonicalUrl },
       breadcrumbs,
       getNewsArticleSchema(article),
     ),
     contentHtml: `<main><article><h1>${escapeHtml(article.title)}</h1>`
       + `<p>${escapeHtml(article.teaser)}</p>`
+      + `<figure><img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}">`
+      + (article.imageCredit ? `<figcaption>${escapeHtml(article.imageCredit)}</figcaption>` : "") + "</figure>"
       + article.body.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")
       + source + showLinks
       + `<p><a href="/news">Alle News</a></p></article></main>`,
@@ -275,7 +278,7 @@ function createMusicalContent(musical: Musical, heading: string, priceFrom?: str
       const duration = date.endDate && date.endDate !== date.startDate
         ? `${formatGermanDate(date.startDate)} bis ${formatGermanDate(date.endDate)}`
         : formatGermanDate(date.startDate);
-      return `<li><strong>${escapeHtml(date.city)}</strong> · ${escapeHtml(date.venue)} · ${escapeHtml(musical.id === "moulinrouge" && date.displayLabel ? date.displayLabel : duration)}</li>`;
+      return `<li><strong>${escapeHtml(date.city)}</strong> · ${escapeHtml(date.venue)} · ${escapeHtml((musical.id === "moulinrouge" || date.confirmationPending) && date.displayLabel ? date.displayLabel : duration)}</li>`;
     })
     .join("");
   const faqItems = getVisibleFaqItems(musical);
