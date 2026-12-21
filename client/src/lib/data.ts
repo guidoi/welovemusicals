@@ -192,6 +192,7 @@ export const AWIN_TEXT_LINKS = {
   schoeneUndDasBiest: { gid: "492097", merchantId: AWIN_MERCHANT_ID, linkId: "3737237" },
   dracula: { gid: "492097", merchantId: AWIN_MERCHANT_ID, linkId: "3889201" },
   burlesque: { gid: "492097", merchantId: AWIN_MERCHANT_ID, linkId: "3694861" },
+  titanic: { gid: "492097", merchantId: AWIN_MERCHANT_ID, linkId: "3910536" },
 } as const;
 
 // Von ATG bereitgestellt; erst verwenden, wenn Romeo & Julia mit bestätigten Terminen angelegt wird.
@@ -297,7 +298,60 @@ export const providers: Provider[] = [
 
 export const musicals: Musical[] = [
   {
+    id: "titanic",
+    slug: "titanic",
+    title: "TITANIC – DIE LETZTE NACHT",
+    subtitle: "Das Musical",
+    provider: "ShowSlot",
+    experienceCategory: "besondere-geschichten",
+    category: "tournee",
+    categories: ["tournee", "erwachsene"],
+    cities: ["Berlin", "Wien", "Frankfurt", "Köln", "Bremen", "Dresden", "Duisburg", "Hannover", "Bochum", "Hamburg", "Düsseldorf", "Nürnberg", "Kiel"],
+    headerCities: ["Berlin", "Hamburg", "Wien", "Köln"],
+    description: "New York nach dem Untergang der Titanic: Angehörige warten auf Antworten, Überlebende ringen mit ihren Erinnerungen. TITANIC – Die letzte Nacht erzählt eine neue Geschichte von Liebe, Schuld und der Suche nach Wahrheit. Die deutschsprachige Weltpremiere geht 2028 mit Musik von Marian Lux auf Tour durch Deutschland und Österreich.",
+    detailHeadline: "WAS BLEIBT, WENN EINE WELT UNTERGEHT?",
+    detailDescription: "Die Titanic ist gesunken – doch für die Menschen an Land beginnt das Warten erst. In New York kehren Überlebende zurück, während Angehörige nach ihren Liebsten suchen und die Frage nach der Verantwortung immer drängender wird. TITANIC – DIE LETZTE NACHT blickt auf die Tage nach der Katastrophe und führt in Rückblenden an Bord des Ozeanriesen.\n\n**Eine neue Perspektive auf die letzte Nacht**\n\nIm Mittelpunkt steht Anne, die auf ihren Verlobten Aaron wartet. Als Tom mit der CARPATHIA allein zurückkehrt und über das Geschehene schweigt, macht sie sich auf die Suche nach der Wahrheit. Ihre Spur führt von Pier 54 über die White Star Line bis zu den Anhörungen des amerikanischen Senats im New Yorker Waldorf Astoria.\n\n**Ein neuer Soundtrack für große Gefühle**\n\nMarian Lux komponiert die Musik, Dominik Hafner schreibt das Buch und Hans Rose die Liedtexte. Leonie Webb begleitet das Creative Development. Alle Songs und Dialoge werden auf Deutsch gespielt; ein aufwendiges Bühnenbild begleitet die Geschichte.\n\n**Weltpremiere und Tour 2028**\n\nDie Tour beginnt am 14. Januar 2028 im Berliner BlueMax Theater und führt bis Anfang Mai durch dreizehn Städte in Deutschland und Österreich. Die aufgeführten Zeiträume sind Gastspielblöcke mit ausgewählten Vorstellungen, keine tägliche Spielzusage.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/titanic-2026-12-22/titanic-keyvisual-landscape.webp",
+    homepageArtworkImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/titanic-2026-12-22/titanic-keyvisual-square.webp",
+    heroImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/titanic-2026-12-22/titanic-keyvisual-landscape.webp",
+    heroImageAlt: "TITANIC – Die letzte Nacht: offizielles Keyvisual mit Schiff vor dunkelblauem Sternenhimmel",
+    heroImageFit: "contain",
+    keyvisual: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/titanic-2026-12-22/titanic-keyvisual-landscape.webp",
+    keyvisualLandscape: true,
+    keyvisualLink: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-keyvisual"),
+    eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-ticket"),
+    awinHeroUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-hero"),
+    awinStickyUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-sticky"),
+    awinBoxUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-box"),
+    priceFrom: "39,99",
+    featured: false,
+    tags: ["Tournee", "Drama", "Weltpremiere"],
+    tourDates: [
+      { city: "Berlin", venue: "BlueMax Theater", startDate: "2028-01-14", endDate: "2028-02-06", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-berlin-dates"), priceFrom: "59,99" },
+      { city: "Wien", venue: "MuseumsQuartier Halle E", startDate: "2028-02-18", endDate: "2028-02-20", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-wien-dates"), priceFrom: "39,99" },
+      { city: "Frankfurt", venue: "myticket Jahrhunderthalle", startDate: "2028-02-25", endDate: "2028-02-27", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-frankfurt-dates"), priceFrom: "39,99" },
+      { city: "Köln", venue: "Motorworld", startDate: "2028-03-03", endDate: "2028-03-05", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-koeln-dates"), priceFrom: "59,99" },
+      { city: "Bremen", venue: "Metropol Theater", startDate: "2028-03-10", endDate: "2028-03-12", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-bremen-dates"), priceFrom: "49,99" },
+      { city: "Dresden", venue: "MESSE DRESDEN, HALLE 1", startDate: "2028-03-14", endDate: "2028-03-15", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-dresden-dates"), priceFrom: "39,99" },
+      { city: "Duisburg", venue: "Theater am Marientor", startDate: "2028-03-17", endDate: "2028-03-19", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-duisburg-dates"), priceFrom: "39,99" },
+      { city: "Hannover", venue: "Swiss Life Hall", startDate: "2028-03-26", endDate: "2028-03-27", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-hannover-dates"), priceFrom: "39,99" },
+      { city: "Bochum", venue: "RuhrCongress Bochum", startDate: "2028-04-04", endDate: "2028-04-05", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-bochum-dates"), priceFrom: "39,99" },
+      { city: "Hamburg", venue: "Sporthalle Hamburg", startDate: "2028-04-07", endDate: "2028-04-08", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-hamburg-dates"), priceFrom: "39,99" },
+      { city: "Düsseldorf", venue: "Capitol Theater", startDate: "2028-04-15", endDate: "2028-04-17", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-duesseldorf-dates"), priceFrom: "39,99" },
+      { city: "Nürnberg", venue: "Meistersingerhalle", startDate: "2028-04-21", endDate: "2028-04-23", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-nuernberg-dates"), priceFrom: "39,99" },
+      { city: "Kiel", venue: "MERKUR Ostseehalle", startDate: "2028-05-04", endDate: "2028-05-05", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-kiel-dates"), priceFrom: "39,99" },
+    ],
+    showFacts: [{"label": "Auf Tour", "value": "Januar bis Mai 2028 · Deutschland und Österreich"}, {"label": "Showdauer", "value": "Ca. 2 Stunden 30 Minuten inklusive einer Pause"}, {"label": "Sprache", "value": "Songs und Dialoge auf Deutsch"}, {"label": "Altersempfehlung", "value": "Ab 6 Jahren; kein Einlass unter 3 Jahren"}, {"label": "Musik", "value": "Marian Lux"}, {"label": "Buch und Liedtexte", "value": "Dominik Hafner · Hans Rose"}],
+    storyHeadline: "AUF DER SUCHE NACH DER WAHRHEIT",
+    storyText: "April 1912: Anne wartet in New York auf ihren Verlobten Aaron. Als die Nachricht vom Untergang der Titanic die Stadt erreicht, wird Hoffnung zur Ungewissheit. Tom kehrt mit der CARPATHIA allein zurück – und schweigt.\n\nAnne folgt den Spuren der Katastrophe von den wartenden Menschen an Pier 54 bis in die Anhörungen im Waldorf Astoria. Während sich die Stadt zwischen Trauer, Wut und Schuldzuweisungen verliert, sucht sie nach Aarons Schicksal und einem Weg zu Tom.",
+    uspItems: [{"icon": "Sparkles", "title": "Eine neue Weltpremiere", "text": "Eine eigene Musicalgeschichte über die Tage nach dem Untergang"}, {"icon": "Music", "title": "Musik von Marian Lux", "text": "Ein neuer Soundtrack mit deutschen Songs und Dialogen"}, {"icon": "Heart", "title": "Liebe und Verantwortung", "text": "Anne sucht zwischen Hoffnung, Schweigen und Schuld nach der Wahrheit"}, {"icon": "MapPin", "title": "Dreizehn Tourstädte", "text": "Von Berlin bis Kiel, mit einem Gastspiel in Wien"}],
+    faqItems: [{"question": "Wann und wo spielt TITANIC – Die letzte Nacht?", "answer": "Die Tour 2028 beginnt am 14. Januar im BlueMax Theater in Berlin und führt bis 5. Mai durch dreizehn Städte in Deutschland und Österreich. Alle bestätigten Gastspielblöcke stehen unter Spielorte & Termine; gespielt wird an ausgewählten Tagen, nicht täglich."}, {"question": "Wie lange dauert die Vorstellung?", "answer": "ShowSlot nennt ungefähr zweieinhalb Stunden einschließlich einer Pause."}, {"question": "In welcher Sprache wird gespielt?", "answer": "Alle Songs und Dialoge des Musicals sind auf Deutsch."}, {"question": "Ab welchem Alter wird das Musical empfohlen?", "answer": "Die Altersempfehlung liegt bei sechs Jahren. Kinder unter drei Jahren erhalten laut Veranstalter keinen Einlass."}, {"question": "Wer hat das Musical geschrieben?", "answer": "Die Musik stammt von Marian Lux, das Buch von Dominik Hafner und die Liedtexte von Hans Rose. Leonie Webb ist für das Creative Development genannt."}, {"question": "Was kosten die Tickets?", "answer": "Offiziell werden Tickets ab 39,99 Euro angeboten, in Bremen ab 49,99 Euro sowie in Berlin und Köln ab 59,99 Euro. Preise hängen von Spielort, Vorstellung und Kategorie ab; gegebenenfalls kommen Gebühren hinzu."}],
+    seoTitle: "Titanic – Die letzte Nacht: Musical-Tour 2028 | We Love Musicals",
+    seoDescription: "TITANIC – Die letzte Nacht: neues deutschsprachiges Musical mit Musik von Marian Lux. Tour 2028 in 13 Städten, Termine und Tickets ab 39,99 €.",
+  },
+  {
     id: "burlesque",
+    youtubeTrailerId: "N8YANNLQwAM",
     slug: "burlesque",
     title: "BURLESQUE",
     subtitle: "Das Musical",
@@ -973,6 +1027,7 @@ export const musicals: Musical[] = [
 
   {
     id: "dreihaselnuesse",
+    youtubeTrailerId: "wIj7Abaa4Bs",
     experienceCategory: "weihnachten",
     additionalExperienceCategories: ["familie-maerchen-magie"],
     slug: "drei-haselnuesse-fuer-aschenbroedel",
@@ -2660,7 +2715,7 @@ export function getMusicalBySlug(slug: string, catalog: Musical[] = musicals): M
 
 // Liste der aktiv freigeschalteten Musical-IDs/Slugs
 // Hier eintragen, wenn ein neues Musical live geht
-export const ACTIVE_MUSICAL_IDS = ["burlesque", "dracula", "moulinrouge", "phantom-der-oper", "der-kleine-lord", "fack-ju-goehte", "dreihaselnuesse", "rapunzel", "schoene-und-das-biest", "gloeckner-von-notre-dame", "starlight-express", "eiskoenigin", "koenig-der-loewen", "mj-musical", "ziz", "teufel-traegt-prada", "wir-sind-am-leben", "tanz-der-vampire", "salon-rosie", "und-julia", "tina-das-musical", "weihnachten-mit-bibi-tina"];
+export const ACTIVE_MUSICAL_IDS = ["titanic", "burlesque", "dracula", "moulinrouge", "phantom-der-oper", "der-kleine-lord", "fack-ju-goehte", "dreihaselnuesse", "rapunzel", "schoene-und-das-biest", "gloeckner-von-notre-dame", "starlight-express", "eiskoenigin", "koenig-der-loewen", "mj-musical", "ziz", "teufel-traegt-prada", "wir-sind-am-leben", "tanz-der-vampire", "salon-rosie", "und-julia", "tina-das-musical", "weihnachten-mit-bibi-tina"];
 
 export function getActiveMusicals(catalog: Musical[] = musicals): Musical[] {
   return catalog.filter((m) => ACTIVE_MUSICAL_IDS.includes(m.id) || ACTIVE_MUSICAL_IDS.includes(m.slug));

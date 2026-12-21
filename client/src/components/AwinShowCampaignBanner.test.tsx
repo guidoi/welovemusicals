@@ -19,6 +19,21 @@ function renderBanner(musicalId: string, format: "wide" | "square") {
 }
 
 describe("AwinShowCampaignBanner", () => {
+  it("uses the supplied Titanic native creatives and exact publisher identifiers", () => {
+    const campaign = getAwinShowCampaign("titanic")!;
+    for (const [format, id, width, height] of [["wide", "4303139", 728, 90], ["square", "4303132", 300, 250]] as const) {
+      const creative = campaign.creatives[format];
+      expect(creative.clickUrl).toBe(`https://www.awin1.com/cread.php?s=${id}&v=11388&q=492097&r=2865727`);
+      expect(creative.impressionUrl).toBe(`https://www.awin1.com/cshow.php?s=${id}&v=11388&q=492097&r=2865727`);
+      const html = renderBanner("titanic", format);
+      expect(html).toContain(`src="/images/eventim-titanic-${id}.jpg"`);
+      expect(html).toContain(`width="${width}"`);
+      expect(html).toContain(`height="${height}"`);
+      expect(html).not.toContain('<script');
+      expect(html).not.toContain(`src="${creative.impressionUrl}"`);
+    }
+  });
+
   it("keeps the supplied Eventim creatives for Der Kleine Lord at native dimensions", () => {
     const campaign = getAwinShowCampaign("der-kleine-lord");
     const wide = renderBanner("der-kleine-lord", "wide");
@@ -139,6 +154,7 @@ describe("AwinShowCampaignBanner", () => {
 
   it("contains every supplied Awin and ATG campaign pair", () => {
     expect(AWIN_SHOW_CAMPAIGNS.map((campaign) => campaign.musicalId)).toEqual([
+      "titanic",
       "burlesque",
       "der-kleine-lord",
       "fackjugoehte",

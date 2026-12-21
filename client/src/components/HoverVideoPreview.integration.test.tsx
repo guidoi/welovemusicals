@@ -20,7 +20,7 @@ function expectNoMetaAutoload(html: string) {
 describe("editorial preview integration, separate from optional Meta embed", () => {
   it.each([null, false, true])("shows own CDN poster with externalMedia=%s but still requires the explicit Instagram load click", value => {
     state.consent = value === null ? null : { externalMedia: value };
-    for (const post of [BURLESQUE_INSTAGRAM, DRACULA_CAST_INSTAGRAM]) {
+    for (const post of [DRACULA_CAST_INSTAGRAM, BURLESQUE_INSTAGRAM]) {
       const html = renderToStaticMarkup(<InstagramEmbed {...post} />);
       expectNoMetaAutoload(html);
       expect(html).toContain(`src="${post.previewImage}"`);
@@ -31,11 +31,11 @@ describe("editorial preview integration, separate from optional Meta embed", () 
     expect(state.openSettings).not.toHaveBeenCalled();
   });
 
-  it("preserves photos and appends the own-poster reel tile with the same modal click target", () => {
+  it("places the Dracula reel first and preserves photos after it with the same modal click target", () => {
     const photos = [{ url: "/images/first.webp", alt: "Originalfoto © Foto" }];
-    const html = renderToStaticMarkup(<MusicalGallery images={photos} instagramPosts={[BURLESQUE_INSTAGRAM]} />);
+    const html = renderToStaticMarkup(<MusicalGallery images={photos} instagramPosts={[DRACULA_CAST_INSTAGRAM]} />);
     expectNoMetaAutoload(html);
-    expect(html.indexOf('src="/images/first.webp"')).toBeLessThan(html.indexOf(BURLESQUE_INSTAGRAM.previewImage!));
+    expect(html.indexOf(DRACULA_CAST_INSTAGRAM.previewImage!)).toBeLessThan(html.indexOf('src="/images/first.webp"'));
     expect(html).toContain('data-testid="gallery-instagram"');
     expect(html).toContain('aria-haspopup="dialog"');
     expect(html).toContain("Kurze stumme Vorschau");

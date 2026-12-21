@@ -12,9 +12,10 @@ interface YouTubeEmbedProps {
   videoId: string;
   title?: string;
   eagerThumbnail?: boolean;
+  captionBelow?: boolean;
 }
 
-export default function YouTubeEmbed({ videoId, title, eagerThumbnail = false }: YouTubeEmbedProps) {
+export default function YouTubeEmbed({ videoId, title, eagerThumbnail = false, captionBelow = false }: YouTubeEmbedProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const { consent, openSettings } = useConsent();
   const canLoadYouTube = consent?.externalMedia === true;
@@ -79,7 +80,7 @@ export default function YouTubeEmbed({ videoId, title, eagerThumbnail = false }:
           </div>
         </div>
 
-        {!canLoadYouTube && (
+        {!captionBelow && !canLoadYouTube && (
           <div className="absolute inset-x-5 bottom-5 flex items-start gap-2 rounded-sm border border-white/15 bg-black/55 p-3 text-left text-xs leading-relaxed text-white/80 backdrop-blur-sm">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
             <span>Mit „Externe Medien & Schriftarten“ lädst du YouTube und stimmst der Datenübertragung an YouTube zu.</span>
@@ -87,12 +88,23 @@ export default function YouTubeEmbed({ videoId, title, eagerThumbnail = false }:
         )}
 
         {/* Titel unten links */}
-        {title && (
+        {!captionBelow && title && (
           <div className={`absolute bottom-0 left-0 right-0 p-4 ${!canLoadYouTube ? "pb-20" : ""}`}>
             <p className="text-sm font-medium text-white/90 line-clamp-1 drop-shadow">{title}</p>
           </div>
         )}
       </div>
+      {captionBelow && (
+        <div data-testid="youtube-embed-caption" className="space-y-2 border-t border-white/10 bg-black/60 p-3 text-left">
+          {title && <p className="text-sm font-medium leading-snug text-white/90">{title}</p>}
+          {!canLoadYouTube && (
+            <div className="flex items-start gap-2 text-xs leading-relaxed text-white/80">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <span>Mit „Externe Medien & Schriftarten“ lädst du YouTube und stimmst der Datenübertragung an YouTube zu.</span>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

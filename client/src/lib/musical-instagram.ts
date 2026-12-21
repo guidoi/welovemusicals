@@ -19,6 +19,7 @@ export const DRACULA_CAST_INSTAGRAM: MusicalInstagramPost = {
   previewVideo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/reel-hover-2026-12-21/dracula-DhN9zThBxl6-preview.mp4",
 };
 
+/** Vom Projektinhaber am 22.12.2026 ausdrücklich als Burlesque-Reel geliefert. */
 export const BURLESQUE_INSTAGRAM: MusicalInstagramPost = {
   url: "https://www.instagram.com/reel/Dgu3OxZxm0u/",
   title: "Burlesque – das Musical kommt nach Deutschland und Österreich",

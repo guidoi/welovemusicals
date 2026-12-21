@@ -122,23 +122,6 @@ export default function MusicalGallery({ images, notice, instagramPosts = EMPTY_
         <h2 className="text-3xl font-bold mb-8 text-foreground text-center">Einblicke in die Show</h2>
         {notice && <p className="text-sm leading-relaxed text-white text-center max-w-3xl mx-auto mb-6">{notice}</p>}
         <div ref={railRef} onScroll={updateScrollState} className="musical-gallery-rail" data-testid="gallery-rail">
-          {photos.map((image, index) => (
-            <button
-              key={`${index}-${image.url}`}
-              type="button"
-              className="musical-gallery-card"
-              data-testid="gallery-photo"
-              aria-label={`Foto ${index + 1} vollständig anzeigen: ${image.alt}`}
-              aria-haspopup="dialog"
-              onClick={event => {
-                openerRef.current = event.currentTarget;
-                setActiveIndex(index);
-              }}
-            >
-              <img src={image.url} alt={image.alt} className="musical-gallery-preview" loading="lazy" decoding="async" sizes="(min-width: 768px) 360px, 86vw" />
-              <span className="musical-gallery-expand" aria-hidden="true"><Expand size={20} /></span>
-            </button>
-          ))}
           {posts.map((post, index) => (
             <button
               key={post.url}
@@ -162,13 +145,30 @@ export default function MusicalGallery({ images, notice, instagramPosts = EMPTY_
               </span>
             </button>
           ))}
+          {photos.map((image, index) => (
+            <button
+              key={`${index}-${image.url}`}
+              type="button"
+              className="musical-gallery-card"
+              data-testid="gallery-photo"
+              aria-label={`Foto ${index + 1} vollständig anzeigen: ${image.alt}`}
+              aria-haspopup="dialog"
+              onClick={event => {
+                openerRef.current = event.currentTarget;
+                setActiveIndex(index);
+              }}
+            >
+              <img src={image.url} alt={image.alt} className="musical-gallery-preview" loading="lazy" decoding="async" sizes="(min-width: 768px) 360px, 86vw" />
+              <span className="musical-gallery-expand" aria-hidden="true"><Expand size={20} /></span>
+            </button>
+          ))}
         </div>
         {total > 1 && (
           <div className="musical-gallery-navigation">
             <button type="button" className="musical-gallery-arrow" disabled={!canScrollLeft} onClick={() => scrollToItem(Math.max(0, current - 1))} aria-label={posts.length ? "Vorheriger Einblick" : "Vorheriges Bild"}><ChevronLeft size={24} /></button>
             <div className="musical-gallery-dots" aria-label={posts.length ? "Einblick auswählen" : "Bild auswählen"}>
               {Array.from({ length: total }, (_, index) => (
-                <button key={index} type="button" className="musical-gallery-dot" aria-label={index < photos.length ? `Bild ${index + 1}` : `Instagram-Beitrag ${index - photos.length + 1}`} aria-current={current === index ? "true" : undefined} onClick={() => scrollToItem(index)}><span /></button>
+                <button key={index} type="button" className="musical-gallery-dot" aria-label={index < posts.length ? `Instagram-Beitrag ${index + 1}` : `Bild ${index - posts.length + 1}`} aria-current={current === index ? "true" : undefined} onClick={() => scrollToItem(index)}><span /></button>
               ))}
             </div>
             <span className="sr-only" aria-live="polite">{current + 1} / {total}</span>

@@ -23,6 +23,8 @@ export const trailerThumbnailByVideoId: Record<string, string> = {
   o7OjpWsGkbY: "/images/show-visuals/trailer-thumbnails/o7OjpWsGkbY.jpg",
   "2W1AQr11rqo": "/images/show-visuals/trailer-thumbnails/2W1AQr11rqo.jpg",
   N5BdeG7SVug: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/ERPlohtxlWfFpfJE.webp",
+  N8YANNLQwAM: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top01.webp",
+  wIj7Abaa4Bs: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/TAzrjVqsSpuESozs.webp",
 };
 
 /**

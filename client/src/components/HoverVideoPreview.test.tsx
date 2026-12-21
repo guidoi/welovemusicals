@@ -19,9 +19,9 @@ const settle = async () => { await Promise.resolve(); await Promise.resolve(); }
 
 describe("native editorial hover preview", () => {
   it("renders the exact local poster but no video src, sources, iframe, or autoplay before interaction", () => {
-    const html = renderToStaticMarkup(<HoverVideoPreview {...BURLESQUE_INSTAGRAM} />);
+    const html = renderToStaticMarkup(<HoverVideoPreview {...DRACULA_CAST_INSTAGRAM} />);
     expect(html).toContain('loading="lazy"');
-    expect(html).toContain('alt="' + BURLESQUE_INSTAGRAM.previewAlt + '"');
+    expect(html).toContain('alt="' + DRACULA_CAST_INSTAGRAM.previewAlt + '"');
     expect(html).toContain('preload="none"');
     const video = html.match(/<video\b[^>]*>/)?.[0] ?? "";
     expect(video).toContain("muted");
@@ -123,9 +123,9 @@ describe("native editorial hover preview", () => {
   });
 
   it("uses verified exact reels with matching own CDN poster and preview, not an invented feed", () => {
-    expect(BURLESQUE_INSTAGRAM.url).toBe("https://www.instagram.com/reel/Dgu3OxZxm0u/");
     expect(DRACULA_CAST_INSTAGRAM.url).toBe("https://www.instagram.com/reel/DhN9zThBxl6/");
-    for (const post of [BURLESQUE_INSTAGRAM, DRACULA_CAST_INSTAGRAM]) {
+    expect(BURLESQUE_INSTAGRAM.url).toBe("https://www.instagram.com/reel/Dgu3OxZxm0u/");
+    for (const post of [DRACULA_CAST_INSTAGRAM, BURLESQUE_INSTAGRAM]) {
       expect(getInstagramPreviewImage(post.previewImage)).toBe(post.previewImage);
       expect(getInstagramPreviewVideo(post.previewVideo)).toBe(post.previewVideo);
       expect(post.previewVideo).toMatch(/\.mp4$/);

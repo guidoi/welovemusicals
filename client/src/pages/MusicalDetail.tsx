@@ -248,6 +248,8 @@ export default function MusicalDetail() {
   const stickyTicketCtaCityLabel = showTicketCityInLabel ? `${stickyTicketCta.label} · ${citySelection.city}` : stickyTicketCta.label;
   const desktopKeyvisual = musical.keyvisual || musical.image;
   const desktopKeyvisualLandscape = musical.keyvisualLandscape || musical.id === "moulinrouge" || musical.id === "phantom-der-oper" || musical.id === "gloeckner-von-notre-dame" || musical.id === "starlight-express";
+  // Nur die beiden neu angefragten Trailer ersetzen das Keyvisual vor dem Kurztext.
+  const trailerReplacesKeyvisual = Boolean(musical.youtubeTrailerId) && (musical.id === "burlesque" || musical.id === "dreihaselnuesse");
   const trackDetailTicketClick = (placement: AffiliateClickPlacement, ticketUrl: string) => {
     trackAffiliateTicketClick({
       musicalId: musical.id,
@@ -411,13 +413,18 @@ export default function MusicalDetail() {
       <section data-visual-surface="introduction" data-testid="show-short-introduction" aria-label="Über das Musical" className="pt-12 md:pt-16 pb-8 md:pb-10">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-            {/* Keyvisual – Desktop linke Spalte für alle Musicals.
-                Der Trailer bleibt bewusst weiter unten im Seitenfluss. */}
+            {trailerReplacesKeyvisual ? (
+              <div className="lg:col-span-1" data-testid="introduction-trailer">
+                <YouTubeEmbed videoId={musical.youtubeTrailerId!} title={`${musical.title} Trailer`} eagerThumbnail captionBelow />
+              </div>
+            ) : (
+            /* Bestehende Keyvisual- und Trailerplätze aller anderen Shows bleiben erhalten. */
             <div className="hidden lg:block lg:col-span-1 order-1 lg:order-1">
               <div>
                 <MusicalKeyVisual image={desktopKeyvisual} title={cityTicketCandidate ? `${musical.title} – ${citySelection.city}` : musical.title} ticketLink={keyvisualTicketLink} landscape={desktopKeyvisualLandscape} ticketProvider={ticketProviderName} linkPurpose={keyvisualOpensShowPage ? "show-page" : "tickets"} onTicketClick={() => trackDetailTicketClick("keyvisual", keyvisualTicketLink)} />
               </div>
             </div>
+            )}
 
             <div className="lg:col-span-2 flex items-center">
               <p className="text-lg leading-relaxed text-cream/90">{musical.description}</p>
@@ -506,7 +513,7 @@ export default function MusicalDetail() {
                              - Starlight Express: nach i=4 (vor "Weltklasse-Technik" bei i=5)
                              - Eiskönigin: nach i=2 (nach "...unvergeßlicher Musik.", vor Headline "Spektakel für alle Sinne" bei i=3)
                              - alle anderen: nach i=1 */}
-                        {(musical.id === 'weihnachten-mit-bibi-tina' ? i === 0 : musical.id === 'moulinrouge' ? i === 2 : musical.id === 'dreihaselnuesse' ? i === 0 : musical.id === 'fackjugoehte' ? i === 3 : musical.id === 'phantom-der-oper' ? i === 2 : musical.id === 'gloeckner-von-notre-dame' ? i === 2 : musical.id === 'dracula' ? i === 3 : musical.id === 'starlight-express' ? i === 4 : musical.id === 'eiskoenigin' ? i === 2 : musical.id === 'mj-musical' ? i === 2 : musical.id === 'koenig-der-loewen' ? i === 2 : musical.id === 'tarzan' ? i === 2 : musical.id === 'ziz' ? i === 2 : musical.id === 'teufel-traegt-prada' ? i === 2 : musical.id === 'die-amme' ? i === 2 : musical.id === 'wir-sind-am-leben' ? i === 2 : musical.id === 'tanz-der-vampire' ? i === 2 : musical.id === 'we-will-rock-you' ? i === 2 : musical.id === 'salon-rosie' ? i === 2 : musical.id === 'und-julia' ? i === 2 : musical.id === 'tina-das-musical' ? i === 1 : i === 1) && (
+                        {!trailerReplacesKeyvisual && (musical.id === 'weihnachten-mit-bibi-tina' ? i === 0 : musical.id === 'moulinrouge' ? i === 2 : musical.id === 'dreihaselnuesse' ? i === 0 : musical.id === 'fackjugoehte' ? i === 3 : musical.id === 'phantom-der-oper' ? i === 2 : musical.id === 'gloeckner-von-notre-dame' ? i === 2 : musical.id === 'dracula' ? i === 3 : musical.id === 'starlight-express' ? i === 4 : musical.id === 'eiskoenigin' ? i === 2 : musical.id === 'mj-musical' ? i === 2 : musical.id === 'koenig-der-loewen' ? i === 2 : musical.id === 'tarzan' ? i === 2 : musical.id === 'ziz' ? i === 2 : musical.id === 'teufel-traegt-prada' ? i === 2 : musical.id === 'die-amme' ? i === 2 : musical.id === 'wir-sind-am-leben' ? i === 2 : musical.id === 'tanz-der-vampire' ? i === 2 : musical.id === 'we-will-rock-you' ? i === 2 : musical.id === 'salon-rosie' ? i === 2 : musical.id === 'und-julia' ? i === 2 : musical.id === 'tina-das-musical' ? i === 1 : i === 1) && (
                           <div className="lg:hidden my-8">
                             <div>
                               <MusicalKeyVisual image={desktopKeyvisual} title={cityTicketCandidate ? `${musical.title} – ${citySelection.city}` : musical.title} ticketLink={keyvisualTicketLink} landscape={desktopKeyvisualLandscape} ticketProvider={ticketProviderName} linkPurpose={keyvisualOpensShowPage ? "show-page" : "tickets"} onTicketClick={() => trackDetailTicketClick("keyvisual", keyvisualTicketLink)} />
@@ -554,7 +561,7 @@ export default function MusicalDetail() {
 
 
       {/* YouTube Video – auf Desktop nach dem oberen Beschreibungsteil. */}
-      {musical.youtubeTrailerId && (
+      {musical.youtubeTrailerId && !trailerReplacesKeyvisual && (
         <section className="hidden lg:block py-12 md:py-16 bg-background" data-testid="desktop-trailer-section">
           <div className="container max-w-4xl">
             <YouTubeEmbed videoId={musical.youtubeTrailerId} title={`${musical.title} Trailer`} />

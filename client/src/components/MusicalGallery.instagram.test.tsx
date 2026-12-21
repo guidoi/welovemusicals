@@ -62,7 +62,7 @@ beforeEach(() => {
 });
 
 describe("MusicalGallery – verifizierte Instagram-Einblicke im SSR", () => {
-  it("belässt alle originalen Dracula-Fotos unverändert vor der zusätzlichen Reelkachel", () => {
+  it("zeigt das verifizierte Dracula-Reel zuerst und danach alle originalen Fotos unverändert", () => {
     const dracula = musicals.find(musical => musical.id === "dracula")!;
     const photos = dracula.gallery!;
     expect(photos.length).toBeGreaterThan(0);
@@ -72,24 +72,38 @@ describe("MusicalGallery – verifizierte Instagram-Einblicke im SSR", () => {
     const tiles = tileButtons(html);
     expect(tiles).toHaveLength(photos.length + 1);
     expect(tiles.map(tile => tile.match(/data-testid="([^"]+)"/)?.[1])).toEqual([
-      ...photos.map(() => "gallery-photo"),
       "gallery-instagram",
+      ...photos.map(() => "gallery-photo"),
     ]);
-    expect(tiles.slice(0, photos.length).flatMap(imageTags).map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(photos.map(photo => photo.url));
+    expect(tiles[0]).toContain(DRACULA_CAST_INSTAGRAM.title);
+    expect(tiles[0]).toContain(DRACULA_CAST_INSTAGRAM.account);
+    expect(tiles[0]).toContain(`src="${DRACULA_CAST_INSTAGRAM.previewImage}"`);
+    expect(tiles.slice(1).flatMap(imageTags).map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(photos.map(photo => photo.url));
     photos.forEach((photo, index) => {
-      const tag = imageTags(tiles[index])[0];
+      const tag = imageTags(tiles[index + 1])[0];
       expect(tag).toContain(`alt="${photo.alt}"`);
       expect(tag).toContain('loading="lazy"');
       expect(tag).toContain('decoding="async"');
-      expect(tiles[index]).toContain('aria-haspopup="dialog"');
+      expect(tiles[index + 1]).toContain('aria-haspopup="dialog"');
     });
-    expect(tiles[photos.length]).toContain(DRACULA_CAST_INSTAGRAM.title);
-    expect(tiles[photos.length]).toContain(DRACULA_CAST_INSTAGRAM.account);
-    expect(tiles[photos.length]).toContain('aria-haspopup="dialog"');
-    expect(tiles[photos.length]).toContain(`src="${DRACULA_CAST_INSTAGRAM.previewImage}"`);
-    expect(tiles[photos.length]).not.toMatch(/<iframe\b/i);
+    expect(tiles[0]).toContain('aria-haspopup="dialog"');
+    expect(tiles[0]).not.toMatch(/<iframe\b/i);
     expect(html).toContain("Einblicke in die Show");
     expectNoMetaResources(html, photos.length);
+  });
+
+  it("zeigt auch das anschließend ausdrücklich gelieferte Burlesque-Reel zuerst, vor allen elf UK-Fotos", () => {
+    const show = musicals.find(musical => musical.id === "burlesque")!;
+    const verifiedPosts = getMusicalInstagramPosts("burlesque");
+    expect(verifiedPosts.map(post => post.url)).toEqual(["https://www.instagram.com/reel/Dgu3OxZxm0u/"]);
+    const html = renderToStaticMarkup(<MusicalGallery images={show.gallery!} instagramPosts={verifiedPosts} notice={show.galleryNotice} />);
+    const tiles = tileButtons(html);
+    expect(tiles).toHaveLength(12);
+    expect(tiles[0]).toContain('data-testid="gallery-instagram"');
+    expect(tiles.slice(1).flatMap(imageTags).map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(show.gallery!.map(photo => photo.url));
+    expect(dotButtons(html)[0]).toContain('aria-label="Instagram-Beitrag 1"');
+    expect(dotButtons(html)[1]).toContain('aria-label="Bild 1"');
+    expectNoMetaResources(html, 11);
   });
 
   it("verwendet für Fotos und Reel dieselbe 3:4-Rail und weiße Navigation mit gemischtem Total", () => {
@@ -104,9 +118,9 @@ describe("MusicalGallery – verifizierte Instagram-Einblicke im SSR", () => {
     expect(html).toContain('aria-label="Nächster Einblick"');
     expect(html).toContain('aria-label="Einblick auswählen"');
     expect(dotButtons(html).map(button => button.match(/aria-label="([^"]+)"/)?.[1])).toEqual([
+      "Instagram-Beitrag 1",
       "Bild 1",
       "Bild 2",
-      "Instagram-Beitrag 1",
     ]);
     expect(dotButtons(html)[0]).toContain('aria-current="true"');
     expect(html).toContain('aria-live="polite">1 / 3');
@@ -119,10 +133,10 @@ describe("MusicalGallery – verifizierte Instagram-Einblicke im SSR", () => {
     }));
     const html = renderToStaticMarkup(<MusicalGallery images={photos} instagramPosts={posts} />);
     expect(tileButtons(html).map(tile => tile.match(/data-testid="([^"]+)"/)?.[1])).toEqual([
-      ...photos.map(() => "gallery-photo"),
       "gallery-instagram",
+      ...photos.map(() => "gallery-photo"),
     ]);
-    expect(tileButtons(html).slice(0, photos.length).flatMap(imageTags).map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(photos.map(photo => photo.url));
+    expect(tileButtons(html).slice(1).flatMap(imageTags).map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(photos.map(photo => photo.url));
     if (count > 0) {
       expect(dotButtons(html)).toHaveLength(count + posts.length);
       expect(html).toContain(`aria-live="polite">1 / ${count + posts.length}`);
@@ -196,8 +210,8 @@ describe("MusicalGallery – verifizierte Instagram-Einblicke im SSR", () => {
     const html = renderToStaticMarkup(<MusicalGallery images={images} instagramPosts={mixedPosts} />);
     const tiles = tileButtons(html);
     expect(tiles).toHaveLength(images.length + 2);
-    expect(tiles[images.length]).toContain(DRACULA_CAST_INSTAGRAM.title);
-    expect(tiles[images.length + 1]).toContain(secondPost.title);
+    expect(tiles[0]).toContain(DRACULA_CAST_INSTAGRAM.title);
+    expect(tiles[1]).toContain(secondPost.title);
     expect(html).not.toContain("Ungültiger Eintrag");
     expect(dotButtons(html)).toHaveLength(images.length + 2);
     expect(html).toContain('aria-live="polite">1 / 4');

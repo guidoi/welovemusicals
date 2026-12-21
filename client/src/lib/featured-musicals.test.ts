@@ -114,11 +114,11 @@ describe("Top-Musicals auf der Startseite", () => {
     expect(filteredOverviewMusicals.slice(FEATURED_MUSICAL_IDS.length)).toEqual(getAdditionalMusicals());
   });
 
-  it("sortiert nur die restlichen neun Shows alphabetisch nach deutschem Anzeigenamen", () => {
+  it("sortiert nur die restlichen zehn Shows alphabetisch nach deutschem Anzeigenamen", () => {
     const additional = getAdditionalMusicals();
     expect(additional.map(show => show.id)).toEqual([
       "der-kleine-lord", "schoene-und-das-biest", "gloeckner-von-notre-dame", "dracula",
-      "fackjugoehte", "rapunzel", "salon-rosie", "tina-das-musical", "wir-sind-am-leben",
+      "fackjugoehte", "rapunzel", "salon-rosie", "tina-das-musical", "titanic", "wir-sind-am-leben",
     ]);
     const titles = additional.map(show => show.title);
     expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b, "de")));

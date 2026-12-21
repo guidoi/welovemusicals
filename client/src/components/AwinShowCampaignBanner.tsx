@@ -57,6 +57,30 @@ const createAwinCreative = ({
  */
 export const AWIN_SHOW_CAMPAIGNS: readonly AwinShowCampaign[] = [
   {
+    musicalId: "titanic",
+    title: "TITANIC – Die letzte Nacht",
+    partner: "eventim",
+    wideDetailParagraphIndex: 2,
+    creatives: {
+      wide: createAwinCreative({
+        creativeId: "4303139",
+        merchantId: "11388",
+        queryId: "492097",
+        imageUrl: "/images/eventim-titanic-4303139.jpg",
+        width: 728,
+        height: 90,
+      }),
+      square: createAwinCreative({
+        creativeId: "4303132",
+        merchantId: "11388",
+        queryId: "492097",
+        imageUrl: "/images/eventim-titanic-4303132.jpg",
+        width: 300,
+        height: 250,
+      }),
+    },
+  },
+  {
     musicalId: "burlesque",
     title: "Burlesque – Das Musical",
     partner: "eventim",

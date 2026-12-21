@@ -155,7 +155,7 @@ function vitePluginCacheControl(): Plugin {
   return {
     name: 'cache-control-plugin',
     apply: 'build',
-    generateBundle(options, bundle) {
+    generateBundle() {
       // Erstelle _headers Datei für Cloudflare Pages
       const headersContent = `/*
   Cache-Control: public, max-age=3600
@@ -169,11 +169,11 @@ function vitePluginCacheControl(): Plugin {
 /*.css
   Cache-Control: public, max-age=31536000, immutable
 `;
-      bundle['_headers'] = {
+      this.emitFile({
         type: 'asset',
         source: headersContent,
         fileName: '_headers',
-      } as any;
+      });
     },
   };
 }
@@ -202,6 +202,9 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,
+    // Routewechsel dürfen nicht an einem nachgeladenen CSS-Chunk scheitern.
+    // JavaScript bleibt lazy; alle lokalen Styles kommen mit dem ersten HTML.
+    cssCodeSplit: false,
   },
   server: {
     host: true,
