@@ -16,6 +16,8 @@ export interface MusicalTourDate {
   badge?: string; // z.B. "5 Wochen Gastspiel"
   displayLabel?: string; // Optionaler Anzeigetext statt Datum, z.B. "Spielzeit 2026/2027"
   confirmationPending?: boolean; // Bestandsdatum ohne aktuelle Bestätigung; kein bestätigtes Event-Schema.
+  bookingAvailable?: boolean; // false: bestätigtes Gastspiel, dessen Vorverkauf noch nicht gestartet ist.
+  priceFrom?: string; // Optionaler belegter Ab-Preis dieses Gastspiels statt des allgemeinen Showpreises.
 }
 
 export interface MusicalSeasonAnnouncement {
@@ -102,6 +104,7 @@ export interface Musical {
   quotes?: MusicalQuote[];
   gallery?: MusicalGalleryImage[];
   galleryPreserveAspectRatio?: boolean; // Neue Pressefotos in ihrem vollständigen Originalformat zeigen
+  galleryNotice?: string; // Sichtbarer Hinweis zur abgebildeten Produktion, etwa bei UK-Tourfotos.
   inlineDetailImage?: MusicalGalleryImage; // Einzelnes Pressefoto innerhalb des oberen Fließtexts
   inlineDetailImageAfterParagraphIndex?: number; // 0-basiert nach welchem Beschreibungsabsatz es erscheint
   showFacts?: MusicalShowFact[];
@@ -188,6 +191,7 @@ export const AWIN_TEXT_LINKS = {
   derKleineLord: { gid: "492097", merchantId: AWIN_MERCHANT_ID, linkId: "3666159" },
   schoeneUndDasBiest: { gid: "492097", merchantId: AWIN_MERCHANT_ID, linkId: "3737237" },
   dracula: { gid: "492097", merchantId: AWIN_MERCHANT_ID, linkId: "3889201" },
+  burlesque: { gid: "492097", merchantId: AWIN_MERCHANT_ID, linkId: "3694861" },
 } as const;
 
 // Von ATG bereitgestellt; erst verwenden, wenn Romeo & Julia mit bestätigten Terminen angelegt wird.
@@ -292,6 +296,86 @@ export const providers: Provider[] = [
 ];
 
 export const musicals: Musical[] = [
+  {
+    id: "burlesque",
+    slug: "burlesque",
+    title: "BURLESQUE",
+    subtitle: "Das Musical",
+    provider: "ShowSlot",
+    experienceCategory: "pop-rock-filmhits",
+    additionalExperienceCategories: ["blockbuster-spektakel"],
+    category: "tournee",
+    categories: ["tournee", "erwachsene"],
+    cities: ["Berlin", "München", "Wien", "Duisburg", "Bremen", "Frankfurt"],
+    headerCities: ["Berlin", "München", "Wien", "Frankfurt"],
+    description: "Glamour, große Stimmen und der Mut, den eigenen Weg zu gehen: BURLESQUE – Das Musical bringt den Kultfilm ab Herbst 2028 als deutschsprachige Neuinszenierung auf Tour. Christina Aguilera begleitet die Produktion als Executive Producerin. Die Filmhits erklingen im englischen Original.",
+    detailHeadline: "GLAMOUR, SEHNSUCHT UND DEINE EIGENE STIMME",
+    detailDescription: "Willkommen in der Burlesque Lounge: Hier treffen große Träume auf eine Bühne voller Glanz. BURLESQUE – DAS MUSICAL erzählt von Ali Rose, die ihre Stimme entdeckt und für ein Leben nach ihren eigenen Vorstellungen kämpft. Ab Herbst 2028 kommt die Neuinszenierung nach Deutschland und Österreich.\n\n**Filmhits und neue Songs**\n\nMit „Show Me How You Burlesque“, „Express“ und „You Haven’t Seen the Last of Me“ kehren die großen Songs des Films zurück. Dazu kommen neue Songs von Todrick Hall und Jess Folley. Gespielt wird auf Deutsch, die Filmhits bleiben im englischen Original.\n\n**Christina Aguilera als Executive Producerin**\n\nChristina Aguilera begleitet das Musical hinter den Kulissen als Executive Producerin. Ein Bühnenauftritt von ihr ist nicht angekündigt; die Besetzung der deutschsprachigen Tour wird gesondert bekanntgegeben. Das Buch stammt von Steven Antin, die deutsche Übersetzung von Katharina Carl und Dominik Hafner.\n\n**Sechs Städte, ein Club voller Träume**\n\nDie bestätigten Gastspiele führen 2028 nach Berlin, München, Wien, Duisburg, Bremen und Frankfurt. München ist für den 4. bis 15. Oktober im Deutschen Theater angekündigt; der Vorverkauf beginnt dort laut Veranstalter erst im Frühjahr 2027. Die genannten Zeiträume sind Gastspiele mit ausgewählten Vorstellungen, keine tägliche Spielzusage.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-keyvisual-landscape.webp",
+    homepageArtworkImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-keyvisual-square.webp",
+    heroImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top01.webp",
+    heroImageAlt: "BURLESQUE – Ensemble vor dem goldenen BURLESQUE-Schriftzug, UK-Tour 2026; beispielhafte Darstellung",
+    keyvisual: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-keyvisual-landscape.webp",
+    keyvisualLandscape: true,
+    keyvisualLink: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-keyvisual"),
+    eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-ticket"),
+    awinHeroUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-hero"),
+    awinStickyUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-sticky"),
+    awinBoxUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-box"),
+    priceFrom: "39,99",
+    featured: true,
+    tags: ["Tournee", "Erwachsene", "Filmhits"],
+    tourDates: [
+      { city: "Berlin", venue: "BlueMax Theater", startDate: "2028-09-08", endDate: "2028-10-01", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-berlin-dates"), priceFrom: "59,99" },
+      { city: "München", venue: "Deutsches Theater", startDate: "2028-10-04", endDate: "2028-10-15", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-muenchen-dates"), bookingAvailable: false, displayLabel: "04.10.2028 – 15.10.2028 · Vorverkauf ab Frühjahr 2027" },
+      { city: "Wien", venue: "MuseumsQuartier Halle E", startDate: "2028-10-27", endDate: "2028-10-29", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-wien-dates"), priceFrom: "39,99" },
+      { city: "Duisburg", venue: "Theater am Marientor", startDate: "2028-11-03", endDate: "2028-11-05", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-duisburg-dates"), priceFrom: "39,99" },
+      { city: "Bremen", venue: "Metropol Theater", startDate: "2028-11-23", endDate: "2028-11-25", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-bremen-dates"), priceFrom: "39,99" },
+      { city: "Frankfurt", venue: "myticket Jahrhunderthalle", startDate: "2028-12-01", endDate: "2028-12-03", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-frankfurt-dates"), priceFrom: "39,99" },
+    ],
+    galleryNotice: "Fotos der UK-Tour 2026. Beispielhafte Darstellung: Bühnenbild, Kostüme, Ausstattung und Besetzung der deutschsprachigen Neuproduktion 2028 werden von den gezeigten Aufnahmen abweichen. Änderungen vorbehalten.",
+    gallery: [
+      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top01.webp", alt: "BURLESQUE – Ensemble vor dem goldenen BURLESQUE-Schriftzug, UK-Tour 2026" },
+      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top02.webp", alt: "BURLESQUE – Ensemble in der Burlesque Lounge, UK-Tour 2026" },
+      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top04.webp", alt: "BURLESQUE – Sängerin auf einem Podest, umgeben vom Ensemble, UK-Tour 2026" },
+      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top05.webp", alt: "BURLESQUE – Tanzensemble in roten Kostümen, UK-Tour 2026" },
+      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top07.webp", alt: "BURLESQUE – Zwei Darstellende im Duett, UK-Tour 2026" },
+      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top08.webp", alt: "BURLESQUE – Ensemble in pink-blauer Lichtstimmung, UK-Tour 2026" },
+      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top11.webp", alt: "BURLESQUE – Porträt einer Darstellerin in Corsage, UK-Tour 2026" },
+      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top12.webp", alt: "BURLESQUE – Darstellerin mit weiß-goldenem Federfächer, UK-Tour 2026" },
+      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top13.webp", alt: "BURLESQUE – Solist im blauen Bühnenlicht, UK-Tour 2026" },
+      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top16.webp", alt: "BURLESQUE – Männerensemble in einer Bühnenszene, UK-Tour 2026" },
+      { url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top18.webp", alt: "BURLESQUE – Tanzensemble vor der BURLESQUE-Lichtwand, UK-Tour 2026" },
+    ],
+    showFacts: [
+      { label: "Auf Tour", value: "Ab Herbst 2028 · Deutschland und Österreich" },
+      { label: "Showdauer", value: "Ca. 2 Stunden 30 Minuten inklusive einer Pause" },
+      { label: "Sprache", value: "Deutsch; Filmhits im englischen Original" },
+      { label: "Altersempfehlung", value: "Ab 12 Jahren; kein Einlass unter 3 Jahren" },
+      { label: "Executive Producerin", value: "Christina Aguilera" },
+      { label: "Buch", value: "Steven Antin" },
+    ],
+    storyHeadline: "FINDE DEINE STIMME",
+    storyText: "Ali Rose lässt Iowa hinter sich und reist nach New York, um ihre Mutter zu finden. Ihre Spur führt sie in die Burlesque Lounge von Tess – einen Club, dessen Zukunft auf dem Spiel steht. Als Kellnerin taucht Ali in eine Welt aus Außenseitern, Träumern und großen Gefühlen ein.\n\nZwischen Scheinwerfern und persönlichen Rückschlägen entdeckt sie ihre eigene Stimme und eine neue Familie. Doch während sie um den Club kämpft, kommt sie auch dem Geheimnis ihrer Herkunft immer näher.",
+    uspItems: [
+      { icon: "Music", title: "Die großen Filmhits", text: "Express, Show Me How You Burlesque und weitere Songs im englischen Original" },
+      { icon: "Sparkles", title: "Eine neue Inszenierung", text: "Deutschsprachige Produktion mit neuen Songs von Todrick Hall und Jess Folley" },
+      { icon: "Heart", title: "Mut zum eigenen Weg", text: "Alis Geschichte zwischen Sehnsucht, Freundschaft und einer Stimme, die gehört werden will" },
+      { icon: "MapPin", title: "Tour 2028", text: "Sechs bestätigte Gastspiele in Deutschland und Österreich" },
+    ],
+    faqItems: [
+      { question: "Wo und wann ist BURLESQUE – Das Musical zu sehen?", answer: "Ab 8. September 2028 in Berlin, anschließend in München, Wien, Duisburg, Bremen und Frankfurt. Die genauen Gastspielzeiträume stehen unter Spielorte & Termine. Es wird an ausgewählten Tagen gespielt, nicht täglich." },
+      { question: "Wann startet der Vorverkauf für München?", answer: "Für das Gastspiel vom 4. bis 15. Oktober 2028 im Deutschen Theater beginnt der Vorverkauf laut Pressemitteilung im Frühjahr 2027. Ein genauer Starttag ist noch nicht genannt." },
+      { question: "In welcher Sprache wird gespielt?", answer: "Das Musical wird auf Deutsch gespielt. Die großen Hits des Films erklingen im englischen Original." },
+      { question: "Wie lange dauert die Vorstellung?", answer: "ShowSlot nennt ungefähr zweieinhalb Stunden inklusive einer Pause." },
+      { question: "Ab welchem Alter wird die Show empfohlen?", answer: "Die Altersempfehlung liegt bei zwölf Jahren. Kinder unter drei Jahren erhalten laut Veranstalter keinen Einlass." },
+      { question: "Steht Christina Aguilera selbst auf der Bühne?", answer: "Christina Aguilera ist Executive Producerin. Ein Bühnenauftritt von ihr ist nicht angekündigt. Die Besetzung der deutschsprachigen Neuproduktion wird gesondert bekanntgegeben." },
+      { question: "Zeigen die Galeriefotos die neue Tourbesetzung?", answer: "Nein. Die Fotos stammen von der UK-Tour 2026 und zeigen beispielhaft die Bühnenwelt. Bühnenbild, Kostüme, Ausstattung und Besetzung der deutschsprachigen Neuproduktion 2028 werden davon abweichen. Änderungen vorbehalten." },
+      { question: "Was kosten die Tickets?", answer: "Laut ShowSlot gibt es Tickets ab 39,99 Euro, in Berlin ab 59,99 Euro. Die Preise hängen von Spielort, Vorstellung und Kategorie ab. Für München ist noch kein Preis veröffentlicht." },
+    ],
+    seoTitle: "Burlesque – Das Musical: Tour 2028 | We Love Musicals",
+    seoDescription: "BURLESQUE – Das Musical: Tour 2028 in Berlin, München, Wien, Duisburg, Bremen und Frankfurt. Termine, Bilder der UK-Tour und Ticketinfos ab 39,99 €.",
+  },
   {
     id: "weihnachten-mit-bibi-tina",
     slug: "weihnachten-mit-bibi-tina",
@@ -2576,7 +2660,7 @@ export function getMusicalBySlug(slug: string, catalog: Musical[] = musicals): M
 
 // Liste der aktiv freigeschalteten Musical-IDs/Slugs
 // Hier eintragen, wenn ein neues Musical live geht
-export const ACTIVE_MUSICAL_IDS = ["dracula", "moulinrouge", "phantom-der-oper", "der-kleine-lord", "fack-ju-goehte", "dreihaselnuesse", "rapunzel", "schoene-und-das-biest", "gloeckner-von-notre-dame", "starlight-express", "eiskoenigin", "koenig-der-loewen", "mj-musical", "ziz", "teufel-traegt-prada", "wir-sind-am-leben", "tanz-der-vampire", "salon-rosie", "und-julia", "tina-das-musical", "weihnachten-mit-bibi-tina"];
+export const ACTIVE_MUSICAL_IDS = ["burlesque", "dracula", "moulinrouge", "phantom-der-oper", "der-kleine-lord", "fack-ju-goehte", "dreihaselnuesse", "rapunzel", "schoene-und-das-biest", "gloeckner-von-notre-dame", "starlight-express", "eiskoenigin", "koenig-der-loewen", "mj-musical", "ziz", "teufel-traegt-prada", "wir-sind-am-leben", "tanz-der-vampire", "salon-rosie", "und-julia", "tina-das-musical", "weihnachten-mit-bibi-tina"];
 
 export function getActiveMusicals(catalog: Musical[] = musicals): Musical[] {
   return catalog.filter((m) => ACTIVE_MUSICAL_IDS.includes(m.id) || ACTIVE_MUSICAL_IDS.includes(m.slug));
@@ -2664,6 +2748,7 @@ export const FEATURED_MUSICAL_IDS = [
   "tanz-der-vampire",
   "weihnachten-mit-bibi-tina",
   "und-julia",
+  "burlesque",
 ] as const;
 
 export function getFeaturedMusicals(catalog: Musical[] = musicals): Musical[] {

@@ -139,6 +139,7 @@ describe("AwinShowCampaignBanner", () => {
 
   it("contains every supplied Awin and ATG campaign pair", () => {
     expect(AWIN_SHOW_CAMPAIGNS.map((campaign) => campaign.musicalId)).toEqual([
+      "burlesque",
       "der-kleine-lord",
       "fackjugoehte",
       "dreihaselnuesse",

@@ -44,7 +44,14 @@ function expectNoMetaResources(html: string, photoCount: number) {
   expect(html).not.toMatch(/preconnect|dns-prefetch|embed\.js|\/embed\//i);
   expect(html).not.toMatch(/\b(?:src|srcset|poster)=["'][^"']*(?:instagram\.com|cdninstagram\.com|facebook\.com|fbcdn\.net|fbsbx\.com)/i);
   expect(html).not.toMatch(/url\([^)]*(?:instagram|facebook|fbcdn)/i);
-  expect(imageTags(html)).toHaveLength(photoCount);
+  const photos = tileButtons(html).filter(tile => tile.includes('data-testid="gallery-photo"'));
+  expect(photos.flatMap(imageTags)).toHaveLength(photoCount);
+  const reelImages = tileButtons(html).filter(tile => tile.includes('data-testid="gallery-instagram"')).flatMap(imageTags);
+  reelImages.forEach(tag => expect(tag).toContain('src="https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/reel-hover-2026-12-21/'));
+  (html.match(/<video\b[^>]*>/g) ?? []).forEach(tag => {
+    expect(tag).toContain('preload="none"');
+    expect(tag).not.toMatch(/\bsrc=|autoplay/i);
+  });
   expect(consentState.openSettings).not.toHaveBeenCalled();
 }
 
@@ -68,7 +75,7 @@ describe("MusicalGallery – verifizierte Instagram-Einblicke im SSR", () => {
       ...photos.map(() => "gallery-photo"),
       "gallery-instagram",
     ]);
-    expect(imageTags(html).map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(photos.map(photo => photo.url));
+    expect(tiles.slice(0, photos.length).flatMap(imageTags).map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(photos.map(photo => photo.url));
     photos.forEach((photo, index) => {
       const tag = imageTags(tiles[index])[0];
       expect(tag).toContain(`alt="${photo.alt}"`);
@@ -79,7 +86,8 @@ describe("MusicalGallery – verifizierte Instagram-Einblicke im SSR", () => {
     expect(tiles[photos.length]).toContain(DRACULA_CAST_INSTAGRAM.title);
     expect(tiles[photos.length]).toContain(DRACULA_CAST_INSTAGRAM.account);
     expect(tiles[photos.length]).toContain('aria-haspopup="dialog"');
-    expect(tiles[photos.length]).not.toMatch(/<img\b|<iframe\b/i);
+    expect(tiles[photos.length]).toContain(`src="${DRACULA_CAST_INSTAGRAM.previewImage}"`);
+    expect(tiles[photos.length]).not.toMatch(/<iframe\b/i);
     expect(html).toContain("Einblicke in die Show");
     expectNoMetaResources(html, photos.length);
   });
@@ -114,7 +122,7 @@ describe("MusicalGallery – verifizierte Instagram-Einblicke im SSR", () => {
       ...photos.map(() => "gallery-photo"),
       "gallery-instagram",
     ]);
-    expect(imageTags(html).map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(photos.map(photo => photo.url));
+    expect(tileButtons(html).slice(0, photos.length).flatMap(imageTags).map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(photos.map(photo => photo.url));
     if (count > 0) {
       expect(dotButtons(html)).toHaveLength(count + posts.length);
       expect(html).toContain(`aria-live="polite">1 / ${count + posts.length}`);
@@ -227,7 +235,7 @@ describe("Dracula-Reel – Galerie und News statt zusätzlichem unteren Detailbl
   it("übergibt verifizierte showbezogene Posts genau einmal an die vorhandene Galerie", () => {
     expect(detailSource).toMatch(/import\s*\{\s*getMusicalInstagramPosts\s*\}\s*from\s*["']@\/lib\/musical-instagram["']/);
     expect(detailSource.match(/<MusicalGallery\b/g)).toHaveLength(1);
-    expect(detailSource).toContain("<MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} instagramPosts={getMusicalInstagramPosts(musical.id)} />");
+    expect(detailSource).toContain("<MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} instagramPosts={getMusicalInstagramPosts(musical.id)} notice={musical.galleryNotice} />");
     expect(detailSource).not.toContain("MusicalInstagramSection");
     expect(detailSource).not.toContain('data-testid="musical-instagram-section"');
     expect(detailSource).not.toContain("<InstagramEmbed");

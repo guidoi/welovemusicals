@@ -278,7 +278,7 @@ function createMusicalContent(musical: Musical, heading: string, priceFrom?: str
       const duration = date.endDate && date.endDate !== date.startDate
         ? `${formatGermanDate(date.startDate)} bis ${formatGermanDate(date.endDate)}`
         : formatGermanDate(date.startDate);
-      return `<li><strong>${escapeHtml(date.city)}</strong> · ${escapeHtml(date.venue)} · ${escapeHtml((musical.id === "moulinrouge" || date.confirmationPending) && date.displayLabel ? date.displayLabel : duration)}</li>`;
+      return `<li><strong>${escapeHtml(date.city)}</strong> · ${escapeHtml(date.venue)} · ${escapeHtml((musical.id === "moulinrouge" || date.confirmationPending || date.bookingAvailable === false) && date.displayLabel ? date.displayLabel : duration)}</li>`;
     })
     .join("");
   const faqItems = getVisibleFaqItems(musical);

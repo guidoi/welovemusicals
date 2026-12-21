@@ -21,7 +21,7 @@ describe("Top-Musicals auf der Startseite", () => {
     expect(rest).toContain("gloeckner-von-notre-dame");
     expect(rest).not.toContain("phantom-der-oper");
   });
-  it("führt Drei Haselnüsse direkt nach MJ, alle bisherigen Tops in ihrer Reihenfolge und & JULIA zuletzt", () => {
+  it("führt Drei Haselnüsse direkt nach MJ und ergänzt Burlesque nach allen bisherigen Tops", () => {
     expect(FEATURED_MUSICAL_IDS).toEqual([
       "koenig-der-loewen",
       "mj-musical",
@@ -35,9 +35,10 @@ describe("Top-Musicals auf der Startseite", () => {
       "tanz-der-vampire",
       "weihnachten-mit-bibi-tina",
       "und-julia",
+      "burlesque",
     ]);
     expect(getFeaturedMusicals().map((musical) => musical.id)).toEqual(FEATURED_MUSICAL_IDS);
-    expect(getFeaturedMusicals()).toHaveLength(12);
+    expect(getFeaturedMusicals()).toHaveLength(13);
     expect(getFeaturedMusicals()[2].featured).toBe(true);
   });
 
@@ -54,7 +55,7 @@ describe("Top-Musicals auf der Startseite", () => {
     const tarzan = musicals.find((musical) => musical.id === "tarzan");
     expect(julia?.featured).toBe(true);
     expect(wbt?.featured).toBe(true);
-    expect(getFeaturedMusicals().at(-1)).toBe(julia);
+    expect(getFeaturedMusicals()[11]).toBe(julia);
     expect(getFeaturedMusicals()[10]).toBe(wbt);
     for (const id of ["und-julia", "weihnachten-mit-bibi-tina", "teufel-traegt-prada", "dreihaselnuesse"]) {
       expect(getAdditionalMusicals().filter((musical) => musical.id === id)).toHaveLength(0);

@@ -118,3 +118,16 @@
 .musical-gallery-instagram-account { font-size: 14px; line-height: 1.4; }
 .musical-gallery-instagram-note { font-size: 11px; line-height: 1.5; color: rgb(255 255 255 / 80%); }
 .musical-gallery-instagram-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 0 16px; }
+
+/* Eigene redaktionelle Kopie des exakt zugeordneten Reels; kein Meta-Request. */
+.musical-gallery-instagram-card--preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(0 0 0 / 40%), transparent 30%, rgb(0 0 0 / 85%));
+}
+.musical-gallery-instagram-card--preview > .musical-gallery-instagram-label,
+.musical-gallery-instagram-card--preview > .musical-gallery-instagram-play,
+.musical-gallery-instagram-card--preview > .musical-gallery-instagram-copy { position: relative; z-index: 1; }
+.musical-gallery-instagram-card--preview .musical-gallery-instagram-play { background: rgb(0 0 0 / 25%); }

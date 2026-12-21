@@ -57,6 +57,30 @@ const createAwinCreative = ({
  */
 export const AWIN_SHOW_CAMPAIGNS: readonly AwinShowCampaign[] = [
   {
+    musicalId: "burlesque",
+    title: "Burlesque – Das Musical",
+    partner: "eventim",
+    wideDetailParagraphIndex: 2,
+    creatives: {
+      wide: createAwinCreative({
+        creativeId: "3742375",
+        merchantId: "11388",
+        queryId: "492097",
+        imageUrl: "/images/eventim-burlesque-3742375.jpg",
+        width: 728,
+        height: 90,
+      }),
+      square: createAwinCreative({
+        creativeId: "4643443",
+        merchantId: "11388",
+        queryId: "492097",
+        imageUrl: "/images/eventim-burlesque-4643443.jpg",
+        width: 300,
+        height: 250,
+      }),
+    },
+  },
+  {
     musicalId: "der-kleine-lord",
     title: "Der Kleine Lord – Das Musical",
     partner: "eventim",

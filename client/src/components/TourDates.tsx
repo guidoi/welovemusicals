@@ -362,7 +362,7 @@ function TourDateTicketLink({
       ? "flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
       : "flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"}>
       <p className="text-sm font-semibold text-gold">{label}</p>
-      {travelcircusOffer ? (
+      {date.bookingAvailable === false ? null : travelcircusOffer ? (
         <div className="flex w-full flex-col gap-2 sm:w-auto" data-testid="tour-date-ticket-options">
           {ticketButton}
           <TravelcircusTourCta offer={travelcircusOffer} />

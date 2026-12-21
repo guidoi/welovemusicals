@@ -87,7 +87,7 @@ export function getMusicalEventSchema(
   // Aschenbrödel hat zwei verschiedene Veranstalter (Nikolaus-/Rosalie-Tour).
   // Ohne belegte Zuordnung pro Termin keine pauschale Organisation behaupten.
   const hasConfirmedOrganizer = musical.id !== "dreihaselnuesse";
-  const price = options.priceFrom?.trim();
+  const price = (date.priceFrom ?? options.priceFrom)?.trim();
 
   return {
     "@type": "MusicEvent",
@@ -118,7 +118,7 @@ export function getMusicalEventSchema(
       name: ORGANIZER_NAMES_BY_MUSICAL_ID[musical.id] ?? musical.provider,
       ...(organizerUrl ? { url: organizerUrl } : {}),
     } } : {}),
-    ...(price ? {
+    ...(price && date.bookingAvailable !== false ? {
       offers: {
         "@type": "Offer",
         url: canonicalUrl,

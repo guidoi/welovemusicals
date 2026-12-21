@@ -1,0 +1,53 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import MusicalGallery from "./MusicalGallery";
+import InstagramEmbed from "./InstagramEmbed";
+import { BURLESQUE_INSTAGRAM, DRACULA_CAST_INSTAGRAM } from "@/lib/musical-instagram";
+
+const state = vi.hoisted(() => ({ consent: null as null | { externalMedia: boolean }, settingsOpen: false, openSettings: vi.fn() }));
+vi.mock("@/contexts/ConsentContext", () => ({ useConsent: () => state }));
+
+function expectNoMetaAutoload(html: string) {
+  expect(html).not.toMatch(/<iframe|<script|<source|preconnect|dns-prefetch|embed\.js/i);
+  expect(html).not.toMatch(/\b(?:src|srcset|poster)=["'][^"']*(?:instagram\.com|cdninstagram\.com|facebook\.com|fbcdn\.net)/i);
+  for (const tag of html.match(/<video\b[^>]*>/g) ?? []) {
+    expect(tag).toContain('preload="none"');
+    expect(tag).not.toMatch(/\bsrc=|autoplay/i);
+  }
+}
+
+describe("editorial preview integration, separate from optional Meta embed", () => {
+  it.each([null, false, true])("shows own CDN poster with externalMedia=%s but still requires the explicit Instagram load click", value => {
+    state.consent = value === null ? null : { externalMedia: value };
+    for (const post of [BURLESQUE_INSTAGRAM, DRACULA_CAST_INSTAGRAM]) {
+      const html = renderToStaticMarkup(<InstagramEmbed {...post} />);
+      expectNoMetaAutoload(html);
+      expect(html).toContain(`src="${post.previewImage}"`);
+      expect(html).toContain("kurze stumme redaktionelle Vorschau");
+      expect(html).toContain("ohne Verbindung zu Instagram/Meta");
+      expect(html).toContain(value ? "Instagram-Beitrag laden" : "Datenschutz-Einstellungen öffnen");
+    }
+    expect(state.openSettings).not.toHaveBeenCalled();
+  });
+
+  it("preserves photos and appends the own-poster reel tile with the same modal click target", () => {
+    const photos = [{ url: "/images/first.webp", alt: "Originalfoto © Foto" }];
+    const html = renderToStaticMarkup(<MusicalGallery images={photos} instagramPosts={[BURLESQUE_INSTAGRAM]} />);
+    expectNoMetaAutoload(html);
+    expect(html.indexOf('src="/images/first.webp"')).toBeLessThan(html.indexOf(BURLESQUE_INSTAGRAM.previewImage!));
+    expect(html).toContain('data-testid="gallery-instagram"');
+    expect(html).toContain('aria-haspopup="dialog"');
+    expect(html).toContain("Kurze stumme Vorschau");
+  });
+
+  it("renders notice only when supplied, between existing heading and rail", () => {
+    const images = [{ url: "/images/first.webp", alt: "Originalfoto" }];
+    const notice = "Die Fotos zeigen die Londoner Produktion.";
+    const html = renderToStaticMarkup(<MusicalGallery images={images} notice={notice} />);
+    expect(html.indexOf("Einblicke in die Show")).toBeLessThan(html.indexOf(notice));
+    expect(html.indexOf(notice)).toBeLessThan(html.indexOf('data-testid="gallery-rail"'));
+    expect(html).toContain('class="text-sm leading-relaxed text-white text-center max-w-3xl mx-auto mb-6"');
+    expect(renderToStaticMarkup(<MusicalGallery images={images} />)).not.toContain(notice);
+  });
+});

@@ -428,7 +428,7 @@ export default function MusicalDetail() {
 
       {/* Gallery */}
       {musical.id !== "salon-rosie" && musical.gallery && musical.gallery.length > 0 && (
-        <MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} instagramPosts={getMusicalInstagramPosts(musical.id)} />
+        <MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} instagramPosts={getMusicalInstagramPosts(musical.id)} notice={musical.galleryNotice} />
       )}
 
       {/* Tour Dates */}

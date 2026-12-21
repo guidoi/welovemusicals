@@ -117,9 +117,9 @@ describe("HomeShowCarousel SSR", () => {
     expect(callback).not.toHaveBeenCalled();
   });
 
-  it("erhält bei allen zwölf Shows Foto, Titel und Link ohne Orts-/Theaterunterzeile oder Erlebniswelt-Tag", () => {
+  it("erhält bei allen Top-Shows Foto, Titel und Link ohne Orts-/Theaterunterzeile oder Erlebniswelt-Tag", () => {
     const featuredShows = getFeaturedMusicals();
-    expect(featuredShows).toHaveLength(12);
+    expect(featuredShows).toHaveLength(FEATURED_MUSICAL_IDS.length);
     for (const show of featuredShows) {
       const before = JSON.stringify(show);
       const photo = getHomeShowPhoto(show);

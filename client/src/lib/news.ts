@@ -14,7 +14,7 @@
  * - sourceName: nur als Text, Quellen werden bewusst NICHT verlinkt (Nutzervorgabe)
  */
 import { getActiveMusicals, musicals, type Musical } from "./data";
-import { DRACULA_CAST_INSTAGRAM } from "./musical-instagram";
+import { BURLESQUE_INSTAGRAM, DRACULA_CAST_INSTAGRAM } from "./musical-instagram";
 
 export interface NewsArticle {
   slug: string;
@@ -29,11 +29,33 @@ export interface NewsArticle {
   imageAlt: string;
   imageCredit?: string;
   imagePosition?: string;
-  instagram?: { url: string; title: string; account?: string };
+  instagram?: { url: string; title: string; account?: string; previewImage?: string; previewAlt?: string; previewVideo?: string };
   sourceName?: string;
 }
 
 export const NEWS_ARTICLES: NewsArticle[] = [
+  {
+    slug: "burlesque-musical-tour-2028",
+    title: "BURLESQUE – Das Musical kommt 2028 auf Tour",
+    teaser: "Große Stimmen, Filmhits und ein Club voller Träume: BURLESQUE kommt 2028 als deutschsprachige Neuinszenierung auf Tour. Christina Aguilera begleitet die Show als Executive Producerin.",
+    body: [
+      "Ein Club voller Träume, eine junge Frau auf der Suche nach ihrer Stimme – und Songs, die sofort wieder im Ohr sind: BURLESQUE – DAS MUSICAL kommt ab Herbst 2028 als neue deutschsprachige Inszenierung nach Deutschland und Österreich. Christina Aguilera begleitet die Produktion als Executive Producerin.",
+      "„Show Me How You Burlesque“, „Express“ und „You Haven’t Seen the Last of Me“ gehören zur musikalischen Welt der Show. Dazu kommen neue Songs von Todrick Hall und Jess Folley. Die Geschichte wird auf Deutsch erzählt, die Filmhits erklingen im englischen Original.",
+      "Ali Rose reist aus Iowa nach New York, um ihre Mutter zu finden. In Tess’ Burlesque Lounge beginnt sie als Kellnerin – und entdeckt zwischen großen Persönlichkeiten und persönlichen Rückschlägen ihre eigene Stimme. Als die Zukunft des Clubs auf dem Spiel steht, kämpft sie nicht nur für ihren Traum, sondern auch für ihre neue Familie.",
+      "Die bestätigte Tour startet am 8. September 2028 im Berliner BlueMax Theater und bleibt dort bis 1. Oktober. Es folgen München im Deutschen Theater vom 4. bis 15. Oktober, Wien in der MuseumsQuartier Halle E vom 27. bis 29. Oktober, Duisburg im Theater am Marientor vom 3. bis 5. November, Bremen im Metropol Theater vom 23. bis 25. November und Frankfurt in der myticket Jahrhunderthalle vom 1. bis 3. Dezember. Die Gastspiele umfassen ausgewählte Vorstellungen, keinen täglichen Spielbetrieb.",
+      "Für München beginnt der Vorverkauf laut Pressemitteilung erst im Frühjahr 2027. Für die anderen fünf Städte werden bereits Tickets angeboten. Christina Aguilera ist nicht als Darstellerin angekündigt; die Besetzung der deutschsprachigen Tour wird gesondert bekanntgegeben. Alle Termine und Ticketinformationen findest du auf unserer Burlesque-Seite.",
+      "Das Szenenfoto und die Fotos in unserer Galerie stammen von der UK-Tour 2026. Sie vermitteln einen beispielhaften Eindruck: Bühnenbild, Kostüme, Ausstattung und Besetzung der deutschsprachigen Neuproduktion 2028 werden davon abweichen. Änderungen vorbehalten.",
+    ],
+    publishedAt: "2026-12-22",
+    musicalIds: ["burlesque"],
+    cities: ["Berlin", "München", "Wien", "Duisburg", "Bremen", "Frankfurt"],
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top01.webp",
+    imageAlt: "BURLESQUE: Ensemble vor dem goldenen Schriftzug – Szenenfoto der UK-Tour 2026",
+    imageCredit: "UK-Tour 2026 · Beispielhafte Darstellung; Bühnenbild, Kostüme, Ausstattung und Besetzung der Neuproduktion 2028 werden abweichen.",
+    imagePosition: "center center",
+    instagram: BURLESQUE_INSTAGRAM,
+    sourceName: "ShowSlot · Pressemitteilung und Tourinformationen",
+  },
   {
     slug: "dracula-star-cast-borchert-ammann-strocchi-2027-2028",
     title: "DRACULA: Drei Musical-Stars für die Tour 2027/2028",

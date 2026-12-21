@@ -18,7 +18,8 @@ describe("MusicalInstagramSection – beibehaltene, nicht auf Detailseiten einge
     const article = getNewsBySlug("dracula-star-cast-borchert-ammann-strocchi-2027-2028")!;
     expect(article.instagram).toEqual(DRACULA_CAST_INSTAGRAM);
     expect(getMusicalInstagramPosts("dracula")).toEqual([article.instagram]);
-    expect(getLatestNews()[0]).toBe(article);
+    expect(getLatestNews()).toContain(article);
+    expect(getLatestNews()[0].slug).toBe("burlesque-musical-tour-2028");
   });
 
   it("zeigt ohne Einwilligung nur Erklärung und bewusste Optionen, keine Meta-Ressource", () => {
@@ -27,7 +28,9 @@ describe("MusicalInstagramSection – beibehaltene, nicht auf Detailseiten einge
     expect(html).toContain("@draculamusical.de");
     expect(html).toContain("Datenschutz-Einstellungen öffnen");
     expect(html).toContain('href="https://www.instagram.com/reel/DhN9zThBxl6/"');
-    expect(html).not.toMatch(/<iframe|<script|<img|rel="(?:preload|preconnect|dns-prefetch)"/);
+    expect(html).toContain(DRACULA_CAST_INSTAGRAM.previewImage!);
+    expect(html).not.toMatch(/<iframe|<script|<video[^>]*\ssrc=|rel="(?:preload|preconnect|dns-prefetch)"/);
+    expect(html).not.toMatch(/\bsrc="https:\/\/(?:[^/]+\.)?(?:instagram|cdninstagram|facebook|fbcdn)\./);
   });
 
   it.each(["mj", "koenig-der-loewen", "unbekannt", "tarzan"])("zeigt für %s weder fremde Beiträge noch leere Abschnitte", (id) => {

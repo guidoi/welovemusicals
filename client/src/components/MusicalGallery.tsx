@@ -6,10 +6,13 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, Expand, Instagram, Play, X } from "lucide-react";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import InstagramEmbed from "./InstagramEmbed";
+import HoverVideoPreview from "./HoverVideoPreview";
+import { getInstagramPreviewImage } from "./hover-video-preview";
 import "./MusicalGallery.css";
 
 interface MusicalGalleryProps {
   images: MusicalGalleryImage[];
+  notice?: string;
   // Bestehende Aufrufe bleiben kompatibel; Originalformat gilt in der Großansicht.
   preserveAspectRatio?: boolean;
   instagramPosts?: readonly MusicalInstagramPost[];
@@ -45,7 +48,7 @@ function GalleryInstagramDialog({ post, onClose, openerRef }: {
             <Dialog.Close className="musical-gallery-arrow" aria-label="Instagram-Ansicht schließen"><X size={24} /></Dialog.Close>
           </div>
           <div className="musical-gallery-instagram-content">
-            <InstagramEmbed {...post} />
+            <InstagramEmbed {...post} previewVideo={undefined} />
           </div>
         </Dialog.Content>
       </Dialog.Portal>
@@ -53,7 +56,7 @@ function GalleryInstagramDialog({ post, onClose, openerRef }: {
   );
 }
 
-export default function MusicalGallery({ images, instagramPosts = EMPTY_INSTAGRAM_POSTS }: MusicalGalleryProps) {
+export default function MusicalGallery({ images, notice, instagramPosts = EMPTY_INSTAGRAM_POSTS }: MusicalGalleryProps) {
   const photos = images ?? [];
   const posts = useMemo(() => instagramPosts.filter(post => parseInstagramUrl(post.url)), [instagramPosts]);
   const total = photos.length + posts.length;
@@ -117,6 +120,7 @@ export default function MusicalGallery({ images, instagramPosts = EMPTY_INSTAGRA
     <section data-visual-surface="gallery" data-testid="musical-gallery" className="musical-tone-section musical-gallery py-12 mb-8 md:py-16 md:mb-0">
       <div className="container max-w-6xl px-4">
         <h2 className="text-3xl font-bold mb-8 text-foreground text-center">Einblicke in die Show</h2>
+        {notice && <p className="text-sm leading-relaxed text-white text-center max-w-3xl mx-auto mb-6">{notice}</p>}
         <div ref={railRef} onScroll={updateScrollState} className="musical-gallery-rail" data-testid="gallery-rail">
           {photos.map((image, index) => (
             <button
@@ -139,7 +143,7 @@ export default function MusicalGallery({ images, instagramPosts = EMPTY_INSTAGRA
             <button
               key={post.url}
               type="button"
-              className="musical-gallery-card musical-gallery-instagram-card"
+              className={`musical-gallery-card musical-gallery-instagram-card${getInstagramPreviewImage(post.previewImage) ? " musical-gallery-instagram-card--preview" : ""}`}
               data-testid="gallery-instagram"
               aria-label={`Instagram-Reel ansehen: ${post.title}`}
               aria-haspopup="dialog"
@@ -148,12 +152,13 @@ export default function MusicalGallery({ images, instagramPosts = EMPTY_INSTAGRA
                 setActiveInstagramIndex(index);
               }}
             >
+              <HoverVideoPreview {...post} disabled={Boolean(activePhoto || activeInstagram)} />
               <span className="musical-gallery-instagram-label"><Instagram size={18} aria-hidden="true" /> Instagram-Reel</span>
               <span className="musical-gallery-instagram-play" aria-hidden="true"><Play size={32} /></span>
               <span className="musical-gallery-instagram-copy">
                 <span className="musical-gallery-instagram-title">{post.title}</span>
                 <span className="musical-gallery-instagram-account">{post.account}</span>
-                <span className="musical-gallery-instagram-note">Erst nach deiner Zustimmung laden</span>
+                <span className="musical-gallery-instagram-note">{post.previewVideo ? "Kurze stumme Vorschau · Instagram erst nach Zustimmung und Ladeklick" : "Erst nach deiner Zustimmung laden"}</span>
               </span>
             </button>
           ))}

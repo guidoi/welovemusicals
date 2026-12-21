@@ -1,7 +1,9 @@
 import React, { useEffect, useId, useState } from "react";
 import { ExternalLink, Instagram, Play, ShieldCheck } from "lucide-react";
 import { useConsent } from "@/contexts/ConsentContext";
-import { getInstagramPreviewImage, parseInstagramUrl } from "@/lib/instagram";
+import { parseInstagramUrl } from "@/lib/instagram";
+import HoverVideoPreview from "./HoverVideoPreview";
+import { getInstagramPreviewImage } from "./hover-video-preview";
 import "./InstagramEmbed.css";
 
 export interface InstagramEmbedProps {
@@ -10,6 +12,7 @@ export interface InstagramEmbedProps {
   account: string;
   previewImage?: string;
   previewAlt?: string;
+  previewVideo?: string;
 }
 
 /** One editorially selected post, never an automatic feed or Instagram script. */
@@ -25,6 +28,7 @@ function InstagramPostEmbed({
   account,
   previewImage,
   previewAlt = "",
+  previewVideo,
 }: InstagramEmbedProps) {
   const { consent, openSettings } = useConsent();
   const [activated, setActivated] = useState(false);
@@ -75,18 +79,7 @@ function InstagramPostEmbed({
         </div>
       ) : (
         <div className={`instagram-embed__preview${preview ? " instagram-embed__preview--image" : ""}`}>
-          {preview && (
-            <img
-              className="instagram-embed__image"
-              src={preview}
-              alt={previewAlt}
-              width="540"
-              height="720"
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-            />
-          )}
+          {preview && <HoverVideoPreview previewImage={preview} previewAlt={previewAlt} previewVideo={previewVideo} />}
           <div className="instagram-embed__prompt">
             <span className="instagram-embed__symbol" aria-hidden="true">
               <Instagram size={30} />
@@ -124,7 +117,8 @@ function InstagramPostEmbed({
 
       <div className="instagram-embed__details">
         <p className="instagram-embed__privacy" id={descriptionId}>
-          Erst beim Laden entsteht eine Verbindung zu Instagram/Meta. Dabei können
+          {preview && <>Das eigene Standbild{previewVideo ? " und die kurze stumme redaktionelle Vorschau werden" : " wird"} von unserem CDN geladen, ohne Verbindung zu Instagram/Meta. Der vollständige Beitrag ist optional. </>}
+          Erst beim Laden des Instagram-Beitrags entsteht eine Verbindung zu Instagram/Meta. Dabei können
           deine IP-Adresse und Geräteinformationen übermittelt werden, auch in
           Drittländer. Mehr dazu im <a href="/datenschutz">Datenschutz</a>.
         </p>
