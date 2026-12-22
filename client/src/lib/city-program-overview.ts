@@ -20,5 +20,5 @@ export function getCityProgramOverview(
     .map((entry) => entry.venue.trim().toLocaleLowerCase("de-DE"))
     .filter(Boolean));
   if (program.length <= 1 || venues.size <= 1) return [];
-  return program.slice(0, 6);
+  return program;
 }

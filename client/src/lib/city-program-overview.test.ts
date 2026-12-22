@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { MusicalTourDate } from "./data";
+import { getActiveMusicalsByCity, type MusicalTourDate } from "./data";
 import { getCityProgramOverview } from "./city-program-overview";
 
 const today = "2026-12-12";
@@ -37,9 +37,24 @@ describe("Zusätzliche Stadt-Terminübersicht", () => {
     expect(JSON.stringify(shows)).toBe(original);
   });
 
-  it("entscheidet vor der bisherigen Sechser-Begrenzung anhand des ganzen lokalen Programms", () => {
+  it("zeigt das vollständige lokale Programm auch mit mehr als sechs Einträgen", () => {
     const dates = Array.from({ length: 7 }, (_, index) => date(index === 6 ? "Zweites Theater" : "Erstes Theater", `2027-01-0${index + 1}`));
-    expect(getCityProgramOverview("Bremen", [{ title: "A", tourDates: dates }], today)).toHaveLength(6);
+    const result = getCityProgramOverview("Bremen", [{ title: "A", tourDates: dates }], today);
+    expect(result).toHaveLength(7);
+    expect(result.at(-1)).toMatchObject({ venue: "Zweites Theater", label: "07.01.2027" });
+  });
+
+  it("zeigt alle elf Berliner Shows einschließlich Burlesque und Titanic statt nur der ersten sechs", () => {
+    const shows = getActiveMusicalsByCity("Berlin");
+    const before = JSON.stringify(shows);
+    const result = getCityProgramOverview("Berlin", shows, "2026-12-22");
+    expect(shows).toHaveLength(11);
+    expect(result).toHaveLength(11);
+    expect(new Set(result.map(entry => entry.title))).toEqual(new Set(shows.map(show => show.title)));
+    expect(result.find(entry => entry.title === "BURLESQUE")).toMatchObject({ venue: "BlueMax Theater", label: "08.09.2028 – 01.10.2028" });
+    expect(result.find(entry => entry.title === "TITANIC – DIE LETZTE NACHT")).toMatchObject({ venue: "BlueMax Theater", label: "14.01.2028 – 06.02.2028" });
+    expect(result.map(entry => entry.startDate)).toEqual(result.map(entry => entry.startDate).sort());
+    expect(JSON.stringify(shows)).toBe(before);
   });
 
   it("zählt weder beendete Gastspiele noch Termine anderer Städte als zweite Spielstätte", () => {
