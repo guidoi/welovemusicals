@@ -76,7 +76,7 @@ export default function MusicalCard({ musical, index = 0, anchorId, showLocation
             data-testid="teaser-image"
             data-homepage-artwork={isHomepageArtwork || undefined}
             data-full-landscape-artwork={usesFullLandscapeArtwork || undefined}
-            className="relative aspect-[16/10] overflow-hidden bg-black"
+            className={`relative ${musical.id === "titanic" ? "aspect-[350/193] md:aspect-[16/10]" : "aspect-[16/10]"} overflow-hidden bg-black`}
           >
             <img
               src={teaserImage}

@@ -34,6 +34,21 @@ describe("Vollständige Querkeyvisuals nach Nutzerpräzisierung22.12.2026", () =
     });
   }
 
+  it.each([undefined, "Berlin", "Wien"])("Titanic füllt mobil die abgerundete Bildfläche ohne Balken oder Beschnitt im Kontext %s", locationCity => {
+    const show = getMusicalBySlug("titanic")!;
+    const html = renderToStaticMarkup(<MusicalCard musical={show} locationCity={locationCity} />);
+    expect(html).toContain('class="relative aspect-[350/193] md:aspect-[16/10] overflow-hidden bg-black"');
+    expect(html).toContain("card-spotlight overflow-hidden rounded-xl");
+    expect(firstImage(html)).toContain('class="h-full w-full object-contain"');
+    expect(firstImage(html)).toContain(`src="${show.keyvisual}"`);
+    expect(firstImage(html)).not.toMatch(/object-cover|scale-105/);
+    expect(html).toContain("Infos &amp; Tickets");
+    expect(html).toContain('href="/musical/titanic"');
+    const burlesque = renderToStaticMarkup(<MusicalCard musical={getMusicalBySlug("burlesque")!} />);
+    expect(burlesque).toContain('class="relative aspect-[16/10] overflow-hidden bg-black"');
+    expect(burlesque).not.toContain("aspect-[350/193]");
+  });
+
   it("erhält Quelle, Cover-Crop, Motivposition und Hoverzoom sämtlicher anderer aktiver Karten", () => {
     const others = getActiveMusicals().filter(show => !["burlesque", "titanic"].includes(show.id));
     expect(others.length).toBeGreaterThan(15);
