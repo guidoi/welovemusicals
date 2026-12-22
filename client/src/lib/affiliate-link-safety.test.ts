@@ -32,6 +32,18 @@ describe("Affiliate-Link-Sicherheitsnetz", () => {
     expect(getAffiliateOverridePartner("https://www.awin1.com/cread.php?s=4882557&v=111888&q=614186&r=2865727")).toBe("atg");
   });
 
+  it("erkennt das eigene Oeticket-Programm13859 getrennt von Eventim und behält den passenden Fehler-Fallback", () => {
+    const oeticket = `https://www.awin1.com/cread.php?awinmid=13859&awinaffid=2865727&ued=${encodeURIComponent("https://www.oeticket.com/artist/dracula-das-musical/?cityname=Wien")}`;
+    expect(getAffiliateOverridePartner(oeticket)).toBe("awin");
+    expect(getSafeAffiliateTicketLink(oeticket)).toEqual({ url: oeticket, usedFallback: false });
+    expect(getAffiliateOverridePartner(awinWrappedEventim)).toBe("eventim");
+    expect(getSafeAffiliateTicketLink(oeticket.replace("awinaffid=2865727", "awinaffid=wrong"))).toEqual({
+      url: "https://www.oeticket.com/",
+      usedFallback: true,
+      reason: "invalid-affiliate-parameters",
+    });
+  });
+
   it("behält gültige direkte Stage- und Awin-Ziele unverändert", () => {
     expect(isSafeAffiliateTicketUrl(directStage)).toBe(true);
     expect(isSafeAffiliateTicketUrl(tradeDoublerCampaign)).toBe(true);

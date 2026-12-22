@@ -21,6 +21,14 @@ const dracula = musicals.find(({ id }) => id === "dracula")!;
 const byDateAndCity = (first: { startDate: string; city: string }, second: { startDate: string; city: string }) =>
   first.startDate.localeCompare(second.startDate) || first.city.localeCompare(second.city, "de");
 
+// Nur die vier am22.12. freigegebenen Oeticket-URLs für diesen historischen
+// Quellenvergleich zurückführen. Die neuen exakten Ziele schützt oeticket-affiliate.test.
+function withHistoricalOeticketUrl<T extends { city: string; startDate: string; eventimUrl: string }>(stop: T): T {
+  if (!["Wien|2027-11-23", "Wien|2028-01-27", "Graz|2028-01-21", "Innsbruck|2027-12-10"].includes(`${stop.city}|${stop.startDate}`)) return stop;
+  const original = tourFixture.confirmedTourDates.find(date => date.city === stop.city && date.startDate === stop.startDate)!;
+  return { ...stop, eventimUrl: original.eventimUrl };
+}
+
 function expectAlternatingCast(text: string) {
   for (const name of CAST) expect(text).toContain(name);
   expect(text).toContain("2027/2028");
@@ -53,7 +61,7 @@ describe("Dracula – autorisierte Cast- und Touraktualisierung vom 21.12.2026",
     }
     const confirmed = dracula.tourDates!.filter(({ confirmationPending }) => !confirmationPending);
     expect(confirmed).toHaveLength(20);
-    expect([...confirmed].sort(byDateAndCity))
+    expect(confirmed.map(withHistoricalOeticketUrl).sort(byDateAndCity))
       .toEqual([...tourFixture.confirmedTourDates].sort(byDateAndCity));
     expect(dracula.tourDates).toHaveLength(20);
     expect(new Set(dracula.tourDates!.map(({ city }) => city)).size).toBe(18);
@@ -62,7 +70,7 @@ describe("Dracula – autorisierte Cast- und Touraktualisierung vom 21.12.2026",
   it("entfernt nur Innsbrucks unbestätigten Aprilblock und zeigt genau das unveränderte Dezembergastspiel im Stadtprogramm", () => {
     const confirmedDecember = tourFixture.confirmedTourDates.find(({ city }) => city === "Innsbruck")!;
     expect(dracula.tourDates!.filter(({ confirmationPending }) => confirmationPending)).toEqual([]);
-    expect(dracula.tourDates!.filter(({ city }) => city === "Innsbruck")).toEqual([confirmedDecember]);
+    expect(dracula.tourDates!.filter(({ city }) => city === "Innsbruck").map(withHistoricalOeticketUrl)).toEqual([confirmedDecember]);
     const program = getCityCardProgram(dracula, "Innsbruck", TODAY);
     expect(program).toEqual([
       { venue: confirmedDecember.venue, startDate: "2027-12-10", endDate: "2027-12-11", label: "10.12.2027 – 11.12.2027" },
@@ -126,14 +134,14 @@ describe("Dracula – autorisierte Cast- und Touraktualisierung vom 21.12.2026",
 });
 
 describe("Dracula – neue Star-Cast-News", () => {
-  it("veröffentlicht genau eine neue Meldung am 21.12.2026 nur für Dracula und sortiert sie überall zuerst", () => {
+  it("erhält die echten Veröffentlichungsdaten und stellt die Cast-Meldung auf ausdrücklichen Nutzerwunsch vor Burlesque", () => {
     const article = getNewsBySlug(CAST_NEWS_SLUG);
     expect(article).toBeDefined();
     expect(NEWS_ARTICLES.filter(({ slug }) => slug === CAST_NEWS_SLUG)).toHaveLength(1);
     expect(article).toMatchObject({ slug: CAST_NEWS_SLUG, publishedAt: TODAY, musicalIds: ["dracula"] });
-    expect(getNewsArticles()[0]?.slug).toBe(CAST_NEWS_SLUG);
+    expect(getNewsArticles().slice(0, 2).map(({ slug }) => slug)).toEqual([CAST_NEWS_SLUG, "burlesque-musical-tour-2028"]);
     expect(getLatestNews(3)).toHaveLength(3);
-    expect(getLatestNews(3)[0]?.slug).toBe(CAST_NEWS_SLUG);
+    expect(getLatestNews(3).slice(0, 2).map(({ slug }) => slug)).toEqual([CAST_NEWS_SLUG, "burlesque-musical-tour-2028"]);
     expect(getNewsForMusical("dracula")[0]?.slug).toBe(CAST_NEWS_SLUG);
     for (const musical of musicals.filter(({ id }) => id !== "dracula")) {
       expect(getNewsForMusical(musical.id).some(({ slug }) => slug === CAST_NEWS_SLUG)).toBe(false);
@@ -169,7 +177,7 @@ describe("Dracula – neue Star-Cast-News", () => {
   });
 
   it("behält die drei bisherigen Meldungen mit ihren stabilen URLs, Überschriften, Veröffentlichungen und Showzuordnungen", () => {
-    expect(NEWS_ARTICLES.filter(({ slug }) => slug !== CAST_NEWS_SLUG)
+    expect(NEWS_ARTICLES.filter(({ slug }) => slug !== CAST_NEWS_SLUG && slug !== "burlesque-musical-tour-2028")
       .map(({ slug, title, publishedAt, musicalIds }) => ({ slug, title, publishedAt, musicalIds })))
       .toEqual([
         { slug: "zurueck-in-die-zukunft-musical-stuttgart-2027", title: "ZURÜCK IN DIE ZUKUNFT kommt 2027 nach Stuttgart", publishedAt: "2026-11-28", musicalIds: ["ziz"] },

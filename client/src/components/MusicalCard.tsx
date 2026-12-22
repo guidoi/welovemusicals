@@ -28,7 +28,12 @@ interface MusicalCardProps {
 export default function MusicalCard({ musical, index = 0, anchorId, showLocation = true, locationCity, filterAnimationKey }: MusicalCardProps) {
   const hasActiveSale = isSaleActive(musical.sale);
   const reduceMotion = useReducedMotion();
-  const isHomepageArtwork = Boolean(musical.homepageArtworkImage);
+  // Diese gelieferten Querkeyvisuals enthalten Schrift bis an den Bildrand.
+  const usesFullLandscapeArtwork = musical.id === "burlesque" || musical.id === "titanic";
+  const teaserImage = usesFullLandscapeArtwork
+    ? musical.keyvisual ?? musical.image
+    : musical.homepageArtworkImage ?? musical.image;
+  const isHomepageArtwork = !usesFullLandscapeArtwork && Boolean(musical.homepageArtworkImage);
   const ticketProviderBrand = getTicketProviderBrand(musical.slug, musical.eventimUrl);
   const experienceCategory = getExperienceCategory(musical.experienceCategory);
   const additionalExperienceCategories = getMusicalExperienceCategories(musical)
@@ -70,12 +75,15 @@ export default function MusicalCard({ musical, index = 0, anchorId, showLocation
           <div
             data-testid="teaser-image"
             data-homepage-artwork={isHomepageArtwork || undefined}
+            data-full-landscape-artwork={usesFullLandscapeArtwork || undefined}
             className="relative aspect-[16/10] overflow-hidden bg-black"
           >
             <img
-              src={musical.homepageArtworkImage ?? musical.image}
+              src={teaserImage}
               alt={musical.title}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className={usesFullLandscapeArtwork
+                ? "h-full w-full object-contain"
+                : "h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"}
               style={isHomepageArtwork && musical.homepageArtworkObjectPosition ? { objectPosition: musical.homepageArtworkObjectPosition } : undefined}
               data-homepage-artwork-position={isHomepageArtwork ? musical.homepageArtworkObjectPosition : undefined}
               loading="lazy"

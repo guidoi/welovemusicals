@@ -11,6 +11,7 @@ import { getMusicalVisualThemeForeground } from "./musical-visual-theme";
 import { getAwinShowCampaign } from "@/components/AwinShowCampaignBanner";
 import TourDates from "@/components/TourDates";
 import MusicalGallery from "@/components/MusicalGallery";
+import { getSafeAffiliateTicketLink } from "./affiliate-link-safety";
 
 const show = getMusicalBySlug("burlesque")!;
 const blocks = [
@@ -21,6 +22,17 @@ const blocks = [
   ["Bremen", "Metropol Theater", "2028-11-23", "2028-11-25"],
   ["Frankfurt", "myticket Jahrhunderthalle", "2028-12-01", "2028-12-03"],
 ];
+
+const germanTicketTargets = [
+  ["Berlin", "berlin"],
+  ["Bremen", "bremen"],
+  ["Duisburg", "duisburg"],
+  ["Frankfurt", "frankfurt"],
+] as const;
+const getGermanTicketUrl = (citySlug: string) =>
+  `https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&ued=${encodeURIComponent(`https://www.eventim.de/artist/burlesque-das-musical/?cityname=${citySlug}`)}&clickref=burlesque-${citySlug}-dates`;
+const viennaDestination = "https://www.oeticket.com/noapp/event/burlesque-das-musical-museumsquartier-wien-22402374/";
+const viennaTicketUrl = `https://www.awin1.com/cread.php?awinmid=13859&awinaffid=2865727&ued=${encodeURIComponent(viennaDestination)}&clickref=burlesque-wien-dates`;
 
 describe("BURLESQUE – neue Show vom 21.12.2026", () => {
   it("aktiviert die neue Show einmalig als dreizehnten Top ohne alphabetischen Rest-Doppelgänger", () => {
@@ -54,6 +66,7 @@ describe("BURLESQUE – neue Show vom 21.12.2026", () => {
   it("behält München bestätigt, zeigt den angekündigten Vorverkauf und behauptet keine Buchbarkeit", () => {
     const munich = show.tourDates!.find(date => date.city === "München")!;
     expect(munich.bookingAvailable).toBe(false);
+    expect(munich.eventimUrl).toBe("https://www.awin1.com/awclick.php?gid=492097&mid=11388&awinaffid=2865727&linkid=3694861&clickref=burlesque-muenchen-dates");
     expect(munich.confirmationPending).not.toBe(true);
     expect(munich.priceFrom).toBeUndefined();
     expect(getCityCardProgram(show, "München")[0].label).toContain("Vorverkauf ab Frühjahr 2027");
@@ -64,14 +77,72 @@ describe("BURLESQUE – neue Show vom 21.12.2026", () => {
     expect(html).not.toContain(">Tickets sichern</a>");
   });
 
-  it("verwendet den gelieferten Textlink einschließlich aller unveränderten Partnerkennungen", () => {
-    const urls = [show.eventimUrl, show.keyvisualLink, show.awinHeroUrl, show.awinStickyUrl, show.awinBoxUrl, ...show.tourDates!.map(date => date.eventimUrl)];
-    for (const value of urls) {
-      const url = new URL(value!);
-      expect(url.origin + url.pathname).toBe("https://www.awin1.com/awclick.php");
-      expect(Object.fromEntries(Array.from(url.searchParams).filter(([key]) => key !== "clickref"))).toEqual({ gid: "492097", mid: "11388", awinaffid: "2865727", linkid: "3694861" });
-      expect(url.searchParams.get("clickref")).toMatch(/^burlesque-/);
-    }
+  it.each([
+    ["eventimUrl", "burlesque-ticket"],
+    ["keyvisualLink", "burlesque-keyvisual"],
+    ["awinHeroUrl", "burlesque-hero"],
+    ["awinStickyUrl", "burlesque-sticky"],
+    ["awinBoxUrl", "burlesque-box"],
+  ] as const)("erhält den allgemeinen Textlink %s mit exakten Partnerkennungen und Placement", (field, clickref) => {
+    const value = show[field]!;
+    expect(value).toBe(`https://www.awin1.com/awclick.php?gid=492097&mid=11388&awinaffid=2865727&linkid=3694861&clickref=${clickref}`);
+    const url = new URL(value);
+    expect(url.origin + url.pathname).toBe("https://www.awin1.com/awclick.php");
+    expect(Array.from(url.searchParams)).toEqual([
+      ["gid", "492097"], ["mid", "11388"], ["awinaffid", "2865727"], ["linkid", "3694861"], ["clickref", clickref],
+    ]);
+    expect(getSafeAffiliateTicketLink(value)).toEqual({ url: value, usedFallback: false });
+  });
+
+  it.each(germanTicketTargets)("verwendet für %s ausschließlich das eigene AWIN-Ziel mit passendem cityname", (city, citySlug) => {
+    const date = show.tourDates!.find(date => date.city === city)!;
+    expect(date.bookingAvailable).not.toBe(false);
+    expect(date.eventimUrl).toBe(getGermanTicketUrl(citySlug));
+    const url = new URL(date.eventimUrl);
+    const destination = `https://www.eventim.de/artist/burlesque-das-musical/?cityname=${citySlug}`;
+    expect(url.origin + url.pathname).toBe("https://www.awin1.com/cread.php");
+    // Exakte Parameterlisten schließen doppelte/fremde Affiliate- und UTM-Kennungen aus.
+    expect(Array.from(url.searchParams)).toEqual([
+      ["awinmid", "11388"], ["awinaffid", "2865727"], ["ued", destination], ["clickref", `burlesque-${citySlug}-dates`],
+    ]);
+    const target = new URL(url.searchParams.get("ued")!);
+    expect(target.origin + target.pathname).toBe("https://www.eventim.de/artist/burlesque-das-musical/");
+    expect(Array.from(target.searchParams)).toEqual([["cityname", citySlug]]);
+    expect(url.hash).toBe("");
+    expect(target.hash).toBe("");
+    expect(getSafeAffiliateTicketLink(date.eventimUrl)).toEqual({ url: date.eventimUrl, usedFallback: false });
+  });
+
+  it("verwendet für Wien das freigegebene Oeticket-Awin-Programm und das unveränderte saubere Eventziel", () => {
+    const vienna = show.tourDates!.find(date => date.city === "Wien")!;
+    expect(vienna.bookingAvailable).not.toBe(false);
+    expect(vienna.eventimUrl).toBe(viennaTicketUrl);
+    const url = new URL(vienna.eventimUrl);
+    expect(Array.from(url.searchParams)).toEqual([
+      ["awinmid", "13859"], ["awinaffid", "2865727"], ["ued", viennaDestination], ["clickref", "burlesque-wien-dates"],
+    ]);
+    expect(new URL(url.searchParams.get("ued")!).search).toBe("");
+    expect(url.hash).toBe("");
+    expect(getSafeAffiliateTicketLink(vienna.eventimUrl)).toEqual({ url: viennaTicketUrl, usedFallback: false });
+  });
+
+  it.each([
+    ...germanTicketTargets.map(([city, slug]) => [city, getGermanTicketUrl(slug)] as const),
+    ["Wien", viennaTicketUrl] as const,
+  ])("rendert für %s im echten TourDates-SSR unverändert genau das freigegebene Ticketziel", (city, expectedUrl) => {
+    const [, venue, startDate, endDate] = blocks.find(([blockCity]) => blockCity === city)!;
+    const html = renderToStaticMarkup(
+      <TourDates tourDates={show.tourDates!} musicalId="burlesque" selectedCity={city}
+        onTicketClick={() => { throw new Error("SSR darf keinen Ticketklick auslösen"); }} />,
+    );
+    expect(Array.from(html.matchAll(/data-tour-city="([^"]+)"/g), match => match[1])).toEqual([city]);
+    expect(html).toContain(venue);
+    expect(html).toContain(`${startDate.split("-").reverse().join(".")} – ${endDate.split("-").reverse().join(".")}`);
+    const ticketAnchors = Array.from(html.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>Tickets sichern<\/a>/g));
+    expect(ticketAnchors).toHaveLength(1);
+    expect(ticketAnchors[0][1]).toBe(expectedUrl.replaceAll("&", "&amp;"));
+    expect(ticketAnchors[0][0]).toContain('target="_blank"');
+    expect(ticketAnchors[0][0]).toContain('rel="noopener sponsored"');
   });
 
   it("übernimmt beide nativen Originalbanner mit exakten Click- und Impression-URLs", () => {
@@ -114,6 +185,18 @@ describe("BURLESQUE – neue Show vom 21.12.2026", () => {
     expect(byCity("Berlin").offers.price).toBe("59.99");
     expect(byCity("München")).not.toHaveProperty("offers");
     for (const city of ["Wien", "Duisburg", "Bremen", "Frankfurt"]) expect(byCity(city).offers.price).toBe("39.99");
+  });
+
+  it.each([
+    ...germanTicketTargets.map(([city, slug]) => [city, getGermanTicketUrl(slug)] as const),
+    ["Wien", viennaTicketUrl] as const,
+  ])("erhält für %s trotz direktem Ticketziel die bestehende interne Schema-URL", (city, expectedUrl) => {
+    const date = show.tourDates!.find(date => date.city === city)!;
+    const events = getMusicalEventSchemas(show, { today: "2026-12-22", priceFrom: show.priceFrom }) as any[];
+    const event = events.find(event => event.location.address.addressLocality === city)!;
+    expect(date.eventimUrl).toBe(expectedUrl);
+    expect(event.offers.url).toBe("https://welovemusicals.com/musical/burlesque");
+    expect(event.mainEntityOfPage).toEqual({ "@id": "https://welovemusicals.com/musical/burlesque" });
   });
 
   it("verknüpft die neue News mit Show und UK-Szenenfoto ohne Christina-Auftritt zu versprechen", () => {

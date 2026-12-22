@@ -134,9 +134,16 @@ function compareNews(a: NewsArticle, b: NewsArticle): number {
   return NEWS_ARTICLES.indexOf(a) - NEWS_ARTICLES.indexOf(b);
 }
 
-/** Alle Meldungen, neueste zuerst. */
+/** Neueste zuerst; redaktioneller Platztausch Dracula/Burlesque auf Nutzerwunsch22.12.2026. */
 export function getNewsArticles(catalog: NewsArticle[] = NEWS_ARTICLES): NewsArticle[] {
-  return [...catalog].sort(compareNews);
+  const articles = [...catalog].sort(compareNews);
+  const dracula = articles.findIndex(({ slug }) => slug === "dracula-star-cast-borchert-ammann-strocchi-2027-2028");
+  const burlesque = articles.findIndex(({ slug }) => slug === "burlesque-musical-tour-2028");
+  // Nur diese zwei Plätze tauschen; andere Meldungen und echte Publikationsdaten bleiben erhalten.
+  if (burlesque >= 0 && dracula > burlesque) {
+    [articles[burlesque], articles[dracula]] = [articles[dracula], articles[burlesque]];
+  }
+  return articles;
 }
 
 export function getNewsBySlug(slug: string, catalog: NewsArticle[] = NEWS_ARTICLES): NewsArticle | undefined {

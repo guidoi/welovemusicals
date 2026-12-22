@@ -1,4 +1,4 @@
-import { AWIN_PUBLISHER_ID } from "./data";
+import { AWIN_OETICKET_MERCHANT_ID, AWIN_PUBLISHER_ID } from "./data";
 
 export type AffiliateFallbackReason = "invalid-url" | "unsupported-destination" | "invalid-affiliate-parameters";
 export type AffiliateOverridePartner = "stage" | "tradedoubler" | "awin" | "atg" | "eventim" | "other";
@@ -114,6 +114,7 @@ export function getAffiliateOverridePartner(value: string | undefined): Affiliat
   if (parsed.hostname.endsWith("atgtickets.de")) return "atg";
   if (parsed.hostname === AWIN_HOST) {
     const merchantId = parsed.searchParams.get("mid") ?? parsed.searchParams.get("v");
+    if ((parsed.searchParams.get("awinmid") ?? merchantId) === AWIN_OETICKET_MERCHANT_ID) return "awin";
     return merchantId === "111888" ? "atg" : "eventim";
   }
   if (parsed.hostname.endsWith("eventim.de")) return "eventim";
@@ -129,6 +130,7 @@ function fallbackFor(value: string | undefined): string {
   if (hostname?.endsWith("atgtickets.de")) return OFFICIAL_FALLBACKS.atg;
   if (hostname === AWIN_HOST) {
     const merchantId = tryParseUrl(value)?.searchParams.get("mid") ?? tryParseUrl(value)?.searchParams.get("v");
+    if ((tryParseUrl(value)?.searchParams.get("awinmid") ?? merchantId) === AWIN_OETICKET_MERCHANT_ID) return OFFICIAL_FALLBACKS.oeticket;
     return merchantId === "111888" ? OFFICIAL_FALLBACKS.atg : OFFICIAL_FALLBACKS.eventim;
   }
   if (hostname?.endsWith("oeticket.com")) return OFFICIAL_FALLBACKS.oeticket;

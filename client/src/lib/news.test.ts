@@ -48,6 +48,38 @@ describe("News-Datenbestand", () => {
     expect(getNewsBySlug("nope", catalog)).toBeUndefined();
   });
 
+  it("tauscht Dracula-Star-Cast und Burlesque zentral, ohne andere Meldungen oder Datumsfelder zu verändern", () => {
+    const before = JSON.stringify(NEWS_ARTICLES);
+    const ordered = getNewsArticles();
+    expect(ordered.map(({ slug }) => slug)).toEqual([
+      "dracula-star-cast-borchert-ammann-strocchi-2027-2028",
+      "burlesque-musical-tour-2028",
+      "zurueck-in-die-zukunft-musical-stuttgart-2027",
+      "der-kleine-lord-musical-tournee-2027-2028",
+      "dracula-musical-tour-2027-2028-termine",
+    ]);
+    expect(getLatestNews(3)).toEqual(ordered.slice(0, 3));
+    expect(ordered[0].publishedAt).toBe("2026-12-21");
+    expect(ordered[1].publishedAt).toBe("2026-12-22");
+    expect(getNewsArticleSchema(ordered[0]).datePublished).toBe("2026-12-21");
+    expect(JSON.stringify(NEWS_ARTICLES)).toBe(before);
+  });
+
+  it("lässt spätere neue Meldungen vor dem getauschten Paar und mutiert auch fremde Kataloge nicht", () => {
+    const catalog = [sample("neue-meldung", "2027-01-01", []), ...NEWS_ARTICLES];
+    const before = [...catalog];
+    expect(getNewsArticles(catalog).slice(0, 3).map(({ slug }) => slug)).toEqual([
+      "neue-meldung", "dracula-star-cast-borchert-ammann-strocchi-2027-2028", "burlesque-musical-tour-2028",
+    ]);
+    expect(catalog).toEqual(before);
+  });
+
+  it.each(["dracula-star-cast-borchert-ammann-strocchi-2027-2028", "burlesque-musical-tour-2028", "unbekannt"])("erfindet ohne beide Tauschpartner keine Meldung: %s", (slug) => {
+    const catalog = NEWS_ARTICLES.filter(article => article.slug === slug);
+    expect(getNewsArticles(catalog)).toEqual(catalog);
+    expect(getLatestNews(3, catalog)).toEqual(catalog);
+  });
+
   it("zeigt Show-News und fällt sonst auf die neuesten allgemeinen News zurück", () => {
     const catalog = [sample("x", "2026-01-01", ["dracula"]), sample("y", "2026-02-01", ["ziz"])];
     expect(getNewsForMusical("dracula", 3, catalog)).toEqual([catalog[0]]);

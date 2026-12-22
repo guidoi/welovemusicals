@@ -8,8 +8,9 @@ import {
 
 describe("statische Trailer-Thumbnails", () => {
   it("ordnet allen hinterlegten Trailer-IDs eine statische Vorschau ohne YouTube-Abruf zu", () => {
-    expect(Object.keys(trailerThumbnailByVideoId)).toHaveLength(22);
+    expect(Object.keys(trailerThumbnailByVideoId)).toHaveLength(23);
     expect(getTrailerThumbnail("B0vHUyLx2Ac")).toBe("/images/show-visuals/trailer-thumbnails/fack-ju-goehte-scene.jpg");
+    expect(getTrailerThumbnail("KgfpQnHH_Jg")).toBe("https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/aHgwIjUJAAOyfhgG.webp");
     expect(getTrailerThumbnail("nicht-vorhanden")).toBeUndefined();
 
     Object.values(trailerThumbnailByVideoId).forEach((thumbnailUrl) => {
@@ -33,6 +34,7 @@ describe("statische Trailer-Thumbnails", () => {
       "-N3CbbBAyMM",
       "9zPIQ43Iwwc",
       "N5BdeG7SVug",
+      "KgfpQnHH_Jg",
     ]);
 
     [...sceneThumbnailVideoIds].forEach((videoId) => {

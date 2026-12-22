@@ -19,18 +19,20 @@ describe("Fack Ju Göhte Affiliate-Links – Terminpflege 04.12.2026", () => {
     expect(musical?.awinBoxUrl).toBe(`${expectedBase}fjg-box`);
   });
 
-  it("behält alle sieben aktuellen Stadtblöcke und ihre ursprünglichen Ticket-URLs exakt", () => {
+  it("behält alle sieben Stadtblöcke exakt und migriert nur Graz und Wien in das eigene Oeticket-Awin-Programm", () => {
     const musical = getMusicalBySlug("fack-ju-goehte")!;
     const eventim = "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=";
     const artist = "&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Ffack-ju-goehte-se-mjusicael%2F%3Fcityname%3D";
+    const oeticket = (city: string, clickref: string) =>
+      `https://www.awin1.com/cread.php?awinmid=13859&awinaffid=2865727&ued=${encodeURIComponent(`https://www.oeticket.com/artist/fack-ju-goehte-se-mjusicael/?cityname=${city}`)}&clickref=${clickref}`;
     expect(musical.tourDates).toEqual([
       { city: "Dresden", venue: "Messe", startDate: "2026-12-21", endDate: "2026-12-22", eventimUrl: `${eventim}fjg-dresden-dates${artist}Dresden` },
       { city: "Frankfurt", venue: "myticket Jahrhunderthalle", startDate: "2026-12-03", endDate: "2026-12-05", eventimUrl: `${eventim}fjg-frankfurt-dates${artist}Frankfurt` },
-      { city: "Graz", venue: "Helmut List Halle", startDate: "2026-12-25", endDate: "2026-12-27", eventimUrl: "https://www.oeticket.com/artist/fack-ju-goehte-se-mjusicael/?affiliate=J28&cityname=Graz" },
+      { city: "Graz", venue: "Helmut List Halle", startDate: "2026-12-25", endDate: "2026-12-27", eventimUrl: oeticket("Graz", "fjg-graz-dates") },
       { city: "Hildesheim", venue: "Halle 39", startDate: "2026-12-12", endDate: "2026-12-12", eventimUrl: `${eventim}fjg-hildesheim-dates${artist}Hildesheim` },
       { city: "Nürnberg", venue: "Meistersingerhalle", startDate: "2026-12-07", endDate: "2026-12-08", eventimUrl: `${eventim}fjg-nuernberg-dates${artist}N%C3%BCrnberg` },
       { city: "Stuttgart", venue: "Liederhalle – Hegel-Saal", startDate: "2026-12-17", endDate: "2026-12-19", eventimUrl: `${eventim}fjg-stuttgart-dates${artist}Stuttgart` },
-      { city: "Wien", venue: "Museumsquartier (Halle E)", startDate: "2026-12-29", endDate: "2027-01-03", eventimUrl: "https://www.oeticket.com/artist/fack-ju-goehte-se-mjusicael/?affiliate=J28&cityname=Wien" },
+      { city: "Wien", venue: "Museumsquartier (Halle E)", startDate: "2026-12-29", endDate: "2027-01-03", eventimUrl: oeticket("Wien", "fjg-wien-dates") },
     ]);
     expect(musical.cities).toEqual(musical.tourDates!.map(({ city }) => city));
   });

@@ -6,7 +6,7 @@
  * Alle Termine einer Stadt werden chronologisch untereinander angezeigt.
  * Abgelaufene Termine (endDate < heute) werden automatisch ausgeblendet.
  */
-import { getActiveCities, type MusicalTourDate, type MusicalSeasonAnnouncement } from "@/lib/data";
+import { AWIN_OETICKET_MERCHANT_ID, getActiveCities, type MusicalTourDate, type MusicalSeasonAnnouncement } from "@/lib/data";
 import SeasonAnnouncementCard from "@/components/SeasonAnnouncementCard";
 import TravelcircusTourCta from "@/components/TravelcircusTourCta";
 import type { TravelcircusOffer } from "@/lib/travelcircus-offers";
@@ -121,6 +121,7 @@ export default function TourDates({
       const host = url.hostname.toLowerCase().replace(/^www\./, "");
       if (host === "stage-entertainment.de") return host;
       if (host === "oeticket.com" || host === "ticketcorner.ch") return host;
+      if (host === "awin1.com" && url.searchParams.get("awinmid") === AWIN_OETICKET_MERCHANT_ID) return "oeticket.com";
       if (host === "awin1.com" && url.searchParams.get("awinmid") === "111888") return "atgtickets.de";
     } catch { /* Bei unbekannten Zielen keinen Anbieter erfinden. */ }
     const partner = getAffiliateOverridePartner(date.eventimUrl);

@@ -48,4 +48,35 @@ describe("Touranbieter-Hinweise", () => {
     expect(renderToStaticMarkup(<TourDates tourDates={[date("Hamburg", stage)]} />)).toContain("Weiterleitung zu stage-entertainment.de – Affiliate-Links");
     expect(renderToStaticMarkup(<TourDates tourDates={[date("Hamburg", "https://example.com/tickets")]} />)).toContain("Weiterleitung zu Ticketanbieter – Affiliate-Links");
   });
+
+  it("kennzeichnet das freigegebene Oeticket-Awin-Programm auch hinter dem Deeplink korrekt", () => {
+    const vienna = `https://www.awin1.com/cread.php?awinmid=13859&awinaffid=2865727&ued=${encodeURIComponent("https://www.oeticket.com/noapp/event/burlesque-das-musical-museumsquartier-wien-22402374/")}&clickref=burlesque-wien-dates`;
+    const tourDates = [date("Berlin", eventim), date("Wien", vienna)];
+    const all = renderToStaticMarkup(<TourDates musicalId="burlesque" tourDates={tourDates} />);
+    expect(all).toContain("Weiterleitung zu eventim.de / oeticket.com – Affiliate-Links");
+    expect(all).not.toContain("ohne Affiliate-Tracking");
+    expect(all).toContain(`href="${vienna.replaceAll("&", "&amp;")}"`);
+
+    const filtered = renderToStaticMarkup(<TourDates musicalId="burlesque" tourDates={tourDates} selectedCity="Wien" />);
+    expect(filtered).toContain("Weiterleitung zu oeticket.com – Affiliate-Links");
+    expect(filtered).not.toContain("ohne Affiliate-Tracking");
+    expect(filtered).not.toContain("Weiterleitung zu eventim.de");
+
+    const berlin = renderToStaticMarkup(<TourDates musicalId="burlesque" tourDates={tourDates} selectedCity="Berlin" />);
+    expect(berlin).toContain("Weiterleitung zu eventim.de – Affiliate-Links");
+    expect(berlin).not.toContain("ohne Affiliate-Tracking");
+  });
+
+  it("erkennt Oeticket13859 showübergreifend, ohne andere Awin-Programme umzubenennen", () => {
+    const vienna = `https://www.awin1.com/cread.php?awinmid=13859&awinaffid=2865727&ued=${encodeURIComponent("https://www.oeticket.com/artist/test/?cityname=Wien")}`;
+    for (const musicalId of ["burlesque", "dracula", "fackjugoehte"]) {
+      const url = vienna;
+      const markup = renderToStaticMarkup(<TourDates musicalId={musicalId} tourDates={[date("Wien", url)]} />);
+      expect(markup).toContain("Weiterleitung zu oeticket.com – Affiliate-Links");
+      expect(markup).not.toContain("ohne Affiliate-Tracking");
+      expect(markup).toContain(`href="${url.replaceAll("&", "&amp;")}"`);
+    }
+    expect(renderToStaticMarkup(<TourDates tourDates={[date("Berlin", eventim)]} />)).toContain("Weiterleitung zu eventim.de – Affiliate-Links");
+    expect(renderToStaticMarkup(<TourDates tourDates={[date("Hamburg", atg)]} />)).toContain("Weiterleitung zu atgtickets.de – Affiliate-Links");
+  });
 });

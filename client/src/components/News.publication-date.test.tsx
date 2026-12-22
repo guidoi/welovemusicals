@@ -44,7 +44,11 @@ describe("News ohne sichtbares Veröffentlichungsdatum", () => {
 
   it("behält veröffentlichte und aktualisierte ISO-Daten für SEO und Sortierung", () => {
     const dates = articles.map(article => article.publishedAt);
-    expect(dates).toEqual([...dates].sort().reverse());
+    expect(articles.slice(0, 2).map(article => article.slug)).toEqual([
+      "dracula-star-cast-borchert-ammann-strocchi-2027-2028", "burlesque-musical-tour-2028",
+    ]);
+    expect(dates.slice(0, 2)).toEqual(["2026-12-21", "2026-12-22"]);
+    expect(dates.slice(2)).toEqual([...dates.slice(2)].sort().reverse());
     for (const article of articles) {
       const schema = getNewsArticleSchema(article);
       expect(schema.datePublished).toBe(article.publishedAt);

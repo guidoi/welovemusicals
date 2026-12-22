@@ -248,8 +248,8 @@ export default function MusicalDetail() {
   const stickyTicketCtaCityLabel = showTicketCityInLabel ? `${stickyTicketCta.label} · ${citySelection.city}` : stickyTicketCta.label;
   const desktopKeyvisual = musical.keyvisual || musical.image;
   const desktopKeyvisualLandscape = musical.keyvisualLandscape || musical.id === "moulinrouge" || musical.id === "phantom-der-oper" || musical.id === "gloeckner-von-notre-dame" || musical.id === "starlight-express";
-  // Nur die beiden neu angefragten Trailer ersetzen das Keyvisual vor dem Kurztext.
-  const trailerReplacesKeyvisual = Boolean(musical.youtubeTrailerId) && (musical.id === "burlesque" || musical.id === "dreihaselnuesse");
+  // Nur die ausdrücklich angefragten Trailer ersetzen das Keyvisual vor dem Kurztext.
+  const trailerReplacesKeyvisual = Boolean(musical.youtubeTrailerId) && (musical.id === "burlesque" || musical.id === "dreihaselnuesse" || musical.id === "der-kleine-lord");
   const trackDetailTicketClick = (placement: AffiliateClickPlacement, ticketUrl: string) => {
     trackAffiliateTicketClick({
       musicalId: musical.id,

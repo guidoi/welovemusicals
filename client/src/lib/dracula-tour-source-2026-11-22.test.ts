@@ -1,4 +1,4 @@
-import aschenbroedelUpdate from "./__fixtures__/aschenbroedel-showslot-update-2026-12-11.json";
+import catalogBaseline from "./__fixtures__/oeticket-catalog-baseline-2026-12-22.json";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
@@ -41,6 +41,24 @@ const projectStop = ({ city, venue, startDate, endDate }: {
 }) => ({ city, venue, startDate, endDate });
 const byStop = (a: Parameters<typeof stopKey>[0], b: Parameters<typeof stopKey>[0]) =>
   stopKey(a).localeCompare(stopKey(b), "de");
+
+// Freigabe 22.12.2026 00:51: genau diese vier AT-Gastspiele erhalten eigenes Tracking.
+// Die historische Quellfixture und alle Nicht-Link-Felder bleiben unverändert.
+const oeticketClickrefs: Record<string, string> = {
+  "Wien|2027-11-23|2027-11-28": "dracula-wien-2027-11-23-dates",
+  "Wien|2028-01-27|2028-01-30": "dracula-wien-2028-01-27-dates",
+  "Graz|2028-01-21|2028-01-22": "dracula-graz-dates",
+  "Innsbruck|2027-12-10|2027-12-11": "dracula-innsbruck-dates",
+};
+function expectedOeticketUrl(stop: Parameters<typeof stopKey>[0]): string | undefined {
+  const clickref = oeticketClickrefs[stopKey(stop)];
+  if (!clickref) return undefined;
+  const destination = `https://www.oeticket.com/artist/dracula-das-musical/?cityname=${stop.city}`;
+  return `https://www.awin1.com/cread.php?awinmid=13859&awinaffid=2865727&ued=${encodeURIComponent(destination)}&clickref=${clickref}`;
+}
+const retainedWithApprovedLinks = retainedOriginalStops.map(stop => ({
+  ...stop, eventimUrl: expectedOeticketUrl(stop) ?? stop.eventimUrl,
+}));
 
 function canonicalize(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonicalize);
@@ -87,12 +105,12 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     expect(new Set(fixture.source.rows.map(({ sourcePage }) => sourcePage))).toEqual(new Set([1, 2]));
   });
 
-  it("schützt historisch die neun aktuellen Originalblöcke mit allen Feldern, URLs und relativer Reihenfolge; entfernt genau vier alte Blöcke", () => {
+  it("schützt die neun Originalblöcke mit allen Feldern und Reihenfolge außer Wiens freigegebenem Tracking; entfernt genau vier alte Blöcke", () => {
     expect(original.tourDates).toHaveLength(13);
     expect(retainedOriginalStops).toHaveLength(9);
     const retained = historicalTourDates().filter((stop) => originalKeys.has(stopKey(stop)));
-    expect(retained).toEqual(retainedOriginalStops);
-    for (const oldStop of retainedOriginalStops) {
+    expect(retained).toEqual(retainedWithApprovedLinks);
+    for (const oldStop of retainedWithApprovedLinks) {
       expect(historicalTourDates().filter((stop) => stopKey(stop) === stopKey(oldStop)))
         .toEqual([oldStop]);
     }
@@ -188,7 +206,7 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
         .map((stop) => ({ ...stop, startDate: "2027-10-29" })));
   });
 
-  it("entfernt exakt Innsbruck am 21.–23. April 2027, erhält Dezember vollständig und lässt keine unbestätigten Blöcke zurück", () => {
+  it("entfernt exakt Innsbruck am 21.–23. April 2027, erhält Dezember bis auf freigegebenes Tracking und lässt keine unbestätigten Blöcke zurück", () => {
     expect(removedOriginalApril).toBeDefined();
     expect(dracula().tourDates!.some((stop) => stopKey(stop) === stopKey(removedOriginalApril))).toBe(false);
     expect(dracula().tourDates!.filter(({ confirmationPending }) => confirmationPending)).toEqual([]);
@@ -197,7 +215,7 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
       venue: removedOriginalApril.venue,
       startDate: "2027-12-10",
       endDate: "2027-12-11",
-      eventimUrl: removedOriginalApril.eventimUrl,
+      eventimUrl: expectedOeticketUrl({ city: "Innsbruck", startDate: "2027-12-10", endDate: "2027-12-11" }),
     }]);
     expect(dracula().tourDates!.map(projectStop)).toEqual([
       ...retainedOriginalStops.filter((stop) => stopKey(stop) !== stopKey(removedOriginalApril))
@@ -221,53 +239,31 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     expect(dracula().priceFrom).toBe("40,40");
   });
 
-  it("schützt den übrigen Musicalbestand mit Original-Hashes und freigegebenen Inhaltsaktualisierungen", () => {
-    expect(musicals.map(({ id }) => id)).toEqual(fixture.baseline.musicalIds);
-    const otherMusicals = musicals.filter(({ id }) => id !== "dracula");
-    expect(otherMusicals).toHaveLength(24);
-    // Nutzer 11.12.2026 08:09: nur Aschenbrödels featured-Flag für Top-Platz 3 geändert.
-    const aschenbroedel = otherMusicals.find(({ id }) => id === "dreihaselnuesse")!;
-    const aschenbroedelOriginalTour = { ...aschenbroedel, cities: [...new Set(aschenbroedelUpdate.baselineStops.map(d => d.city))], tourDates: aschenbroedelUpdate.baselineStops };
-    expect(stableHash({ ...aschenbroedelOriginalTour, featured: false })).toBe("fc0b1bf1a74bcb78c2f6bf5a7a9ddaa03b9d99e4ec4ff01674f767d8370b72e4");
-    // Nutzer 11.12.2026 09:55: nur Phantom-Galerie 01–09 und Originalformat-Opt-in.
-    // Alle übrigen Phantom-Felder gegen Baseline 5683d3dd zusätzlich schützen.
-    // Bereits freigegeben am 11.12.21:29: heroImage/Alt identisch zum Startslider, separat im Phantom-Test exakt geprüft.
-    const { gallery: _phantomGallery, galleryPreserveAspectRatio: _phantomPreserve, heroImage: _phantomHero, heroImageAlt: _phantomHeroAlt, ...phantomUnchanged } =
-      otherMusicals.find(({ id }) => id === "phantom-der-oper")!;
-    expect(stableHash(phantomUnchanged)).toBe("8e385f004645d5e751b6c18bce2b60600cf626034e3be442e093a3d1aef758e2");
-    expect(Object.fromEntries(otherMusicals.map((musical) => [musical.id, stableHash(musical.id === "dreihaselnuesse" ? aschenbroedelOriginalTour : musical)])))
-      .toEqual({
-        ...fixture.baseline.otherHashes,
-        // Nutzerfreigabe 04.12.2026: nur explizite Termin-/Redaktionskorrekturen;
-        // acht betroffene Showhashes aktualisiert, alle übrigen Schutzwerte unverändert.
-        "eiskoenigin": "d1d5b5dcbae727be310bd4abf419c1d6d5965dbe90011fa67637b7b03020362a",
-        "ziz": "f0529de9a351ab2537929be574e5e71c6de1ca8df005e39f0287e60d70e6669c",
-        "und-julia": "8b07a81c1059c3ea6664224d1c142476c6c778fe9566e423b2c4a793f028ec7e",
-        // Nutzerfreigabe 10.12.2026: KDL-Detailheader Galerie-Foto 7 samt Bildnachweis, übrige Felder unverändert.
-        // Nutzerfreigabe 11.12.2026 00:35: nur heroImage/heroImageAlt auf das neue Startslider-Rafiki-Motiv angleichen.
-        // Nutzer 01:04–01:05: nur heroImage-URL desselben Rafiki-WebP direkt über CDN ausliefern.
-        "koenig-der-loewen": "549753f90bb6aff5e9c2ef496d8567a45ee2e5e57c432de77e96b02eaf8422f6",
-        // Nutzerfreigabe 25.11.2026: Moulin-Rouge-Spielort in Fakten/FAQ nur Hamburg,
-        // ohne Zukunfts-/Premierenhinweis. Historische Quellfixture bleibt unverändert.
-        // Nutzerfreigabe 28.11.2026 02:07/02:08: Startseiten-Artwork Moulin Rouge und Starlight Express.
-        moulinrouge: "abb743e8aba108bceca3de64bf74a8acfe931dca153cb5b08cbd5e358233cec2",
-        "starlight-express": "15b099eaa59f05ee3147bed7b5ef22afb7ef06728b30f71e06f1dd3cc9b34379",
-        // Nutzerfreigabe 28.11.2026 02:16: Startseiten-Artwork Der kleine Lord.
-        "der-kleine-lord": "c0558f890afc430b85b93502e4afdb2cb75774e56fae18bc7aeabfe776e90c2a",
-        // Nutzerfreigabe 28.11.2026 02:19: Startseiten-Artwork.
-        // Nutzer 11.12.2026 08:09: ausschließlich featured:true, übrige Felder oben gegen alten Hash geschützt.
-        "dreihaselnuesse": "2013a1fef2ad7bc0616acabb437dbb4645d629a3b7e8e1acf9fce11fd3903dbb",
-        // Nutzerfreigabe 28.11.2026 02:19: Startseiten-Artwork.
-        "rapunzel": "8375f7e99a9f55188295c28eb91c06fe2e3d95e2b7d1fe632468cba8ebc9b082",
-        // Nutzerfreigabe 28.11.2026 02:19: Startseiten-Artwork.
-        "fackjugoehte": "56c51b028c3bc1a8a44fed9a5ae900a0acb80bf9f83c2784189e3a7ebe15f7e1",
-        // Nutzerfreigabe 28.11.2026: nur featured-Flag (Phantom Top, Glöckner neben Dracula).
-        "gloeckner-von-notre-dame": "afb38d7dbbb5e064b8fca6c19be18557dbbae637916b32b71425789de4509028",
-        // Nutzerfreigabe 28.11.2026 02:04: Phantom-Artwork auf der Startseite.
-        // Nutzer 11.12.2026 09:55: neun gelieferte Galeriefotos mit Credits und Originalformat-Opt-in;
-        // 11.12.21:29: vorhandenes Foto08 auch im Detailheader; Baseline vor diesem Stadtauftrag bestätigt.
-        "phantom-der-oper": "71589624141eb39ff6fe894886c96df0c93685e3223980d9c9fabad94aa894be",
+  it("schützt alle27 Shows gegen den veröffentlichten Stand7475bc5 mit ausschließlich den neuen URL-/Trailerfreigaben", () => {
+    // Unabhängig aus git show7475bc5:data.ts erzeugt, NICHT aus dem neuen Working Tree.
+    // Die historische25er-Tourfixture bleibt unverändert; die inzwischen veröffentlichten
+    // Titanic-/Burlesque-Daten und übrigen neueren Inhalte sind nun ebenfalls geschützt.
+    expect(catalogBaseline.commit).toBe("7475bc5a75c8f589452c95f84f07d46fc9a14c77");
+    expect(musicals.map(({ id }) => id)).toEqual(catalogBaseline.musicalIds);
+    const originals = catalogBaseline.tourUrlBaselines as Record<string, string>;
+    expect(Object.keys(originals)).toHaveLength(11 + 13);
+    expect(Object.keys(originals).filter(key => key.startsWith("titanic|"))).toHaveLength(13);
+    expect(Object.keys(originals).filter(key => !key.startsWith("titanic|"))).toHaveLength(11);
+    const normalized = musicals.map(musical => {
+      const result = { ...musical };
+      if (musical.id === "der-kleine-lord") {
+        expect(musical.youtubeTrailerId).toBe("KgfpQnHH_Jg");
+        if (catalogBaseline.lordTrailerId === null) delete result.youtubeTrailerId;
+        else result.youtubeTrailerId = catalogBaseline.lordTrailerId;
+      }
+      if (musical.tourDates) result.tourDates = musical.tourDates.map(stop => {
+        const originalUrl = originals[`${musical.id}|${stop.city}|${stop.startDate}`];
+        return originalUrl ? { ...stop, eventimUrl: originalUrl } : stop;
       });
+      return result;
+    });
+    expect(Object.fromEntries(normalized.map(musical => [musical.id, stableHash(musical)])))
+      .toEqual(catalogBaseline.hashes);
   });
 
   it.each(fixture.newCities)("verwendet für %s eigenes Awin-Tracking und ein sauberes Eventim-Artist-City-Ziel", (city) => {
@@ -294,20 +290,25 @@ describe("Dracula – vollständiger ShowSlot-Abgleich vom 22.11.2026", () => {
     expect(stop.oeticketUrl).toBeUndefined();
   });
 
-  it.each(["Berlin", "Duisburg", "Graz", "Innsbruck", "München", "Nürnberg", "Wien"])("verwendet für das neue Gastspiel in %s die vorhandene City-Ticket-URL exakt wieder", (city) => {
+  it.each(["Berlin", "Duisburg", "Graz", "Innsbruck", "München", "Nürnberg", "Wien"])("erhält für %s das vorhandene City-Ziel und ändert nur freigegebenes AT-Tracking", (city) => {
     const originalUrl = original.tourDates.find((stop) => stop.city === city)!.eventimUrl;
     const newStop = additions().find((stop) => stop.city === city)!;
     expect(newStop).toBeDefined();
-    expect(newStop.eventimUrl).toBe(originalUrl);
     if (["Graz", "Innsbruck", "Wien"].includes(city)) {
-      const target = new URL(newStop.eventimUrl);
-      expect(target.origin).toBe("https://www.oeticket.com");
-      expect(target.searchParams.get("affiliate")).toBe("P96");
-      expect(target.searchParams.get("cityname")).toBe(city);
-      expect(newStop.eventimUrl).not.toContain("awin1.com");
-      expect(newStop.eventimUrl).not.toMatch(/J81|E40/);
-    } else if (city === "München") {
-      expect(newStop.eventimUrl).toBe("https://www.deutsches-theater.de/dracula/");
+      expect(newStop.eventimUrl).toBe(expectedOeticketUrl(newStop));
+      const affiliate = new URL(newStop.eventimUrl);
+      expect(Array.from(affiliate.searchParams)).toEqual([
+        ["awinmid", "13859"], ["awinaffid", "2865727"],
+        ["ued", `https://www.oeticket.com/artist/dracula-das-musical/?cityname=${city}`],
+        ["clickref", oeticketClickrefs[stopKey(newStop)]],
+      ]);
+      const target = new URL(affiliate.searchParams.get("ued")!);
+      expect(target.origin + target.pathname).toBe("https://www.oeticket.com/artist/dracula-das-musical/");
+      expect(Array.from(target.searchParams)).toEqual([["cityname", city]]);
+      expect(newStop.eventimUrl).not.toMatch(/P96|J28|utm_|J81|E40/);
+    } else {
+      expect(newStop.eventimUrl).toBe(originalUrl);
+      if (city === "München") expect(newStop.eventimUrl).toBe("https://www.deutsches-theater.de/dracula/");
     }
   });
 

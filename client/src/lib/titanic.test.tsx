@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ACTIVE_MUSICAL_IDS, FEATURED_MUSICAL_IDS, getActiveMusicalsByCity, getAdditionalMusicals, getMusicalBySlug } from "./data";
+import { ACTIVE_MUSICAL_IDS, FEATURED_MUSICAL_IDS, createAwinLink, getActiveMusicalsByCity, getAdditionalMusicals, getMusicalBySlug } from "./data";
 import { getCityCardProgram } from "./city-card-program";
 import { getMusicalEventSchemas } from "./event-schema";
 import { getMusicalInstagramPosts } from "./musical-instagram";
@@ -23,6 +23,25 @@ const blocks = [
   ["Düsseldorf", "Capitol Theater", "2028-04-15", "2028-04-17", "39,99"],
   ["Nürnberg", "Meistersingerhalle", "2028-04-21", "2028-04-23", "39,99"],
   ["Kiel", "MERKUR Ostseehalle", "2028-05-04", "2028-05-05", "39,99"],
+];
+
+// Gemeinsame offizielle Liste: https://showslot.com/de/musicals-shows/titanic/tickets/
+// ShowSlot musical-events API, UUID 37980192-a72b-47d1-90ef-d57fe1418cb0, Seiten 1 und 2.
+// Berlins ergänzter cityname-Filter mit erhaltener Kalenderansicht wurde direkt bei Eventim bestätigt:22Berlin-Events.
+const cityTicketTargets = [
+  { city: "Berlin", startDate: "2028-01-14", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?calendarview=1&cityname=berlin", merchantId: "11388", clickref: "titanic-berlin-dates" },
+  { city: "Wien", startDate: "2028-02-18", destination: "https://www.oeticket.com/artist/titanic-die-letzte-nacht-das-musical/?cityname=wien", merchantId: "13859", clickref: "titanic-wien-dates" },
+  { city: "Frankfurt", startDate: "2028-02-25", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=frankfurt", merchantId: "11388", clickref: "titanic-frankfurt-dates" },
+  { city: "Köln", startDate: "2028-03-03", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=k%C3%B6ln", merchantId: "11388", clickref: "titanic-koeln-dates" },
+  { city: "Bremen", startDate: "2028-03-10", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=bremen", merchantId: "11388", clickref: "titanic-bremen-dates" },
+  { city: "Dresden", startDate: "2028-03-14", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=dresden", merchantId: "11388", clickref: "titanic-dresden-dates" },
+  { city: "Duisburg", startDate: "2028-03-17", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=duisburg", merchantId: "11388", clickref: "titanic-duisburg-dates" },
+  { city: "Hannover", startDate: "2028-03-26", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=hannover", merchantId: "11388", clickref: "titanic-hannover-dates" },
+  { city: "Bochum", startDate: "2028-04-04", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=bochum", merchantId: "11388", clickref: "titanic-bochum-dates" },
+  { city: "Hamburg", startDate: "2028-04-07", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=hamburg", merchantId: "11388", clickref: "titanic-hamburg-dates" },
+  { city: "Düsseldorf", startDate: "2028-04-15", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=d%C3%BCsseldorf", merchantId: "11388", clickref: "titanic-duesseldorf-dates" },
+  { city: "Nürnberg", startDate: "2028-04-21", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=n%C3%BCrnberg", merchantId: "11388", clickref: "titanic-nuernberg-dates" },
+  { city: "Kiel", startDate: "2028-05-04", destination: "https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=kiel", merchantId: "11388", clickref: "titanic-kiel-dates" },
 ];
 
 describe("TITANIC – reguläre Show und ausdrücklich gelieferte Reels", () => {
@@ -60,14 +79,48 @@ describe("TITANIC – reguläre Show und ausdrücklich gelieferte Reels", () => 
     }
   });
 
-  it("verwendet ausschließlich den freigegebenen Eventim-Textlink mit eigenen Clickrefs", () => {
+  it("verwendet in den fünf allgemeinen Feldern ausschließlich den freigegebenen Eventim-Textlink mit eigenen Clickrefs", () => {
     const item = show();
-    for (const value of [item.eventimUrl, item.keyvisualLink, item.awinHeroUrl, item.awinStickyUrl, item.awinBoxUrl, ...item.tourDates!.map(date => date.eventimUrl)]) {
+    for (const [value, clickref] of [
+      [item.eventimUrl, "titanic-ticket"],
+      [item.keyvisualLink, "titanic-keyvisual"],
+      [item.awinHeroUrl, "titanic-hero"],
+      [item.awinStickyUrl, "titanic-sticky"],
+      [item.awinBoxUrl, "titanic-box"],
+    ]) {
       const url = new URL(value!);
       expect(url.origin + url.pathname).toBe("https://www.awin1.com/awclick.php");
+      expect(Array.from(url.searchParams)).toHaveLength(5);
       expect(Object.fromEntries(Array.from(url.searchParams).filter(([key]) => key !== "clickref"))).toEqual({ gid: "492097", mid: "11388", awinaffid: "2865727", linkid: "3910536" });
-      expect(url.searchParams.get("clickref")).toMatch(/^titanic-/);
+      expect(url.searchParams.getAll("clickref")).toEqual([clickref]);
     }
+  });
+
+  it("belegt genau alle dreizehn Gastspiele mit unterschiedlichen Stadtlinks und bestehenden Clickrefs", () => {
+    expect(cityTicketTargets.map(({ city, startDate }) => [city, startDate])).toEqual(blocks.map(([city, , startDate]) => [city, startDate]));
+    expect(new Set(show().tourDates!.map(date => date.eventimUrl)).size).toBe(13);
+    expect(new Set(cityTicketTargets.map(target => target.clickref)).size).toBe(13);
+    expect(cityTicketTargets.filter(target => target.merchantId === "11388")).toHaveLength(12);
+    expect(cityTicketTargets.filter(target => target.merchantId === "13859").map(target => target.city)).toEqual(["Wien"]);
+  });
+
+  it.each(cityTicketTargets)("verlinkt $city ($startDate) exakt zum offiziellen Ziel mit eigenem Publisher/Programm und ohne Doppeltracking", ({ city, startDate, destination, merchantId, clickref }) => {
+    const date = show().tourDates!.find(date => date.city === city && date.startDate === startDate)!;
+    expect(date).toBeDefined();
+    expect(date.eventimUrl).toBe(`https://www.awin1.com/cread.php?awinmid=${merchantId}&awinaffid=2865727&ued=${encodeURIComponent(destination)}&clickref=${clickref}`);
+    const url = new URL(date.eventimUrl);
+    expect(url.origin + url.pathname).toBe("https://www.awin1.com/cread.php");
+    expect(Array.from(url.searchParams.keys()).sort()).toEqual(["awinaffid", "awinmid", "clickref", "ued"]);
+    expect(Object.fromEntries(url.searchParams)).toEqual({ awinmid: merchantId, awinaffid: "2865727", ued: destination, clickref });
+    const target = new URL(url.searchParams.get("ued")!);
+    expect(target.origin).toBe(city === "Wien" ? "https://www.oeticket.com" : "https://www.eventim.de");
+    expect(target.pathname).toBe("/artist/titanic-die-letzte-nacht-das-musical/");
+    expect(Array.from(target.searchParams.keys())).toEqual(city === "Berlin" ? ["calendarview", "cityname"] : ["cityname"]);
+    expect(target.searchParams.get("cityname")).toBe(city.toLocaleLowerCase("de-DE"));
+    if (city === "Berlin") expect(target.searchParams.get("calendarview")).toBe("1");
+    expect(target.hash).toBe("");
+    expect(destination).not.toMatch(/affiliate|utm_|awin1\.com|awinaffid|clickref|[?&]ued=/i);
+    expect(createAwinLink(date.eventimUrl)).toBe(date.eventimUrl);
   });
 
   it("erhält native Titanic-Bannergrößen und die gesicherten Originaldateien", () => {
@@ -94,6 +147,20 @@ describe("TITANIC – reguläre Show und ausdrücklich gelieferte Reels", () => 
     for (const [city, , , , price] of blocks) {
       const event = events.find(item => item.location.address.addressLocality === city);
       expect(event.offers.price).toBe(price.replace(",", "."));
+    }
+  });
+
+  it("behält für alle dreizehn Event-Schemas die kanonische Detailseite statt Affiliate- oder Shop-URLs", () => {
+    const canonicalUrl = "https://welovemusicals.com/musical/titanic";
+    const events = getMusicalEventSchemas(show(), { today: "2026-12-22", priceFrom: show().priceFrom }) as any[];
+    expect(events).toHaveLength(13);
+    for (const { city, startDate } of cityTicketTargets) {
+      const event = events.find(item => item.location.address.addressLocality === city && item.startDate === startDate);
+      expect(event).toBeDefined();
+      expect(event.mainEntityOfPage).toEqual({ "@id": canonicalUrl });
+      expect(event.offers.url).toBe(canonicalUrl);
+      expect(event["@id"]).toMatch(new RegExp(`^${canonicalUrl}#event-[a-z]+-${startDate}$`));
+      expect(JSON.stringify(event)).not.toMatch(/awin1\.com|eventim\.de|oeticket\.com|awinaffid|clickref|utm_/i);
     }
   });
 

@@ -91,13 +91,14 @@ describe("MJ-Kampagnenplatzierung", () => {
   });
 
   it("bewahrt die definierte Reihenfolge von Keyvisual und Trailer auf Desktop und Mobil", () => {
-    const desktopKeyvisual = musicalDetailSource.indexOf("{/* Keyvisual – Desktop linke Spalte");
+    const desktopKeyvisual = musicalDetailSource.indexOf('className="hidden lg:block lg:col-span-1 order-1 lg:order-1"');
     const mobileTrailer = musicalDetailSource.indexOf('data-testid="mobile-inline-trailer"');
     const mobileKeyvisual = musicalDetailSource.indexOf("{/* Mobile Keyvisual:");
     const desktopTrailer = musicalDetailSource.indexOf('data-testid="desktop-trailer-section"');
     const tourDates = musicalDetailSource.indexOf("{/* Tour Dates */}");
 
     expect(desktopKeyvisual).toBeGreaterThan(-1);
+    expect(desktopKeyvisual).toBeLessThan(tourDates);
     expect(musicalDetailSource).not.toContain("{musical.youtubeTrailerId ? (");
     expect(mobileTrailer).toBeGreaterThan(-1);
     expect(mobileKeyvisual).toBeGreaterThan(mobileTrailer);

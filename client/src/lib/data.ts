@@ -138,6 +138,7 @@ export interface Provider {
 // Hinweis: Publisher-ID muss nach AWIN-Registrierung eingesetzt werden
 export const AWIN_MERCHANT_ID = "11388";
 export const AWIN_PUBLISHER_ID = "2865727"; // Awin Publisher-ID
+export const AWIN_OETICKET_MERCHANT_ID = "13859"; // Nutzerfreigabe 22.12.2026: sieben bestehende Oeticket-Termine
 
 // Offizielle Stage-Show-Landingpages für die als zusätzliche Information
 // anklickbaren Keyvisuals. Aus den zuvor gelieferten TradeDoubler-Snippets
@@ -228,6 +229,11 @@ export function createAwinTextLink(
   clickRef: string
 ): string {
   return `https://www.awin1.com/awclick.php?gid=${creative.gid}&mid=${creative.merchantId}&awinaffid=${AWIN_PUBLISHER_ID}&linkid=${creative.linkId}&clickref=${encodeURIComponent(clickRef)}`;
+}
+
+/** Eigene Oeticket-Deeplinks: bestehende Show-/Stadtziele statt allgemeiner Startseite. */
+export function createOeticketAwinLink(destinationUrl: string, clickRef: string): string {
+  return `https://www.awin1.com/cread.php?awinmid=${AWIN_OETICKET_MERCHANT_ID}&awinaffid=${AWIN_PUBLISHER_ID}&ued=${encodeURIComponent(destinationUrl)}&clickref=${encodeURIComponent(clickRef)}`;
 }
 
 export const providers: Provider[] = [
@@ -327,19 +333,19 @@ export const musicals: Musical[] = [
     featured: false,
     tags: ["Tournee", "Drama", "Weltpremiere"],
     tourDates: [
-      { city: "Berlin", venue: "BlueMax Theater", startDate: "2028-01-14", endDate: "2028-02-06", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-berlin-dates"), priceFrom: "59,99" },
-      { city: "Wien", venue: "MuseumsQuartier Halle E", startDate: "2028-02-18", endDate: "2028-02-20", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-wien-dates"), priceFrom: "39,99" },
-      { city: "Frankfurt", venue: "myticket Jahrhunderthalle", startDate: "2028-02-25", endDate: "2028-02-27", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-frankfurt-dates"), priceFrom: "39,99" },
-      { city: "Köln", venue: "Motorworld", startDate: "2028-03-03", endDate: "2028-03-05", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-koeln-dates"), priceFrom: "59,99" },
-      { city: "Bremen", venue: "Metropol Theater", startDate: "2028-03-10", endDate: "2028-03-12", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-bremen-dates"), priceFrom: "49,99" },
-      { city: "Dresden", venue: "MESSE DRESDEN, HALLE 1", startDate: "2028-03-14", endDate: "2028-03-15", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-dresden-dates"), priceFrom: "39,99" },
-      { city: "Duisburg", venue: "Theater am Marientor", startDate: "2028-03-17", endDate: "2028-03-19", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-duisburg-dates"), priceFrom: "39,99" },
-      { city: "Hannover", venue: "Swiss Life Hall", startDate: "2028-03-26", endDate: "2028-03-27", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-hannover-dates"), priceFrom: "39,99" },
-      { city: "Bochum", venue: "RuhrCongress Bochum", startDate: "2028-04-04", endDate: "2028-04-05", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-bochum-dates"), priceFrom: "39,99" },
-      { city: "Hamburg", venue: "Sporthalle Hamburg", startDate: "2028-04-07", endDate: "2028-04-08", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-hamburg-dates"), priceFrom: "39,99" },
-      { city: "Düsseldorf", venue: "Capitol Theater", startDate: "2028-04-15", endDate: "2028-04-17", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-duesseldorf-dates"), priceFrom: "39,99" },
-      { city: "Nürnberg", venue: "Meistersingerhalle", startDate: "2028-04-21", endDate: "2028-04-23", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-nuernberg-dates"), priceFrom: "39,99" },
-      { city: "Kiel", venue: "MERKUR Ostseehalle", startDate: "2028-05-04", endDate: "2028-05-05", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.titanic, "titanic-kiel-dates"), priceFrom: "39,99" },
+      { city: "Berlin", venue: "BlueMax Theater", startDate: "2028-01-14", endDate: "2028-02-06", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?calendarview=1&cityname=berlin")}&clickref=titanic-berlin-dates`, priceFrom: "59,99" },
+      { city: "Wien", venue: "MuseumsQuartier Halle E", startDate: "2028-02-18", endDate: "2028-02-20", eventimUrl: createOeticketAwinLink("https://www.oeticket.com/artist/titanic-die-letzte-nacht-das-musical/?cityname=wien", "titanic-wien-dates"), priceFrom: "39,99" },
+      { city: "Frankfurt", venue: "myticket Jahrhunderthalle", startDate: "2028-02-25", endDate: "2028-02-27", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=frankfurt")}&clickref=titanic-frankfurt-dates`, priceFrom: "39,99" },
+      { city: "Köln", venue: "Motorworld", startDate: "2028-03-03", endDate: "2028-03-05", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=k%C3%B6ln")}&clickref=titanic-koeln-dates`, priceFrom: "59,99" },
+      { city: "Bremen", venue: "Metropol Theater", startDate: "2028-03-10", endDate: "2028-03-12", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=bremen")}&clickref=titanic-bremen-dates`, priceFrom: "49,99" },
+      { city: "Dresden", venue: "MESSE DRESDEN, HALLE 1", startDate: "2028-03-14", endDate: "2028-03-15", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=dresden")}&clickref=titanic-dresden-dates`, priceFrom: "39,99" },
+      { city: "Duisburg", venue: "Theater am Marientor", startDate: "2028-03-17", endDate: "2028-03-19", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=duisburg")}&clickref=titanic-duisburg-dates`, priceFrom: "39,99" },
+      { city: "Hannover", venue: "Swiss Life Hall", startDate: "2028-03-26", endDate: "2028-03-27", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=hannover")}&clickref=titanic-hannover-dates`, priceFrom: "39,99" },
+      { city: "Bochum", venue: "RuhrCongress Bochum", startDate: "2028-04-04", endDate: "2028-04-05", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=bochum")}&clickref=titanic-bochum-dates`, priceFrom: "39,99" },
+      { city: "Hamburg", venue: "Sporthalle Hamburg", startDate: "2028-04-07", endDate: "2028-04-08", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=hamburg")}&clickref=titanic-hamburg-dates`, priceFrom: "39,99" },
+      { city: "Düsseldorf", venue: "Capitol Theater", startDate: "2028-04-15", endDate: "2028-04-17", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=d%C3%BCsseldorf")}&clickref=titanic-duesseldorf-dates`, priceFrom: "39,99" },
+      { city: "Nürnberg", venue: "Meistersingerhalle", startDate: "2028-04-21", endDate: "2028-04-23", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=n%C3%BCrnberg")}&clickref=titanic-nuernberg-dates`, priceFrom: "39,99" },
+      { city: "Kiel", venue: "MERKUR Ostseehalle", startDate: "2028-05-04", endDate: "2028-05-05", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/titanic-die-letzte-nacht-das-musical/?cityname=kiel")}&clickref=titanic-kiel-dates`, priceFrom: "39,99" },
     ],
     showFacts: [{"label": "Auf Tour", "value": "Januar bis Mai 2028 · Deutschland und Österreich"}, {"label": "Showdauer", "value": "Ca. 2 Stunden 30 Minuten inklusive einer Pause"}, {"label": "Sprache", "value": "Songs und Dialoge auf Deutsch"}, {"label": "Altersempfehlung", "value": "Ab 6 Jahren; kein Einlass unter 3 Jahren"}, {"label": "Musik", "value": "Marian Lux"}, {"label": "Buch und Liedtexte", "value": "Dominik Hafner · Hans Rose"}],
     storyHeadline: "AUF DER SUCHE NACH DER WAHRHEIT",
@@ -380,12 +386,12 @@ export const musicals: Musical[] = [
     featured: true,
     tags: ["Tournee", "Erwachsene", "Filmhits"],
     tourDates: [
-      { city: "Berlin", venue: "BlueMax Theater", startDate: "2028-09-08", endDate: "2028-10-01", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-berlin-dates"), priceFrom: "59,99" },
+      { city: "Berlin", venue: "BlueMax Theater", startDate: "2028-09-08", endDate: "2028-10-01", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/burlesque-das-musical/?cityname=berlin")}&clickref=burlesque-berlin-dates`, priceFrom: "59,99" },
       { city: "München", venue: "Deutsches Theater", startDate: "2028-10-04", endDate: "2028-10-15", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-muenchen-dates"), bookingAvailable: false, displayLabel: "04.10.2028 – 15.10.2028 · Vorverkauf ab Frühjahr 2027" },
-      { city: "Wien", venue: "MuseumsQuartier Halle E", startDate: "2028-10-27", endDate: "2028-10-29", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-wien-dates"), priceFrom: "39,99" },
-      { city: "Duisburg", venue: "Theater am Marientor", startDate: "2028-11-03", endDate: "2028-11-05", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-duisburg-dates"), priceFrom: "39,99" },
-      { city: "Bremen", venue: "Metropol Theater", startDate: "2028-11-23", endDate: "2028-11-25", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-bremen-dates"), priceFrom: "39,99" },
-      { city: "Frankfurt", venue: "myticket Jahrhunderthalle", startDate: "2028-12-01", endDate: "2028-12-03", eventimUrl: createAwinTextLink(AWIN_TEXT_LINKS.burlesque, "burlesque-frankfurt-dates"), priceFrom: "39,99" },
+      { city: "Wien", venue: "MuseumsQuartier Halle E", startDate: "2028-10-27", endDate: "2028-10-29", eventimUrl: createOeticketAwinLink("https://www.oeticket.com/noapp/event/burlesque-das-musical-museumsquartier-wien-22402374/", "burlesque-wien-dates"), priceFrom: "39,99" },
+      { city: "Duisburg", venue: "Theater am Marientor", startDate: "2028-11-03", endDate: "2028-11-05", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/burlesque-das-musical/?cityname=duisburg")}&clickref=burlesque-duisburg-dates`, priceFrom: "39,99" },
+      { city: "Bremen", venue: "Metropol Theater", startDate: "2028-11-23", endDate: "2028-11-25", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/burlesque-das-musical/?cityname=bremen")}&clickref=burlesque-bremen-dates`, priceFrom: "39,99" },
+      { city: "Frankfurt", venue: "myticket Jahrhunderthalle", startDate: "2028-12-01", endDate: "2028-12-03", eventimUrl: `${createAwinLink("https://www.eventim.de/artist/burlesque-das-musical/?cityname=frankfurt")}&clickref=burlesque-frankfurt-dates`, priceFrom: "39,99" },
     ],
     galleryNotice: "Fotos der UK-Tour 2026. Beispielhafte Darstellung: Bühnenbild, Kostüme, Ausstattung und Besetzung der deutschsprachigen Neuproduktion 2028 werden von den gezeigten Aufnahmen abweichen. Änderungen vorbehalten.",
     gallery: [
@@ -553,19 +559,19 @@ export const musicals: Musical[] = [
       { city: "Halle (Saale)", venue: "Händel Halle", startDate: "2027-11-02", endDate: "2027-11-03", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-halle-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dhalle+saale" },
       { city: "Köln", venue: "Motorworld", startDate: "2027-10-29", endDate: "2027-10-31", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-koeln-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DK%C3%B6ln" },
       { city: "Stuttgart", venue: "Liederhalle (Hegel-Saal)", startDate: "2027-12-22", endDate: "2027-12-25", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-stuttgart-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DStuttgart" },
-      { city: "Wien", venue: "MuseumsQuartier Halle E", startDate: "2027-11-23", endDate: "2027-11-28", eventimUrl: "https://www.oeticket.com/artist/dracula-das-musical/?affiliate=P96&cityname=Wien&utm_medium=dp" },
+      { city: "Wien", venue: "MuseumsQuartier Halle E", startDate: "2027-11-23", endDate: "2027-11-28", eventimUrl: createOeticketAwinLink("https://www.oeticket.com/artist/dracula-das-musical/?cityname=Wien", "dracula-wien-2027-11-23-dates") },
       { city: "Berlin", venue: "BlueMax Theater", startDate: "2027-09-10", endDate: "2027-10-03", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-berlin-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DBerlin" },
       { city: "Braunschweig", venue: "Volkswagen Halle", startDate: "2028-01-05", endDate: "2028-01-06", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-braunschweig-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dbraunschweig" },
       { city: "Duisburg", venue: "Theater am Marientor", startDate: "2028-01-14", endDate: "2028-01-16", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-duisburg-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DDuisburg" },
       { city: "Freiburg", venue: "SICK-ARENA, Messe Freiburg", startDate: "2028-01-08", endDate: "2028-01-09", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-freiburg-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dfreiburg%2Bim%2Bbreisgau" },
-      { city: "Graz", venue: "Helmut List Halle", startDate: "2028-01-21", endDate: "2028-01-22", eventimUrl: "https://www.oeticket.com/artist/dracula-das-musical/?affiliate=P96&cityname=Graz&utm_medium=dp" },
+      { city: "Graz", venue: "Helmut List Halle", startDate: "2028-01-21", endDate: "2028-01-22", eventimUrl: createOeticketAwinLink("https://www.oeticket.com/artist/dracula-das-musical/?cityname=Graz", "dracula-graz-dates") },
       { city: "Hamburg", venue: "Sporthalle Hamburg", startDate: "2028-02-08", endDate: "2028-02-09", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-hamburg-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dhamburg" },
-      { city: "Innsbruck", venue: "Congress Innsbruck (Dogana)", startDate: "2027-12-10", endDate: "2027-12-11", eventimUrl: "https://www.oeticket.com/artist/dracula-das-musical/?affiliate=P96&cityname=Innsbruck&utm_medium=dp" },
+      { city: "Innsbruck", venue: "Congress Innsbruck (Dogana)", startDate: "2027-12-10", endDate: "2027-12-11", eventimUrl: createOeticketAwinLink("https://www.oeticket.com/artist/dracula-das-musical/?cityname=Innsbruck", "dracula-innsbruck-dates") },
       { city: "Kiel", venue: "MERKUR Ostseehalle", startDate: "2028-01-01", endDate: "2028-01-02", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-kiel-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dkiel" },
       { city: "Leipzig", venue: "QUARTERBACK Immobilien ARENA", startDate: "2027-12-14", endDate: "2027-12-15", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-leipzig-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3Dleipzig" },
       { city: "München", venue: "Deutsches Theater", startDate: "2027-10-05", endDate: "2027-10-24", eventimUrl: "https://www.deutsches-theater.de/dracula/" },
       { city: "Nürnberg", venue: "Meistersingerhalle", startDate: "2027-11-06", endDate: "2027-11-07", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=dracula-nuernberg-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Fdracula-das-musical%2F%3Fcityname%3DN%C3%BCrnberg" },
-      { city: "Wien", venue: "MuseumsQuartier Halle E", startDate: "2028-01-27", endDate: "2028-01-30", eventimUrl: "https://www.oeticket.com/artist/dracula-das-musical/?affiliate=P96&cityname=Wien&utm_medium=dp" },
+      { city: "Wien", venue: "MuseumsQuartier Halle E", startDate: "2028-01-27", endDate: "2028-01-30", eventimUrl: createOeticketAwinLink("https://www.oeticket.com/artist/dracula-das-musical/?cityname=Wien", "dracula-wien-2028-01-27-dates") },
     ],
     quotes: [
       { text: "Dieser Dracula geht unter die Haut.", source: "Rhein Neckar Zeitung" },
@@ -858,6 +864,7 @@ export const musicals: Musical[] = [
     heroImage: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/aHgwIjUJAAOyfhgG.webp",
     heroImageAlt: "Der kleine Lord – Begegnung vor blauem Bühnenvorhang mit drei Darstellern und einem Hund (Top 1) © Jens Ochmann",
     heroImageFit: "contain",
+    youtubeTrailerId: "KgfpQnHH_Jg",
     keyvisual: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/UARCYeGDkgcsgNrm.webp",
     keyvisualLink: createAwinTextLink(AWIN_TEXT_LINKS.derKleineLord, "dkl-keyvisual"),
     ticketCtaUrl: createAwinTextLink(AWIN_TEXT_LINKS.derKleineLord, "dkl-cta"),
@@ -994,11 +1001,11 @@ export const musicals: Musical[] = [
     tourDates: [
       { city: "Dresden", venue: "Messe", startDate: "2026-12-21", endDate: "2026-12-22", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=fjg-dresden-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Ffack-ju-goehte-se-mjusicael%2F%3Fcityname%3DDresden" },
       { city: "Frankfurt", venue: "myticket Jahrhunderthalle", startDate: "2026-12-03", endDate: "2026-12-05", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=fjg-frankfurt-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Ffack-ju-goehte-se-mjusicael%2F%3Fcityname%3DFrankfurt" },
-      { city: "Graz", venue: "Helmut List Halle", startDate: "2026-12-25", endDate: "2026-12-27", eventimUrl: "https://www.oeticket.com/artist/fack-ju-goehte-se-mjusicael/?affiliate=J28&cityname=Graz" },
+      { city: "Graz", venue: "Helmut List Halle", startDate: "2026-12-25", endDate: "2026-12-27", eventimUrl: createOeticketAwinLink("https://www.oeticket.com/artist/fack-ju-goehte-se-mjusicael/?cityname=Graz", "fjg-graz-dates") },
       { city: "Hildesheim", venue: "Halle 39", startDate: "2026-12-12", endDate: "2026-12-12", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=fjg-hildesheim-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Ffack-ju-goehte-se-mjusicael%2F%3Fcityname%3DHildesheim" },
       { city: "Nürnberg", venue: "Meistersingerhalle", startDate: "2026-12-07", endDate: "2026-12-08", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=fjg-nuernberg-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Ffack-ju-goehte-se-mjusicael%2F%3Fcityname%3DN%C3%BCrnberg" },
       { city: "Stuttgart", venue: "Liederhalle – Hegel-Saal", startDate: "2026-12-17", endDate: "2026-12-19", eventimUrl: "https://www.awin1.com/cread.php?awinmid=11388&awinaffid=2865727&clickref=fjg-stuttgart-dates&ued=https%3A%2F%2Fwww.eventim.de%2Fartist%2Ffack-ju-goehte-se-mjusicael%2F%3Fcityname%3DStuttgart" },
-      { city: "Wien", venue: "Museumsquartier (Halle E)", startDate: "2026-12-29", endDate: "2027-01-03", eventimUrl: "https://www.oeticket.com/artist/fack-ju-goehte-se-mjusicael/?affiliate=J28&cityname=Wien" },
+      { city: "Wien", venue: "Museumsquartier (Halle E)", startDate: "2026-12-29", endDate: "2027-01-03", eventimUrl: createOeticketAwinLink("https://www.oeticket.com/artist/fack-ju-goehte-se-mjusicael/?cityname=Wien", "fjg-wien-dates") },
     ],
     quotes: [
       { text: "Mitreißende Songs mit erfrischenden und selbstbewussten Texten", source: "Hamburger Morgenpost" },

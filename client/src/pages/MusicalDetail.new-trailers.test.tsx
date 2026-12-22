@@ -28,6 +28,7 @@ vi.mock("@/components/Footer", () => ({ default: () => null }));
 const newTrailers = [
   { id: "burlesque", videoId: "N8YANNLQwAM" },
   { id: "dreihaselnuesse", videoId: "wIj7Abaa4Bs" },
+  { id: "der-kleine-lord", videoId: "KgfpQnHH_Jg" },
 ] as const;
 const newIds = new Set<string>(newTrailers.map(({ id }) => id));
 const source = readFileSync(new URL("./MusicalDetail.tsx", import.meta.url), "utf8");
@@ -82,6 +83,8 @@ describe("Neue ShowSlot-Trailer am oberen Keyvisualplatz", () => {
     const intro = section(html, "show-short-introduction");
     expect(html.match(/data-testid="introduction-trailer"/g)).toHaveLength(1);
     expect(html.match(/aria-label="Video abspielen:/g)).toHaveLength(1);
+    expect(html.match(/data-testid="youtube-embed-caption"/g)).toHaveLength(1);
+    expect(intro).toContain('data-testid="youtube-embed-caption"');
     expect(intro).toContain(`aria-label="Video abspielen: ${escapedText(musical.title)} Trailer"`);
     expect(intro).toContain(`src="${musical.heroImage}"`);
     expect(intro).toContain('loading="eager"');

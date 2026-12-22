@@ -19,7 +19,7 @@ describe("MusicalInstagramSection – beibehaltene, nicht auf Detailseiten einge
     expect(article.instagram).toEqual(DRACULA_CAST_INSTAGRAM);
     expect(getMusicalInstagramPosts("dracula")).toEqual([article.instagram]);
     expect(getLatestNews()).toContain(article);
-    expect(getLatestNews()[0].slug).toBe("burlesque-musical-tour-2028");
+    expect(getLatestNews()[0].slug).toBe(article.slug);
   });
 
   it("zeigt ohne Einwilligung nur Erklärung und bewusste Optionen, keine Meta-Ressource", () => {

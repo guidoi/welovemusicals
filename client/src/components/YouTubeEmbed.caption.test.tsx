@@ -15,6 +15,7 @@ vi.mock("@/contexts/ConsentContext", () => ({
 
 const title = "Ein langer Musical-Trailer-Titel";
 const notice = "Mit „Externe Medien &amp; Schriftarten“ lädst du YouTube und stimmst der Datenübertragung an YouTube zu.";
+const captionVideoIds = ["N8YANNLQwAM", "wIj7Abaa4Bs", "KgfpQnHH_Jg"];
 
 beforeEach(() => {
   state.externalMedia = false;
@@ -22,7 +23,7 @@ beforeEach(() => {
 });
 
 describe("YouTubeEmbed captionBelow", () => {
-  it.each(["N8YANNLQwAM", "wIj7Abaa4Bs"])("zeigt für %s genau einen lesbaren Titel und Hinweis unter dem unverdeckten Poster im selben Clicktarget", (videoId) => {
+  it.each(captionVideoIds)("zeigt für %s genau einen lesbaren Titel und Hinweis unter dem unverdeckten Poster im selben Clicktarget", (videoId) => {
     const html = renderToStaticMarkup(<YouTubeEmbed videoId={videoId} title={title} captionBelow eagerThumbnail />);
     const captionStart = html.indexOf('data-testid="youtube-embed-caption"');
     const caption = html.slice(captionStart);
@@ -67,9 +68,9 @@ describe("YouTubeEmbed captionBelow", () => {
     }
   });
 
-  it("zeigt nach Einwilligung keinen Hinweis und lädt ohne bewussten Playklick noch keinen Player", () => {
+  it.each(captionVideoIds)("zeigt für %s nach Einwilligung keinen Hinweis und lädt ohne bewussten Playklick noch keinen Player", (videoId) => {
     state.externalMedia = true;
-    const html = renderToStaticMarkup(<YouTubeEmbed videoId="N8YANNLQwAM" title={title} captionBelow />);
+    const html = renderToStaticMarkup(<YouTubeEmbed videoId={videoId} title={title} captionBelow />);
 
     expect(html).toContain('data-testid="youtube-embed-caption"');
     expect(html.match(/<p\b[^>]*>Ein langer Musical-Trailer-Titel<\/p>/g)).toHaveLength(1);

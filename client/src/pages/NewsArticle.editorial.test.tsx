@@ -60,8 +60,9 @@ describe("Newsartikel im Editorial-Layout", () => {
     expect(image).toContain('class="news-editorial-image"');
     expect(image).toContain(`object-position:${article.imagePosition ?? "center"}`);
     expect(mainArticle).not.toMatch(/<time\b|lucide-calendar|aktualisiert am/i);
-    expect(mainArticle).not.toContain(article.publishedAt);
-    if (article.updatedAt) expect(mainArticle).not.toContain(article.updatedAt);
+    const visibleArticleText = mainArticle.replace(/<[^>]*>/g, "");
+    expect(visibleArticleText).not.toContain(article.publishedAt);
+    if (article.updatedAt) expect(visibleArticleText).not.toContain(article.updatedAt);
 
     if (article.sourceName) {
       const source = mainArticle.match(/<p\b[^>]*>\s*Quelle:[\s\S]*?<\/p>/)?.[0];

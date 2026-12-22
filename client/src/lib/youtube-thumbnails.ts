@@ -25,6 +25,7 @@ export const trailerThumbnailByVideoId: Record<string, string> = {
   N5BdeG7SVug: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/ERPlohtxlWfFpfJE.webp",
   N8YANNLQwAM: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/burlesque-2026-12-21/burlesque-uk-tour-top01.webp",
   wIj7Abaa4Bs: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/TAzrjVqsSpuESozs.webp",
+  KgfpQnHH_Jg: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663510091225/aHgwIjUJAAOyfhgG.webp",
 };
 
 /**
@@ -38,6 +39,7 @@ export const sceneThumbnailVideoIds = new Set([
   "-N3CbbBAyMM",
   "9zPIQ43Iwwc",
   "N5BdeG7SVug",
+  "KgfpQnHH_Jg",
 ]);
 
 export function getTrailerThumbnail(videoId: string): string | undefined {
