@@ -117,10 +117,7 @@ function InstagramPostEmbed({
 
       <div className="instagram-embed__details">
         <p className="instagram-embed__privacy" id={descriptionId}>
-          {preview && <>Das eigene Standbild{previewVideo ? " und die kurze stumme redaktionelle Vorschau werden" : " wird"} von unserem CDN geladen, ohne Verbindung zu Instagram/Meta. Der vollständige Beitrag ist optional. </>}
-          Erst beim Laden des Instagram-Beitrags entsteht eine Verbindung zu Instagram/Meta. Dabei können
-          deine IP-Adresse und Geräteinformationen übermittelt werden, auch in
-          Drittländer. Mehr dazu im <a href="/datenschutz">Datenschutz</a>.
+          Die Vorschau lädt ohne Instagram-Verbindung. Der Beitrag lädt erst nach Zustimmung und Ladeklick. Dabei können Daten an Meta übertragen werden – auch in Drittländer. <a href="/datenschutz">Mehr im Datenschutz.</a>
         </p>
         {post && (
           <a

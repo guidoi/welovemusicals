@@ -77,9 +77,11 @@ describe("InstagramEmbed SSR", () => {
   it("explains data transmission and provides a conscious canonical external fallback", () => {
     const markup = renderToStaticMarkup(<InstagramEmbed {...props} />);
 
-    expect(markup).toContain("Instagram/Meta");
-    expect(markup).toContain("IP-Adresse");
-    expect(markup).toContain("Geräteinformationen");
+    expect(markup).toContain("Die Vorschau lädt ohne Instagram-Verbindung. Der Beitrag lädt erst nach Zustimmung und Ladeklick. Dabei können Daten an Meta übertragen werden – auch in Drittländer.");
+    expect(markup).toContain('<a href="/datenschutz">Mehr im Datenschutz.</a>');
+    expect(markup).not.toContain("Das eigene Standbild");
+    expect(markup).not.toContain("IP-Adresse");
+    expect(markup).not.toContain("Geräteinformationen");
     expect(markup).toContain("Drittländer");
     expect(markup).toContain('href="/datenschutz"');
     expect(markup).toContain('href="https://www.instagram.com/reel/DhN9zThBxl6/"');

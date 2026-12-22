@@ -45,8 +45,8 @@ describe("editorial preview integration, separate from optional Meta embed", () 
       const html = renderToStaticMarkup(<InstagramEmbed {...post} />);
       expectNoMetaAutoload(html);
       expect(html).toContain(`src="${post.previewImage}"`);
-      expect(html).toContain("kurze stumme redaktionelle Vorschau");
-      expect(html).toContain("ohne Verbindung zu Instagram/Meta");
+      expect(html).toContain("Die Vorschau lädt ohne Instagram-Verbindung.");
+      expect(html).toContain("Der Beitrag lädt erst nach Zustimmung und Ladeklick.");
       expect(html).toContain(value ? "Instagram-Beitrag laden" : "Datenschutz-Einstellungen öffnen");
     }
     expect(state.openSettings).not.toHaveBeenCalled();

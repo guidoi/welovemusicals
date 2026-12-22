@@ -171,9 +171,9 @@ describe("TITANIC – reguläre Show und ausdrücklich gelieferte Reels", () => 
     expect(copy).not.toMatch(/Yeston|Stone|Céline|Celine|My Heart Will Go On|Broadway/);
   });
 
-  it("ordnet die zwei ausdrücklich gelieferten Reels der richtigen Show zu und erfindet keines für Titanic", () => {
+  it("behält Dracula in der Galerie und beide Reels in den News, ohne eines für Titanic zu erfinden", () => {
     expect(getMusicalInstagramPosts("dracula").map(post => post.url)).toEqual(["https://www.instagram.com/reel/DhN9zThBxl6/"]);
-    expect(getMusicalInstagramPosts("burlesque").map(post => post.url)).toEqual(["https://www.instagram.com/reel/Dgu3OxZxm0u/"]);
+    expect(getMusicalInstagramPosts("burlesque")).toEqual([]);
     expect(getMusicalInstagramPosts("titanic")).toEqual([]);
     expect(getNewsBySlug("burlesque-musical-tour-2028")!.instagram?.url).toBe("https://www.instagram.com/reel/Dgu3OxZxm0u/");
     expect(getNewsBySlug("dracula-star-cast-borchert-ammann-strocchi-2027-2028")!.instagram?.url).toBe("https://www.instagram.com/reel/DhN9zThBxl6/");

@@ -130,7 +130,7 @@ describe("native editorial hover preview", () => {
       expect(getInstagramPreviewVideo(post.previewVideo)).toBe(post.previewVideo);
       expect(post.previewVideo).toMatch(/\.mp4$/);
     }
-    expect(getMusicalInstagramPosts("burlesque")).toEqual([BURLESQUE_INSTAGRAM]);
+    expect(getMusicalInstagramPosts("burlesque")).toEqual([]);
     expect(getMusicalInstagramPosts("unknown")).toEqual([]);
   });
 

@@ -92,17 +92,22 @@ describe("MusicalGallery – verifizierte Instagram-Einblicke im SSR", () => {
     expectNoMetaResources(html, photos.length);
   });
 
-  it("zeigt auch das anschließend ausdrücklich gelieferte Burlesque-Reel zuerst, vor allen elf UK-Fotos", () => {
+  it("zeigt Burlesque nur mit elf UK-Fotos unter Bühne & Backstage, behält aber oberen Trailer und News-Reel", () => {
     const show = musicals.find(musical => musical.id === "burlesque")!;
     const verifiedPosts = getMusicalInstagramPosts("burlesque");
-    expect(verifiedPosts.map(post => post.url)).toEqual(["https://www.instagram.com/reel/Dgu3OxZxm0u/"]);
+    expect(verifiedPosts).toEqual([]);
     const html = renderToStaticMarkup(<MusicalGallery images={show.gallery!} instagramPosts={verifiedPosts} notice={show.galleryNotice} />);
     const tiles = tileButtons(html);
-    expect(tiles).toHaveLength(12);
-    expect(tiles[0]).toContain('data-testid="gallery-instagram"');
-    expect(tiles.slice(1).flatMap(imageTags).map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(show.gallery!.map(photo => photo.url));
-    expect(dotButtons(html)[0]).toContain('aria-label="Instagram-Beitrag 1"');
-    expect(dotButtons(html)[1]).toContain('aria-label="Bild 1"');
+    expect(tiles).toHaveLength(11);
+    expect(tiles.every(tile => tile.includes('data-testid="gallery-photo"'))).toBe(true);
+    expect(tiles.flatMap(imageTags).map(tag => tag.match(/\bsrc="([^"]+)"/)?.[1])).toEqual(show.gallery!.map(photo => photo.url));
+    expect(dotButtons(html)[0]).toContain('aria-label="Bild 1"');
+    expect(html).toContain("Bühne &amp; Backstage");
+    expect(html).not.toContain("Einblicke in die Show");
+    expect(html).not.toContain('data-testid="gallery-instagram"');
+    expect(html).toContain(show.galleryNotice!);
+    expect(show.youtubeTrailerId).toBe("N8YANNLQwAM");
+    expect(getNewsBySlug("burlesque-musical-tour-2028")!.instagram?.url).toBe("https://www.instagram.com/reel/Dgu3OxZxm0u/");
     expectNoMetaResources(html, 11);
   });
 

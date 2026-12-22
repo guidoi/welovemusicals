@@ -31,7 +31,6 @@ export const BURLESQUE_INSTAGRAM: MusicalInstagramPost = {
 
 const postsByMusical: Readonly<Record<string, readonly MusicalInstagramPost[]>> = {
   dracula: [DRACULA_CAST_INSTAGRAM],
-  burlesque: [BURLESQUE_INSTAGRAM],
 };
 
 /** Ohne bestätigte Beiträge bleibt die Landingpage frei von leeren Social-Bereichen. */
