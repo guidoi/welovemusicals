@@ -5,6 +5,7 @@
 import { useParams, Link } from "wouter";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import TitanicHeroArtwork from "@/components/TitanicHeroArtwork";
 import {
   ChevronLeft,
   MapPin,
@@ -311,14 +312,22 @@ export default function MusicalDetail() {
       {/* Hero */}
       <section data-visual-surface="hero" className="musical-detail-hero relative mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)] min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src={musical.heroImage || musical.image}
-            alt={musical.heroImageAlt || musical.title}
-            className="w-full h-full object-cover object-top"
-            style={musical.id === "dreihaselnuesse" ? { objectFit: "cover" } : musical.heroImageFit ? { objectFit: musical.heroImageFit } : undefined}
-            decoding="async"
-            sizes="100vw"
-          />
+          {musical.id === "titanic" ? (
+            <TitanicHeroArtwork
+              desktopImage={musical.heroImage || musical.image}
+              mobileImage={musical.homepageArtworkImage || musical.heroImage || musical.image}
+              alt={musical.heroImageAlt || musical.title}
+            />
+          ) : (
+            <img
+              src={musical.heroImage || musical.image}
+              alt={musical.heroImageAlt || musical.title}
+              className="w-full h-full object-cover object-top"
+              style={musical.id === "dreihaselnuesse" ? { objectFit: "cover" } : musical.heroImageFit ? { objectFit: musical.heroImageFit } : undefined}
+              decoding="async"
+              sizes="100vw"
+            />
+          )}
           <div data-testid="musical-hero-overlay" className="absolute inset-0 musical-hero-overlay" />
         </div>
 

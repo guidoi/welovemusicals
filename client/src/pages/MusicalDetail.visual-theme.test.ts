@@ -45,7 +45,8 @@ describe("Freigegebenes warmgraues Musical-Farbkonzept", () => {
     expect(detail).toContain("<MusicalShowFacts musicalId={musical.id} facts={musical.showFacts ?? []}");
     expect(detail).toContain("musical.gallery && musical.gallery.length > 0");
     expect(detail).toContain("musical.quotes && musical.quotes.length > 0");
-    expect(gallery).toContain("if (!images || images.length === 0) return null;");
+    expect(gallery).toContain("const total = photos.length + posts.length;");
+    expect(gallery).toContain("if (total === 0) return null;");
   });
 
   it("nutzt statische CSS-Verläufe ohne neue Hintergrundgrafiken oder neue Animation", () => {
