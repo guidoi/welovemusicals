@@ -14,8 +14,8 @@ export const DRACULA_CAST_INSTAGRAM: MusicalInstagramPost = {
   url: "https://www.instagram.com/reel/DhN9zThBxl6/",
   title: "Drei Stars, ein Graf: das Cast-Announcement",
   account: "@draculamusical.de",
-  previewImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/reel-hover-2026-12-21/dracula-DhN9zThBxl6-poster.webp",
-  previewAlt: "Ein Darsteller spricht im verifizierten Dracula-Cast-Announcement",
+  previewImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/reel-hover-2026-12-21/dracula-DhN9zThBxl6-jan-ammann-poster.webp",
+  previewAlt: "Jan Ammann im offiziellen Dracula-Cast-Announcement",
   previewVideo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663510091225/JeioEZoPZ6g8uvSM7g4a8t/public/reel-hover-2026-12-21/dracula-DhN9zThBxl6-preview.mp4",
 };
 
