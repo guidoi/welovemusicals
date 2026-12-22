@@ -22,6 +22,8 @@ describe("Detailheader mit tatsächlicher Startsliderhöhe", () => {
     expect(source).toContain('detail.style.removeProperty("--home-reference-hero-height")');
     expect(css).toContain("height: var(--home-reference-hero-height,");
     expect(css).toContain("min-height: 0;");
+    expect(css).toContain("calc(100svh - 237px - env(safe-area-inset-bottom, 0px))");
+    expect(css).not.toContain("100dvh");
   });
 
   it("gleicht Tablets an und erhält lange Titel, Ortszeilen und alle Fotos", () => {

@@ -31,18 +31,19 @@ describe("Mobiler erster Bildschirm: Bild, Ticker und gut lesbarer Scrollhinweis
     expect(home).toContain('id="musicals" className="pt-12 pb-16 md:pt-14 md:pb-24 scroll-mt-24"');
   });
 
-  it("verwendet eine aktuell sichtbare Mobilhöhe ohne JavaScript-Viewportkorrektur oder doppelte Headerreserve", () => {
-    expect(rules(".home-first-screen")[1]).toMatchObject({ display: "flex", height: "100dvh" });
+  it("verwendet eine stabile Mobilhöhe bei wechselnden Browserleisten ohne JavaScript-Viewportkorrektur oder doppelte Headerreserve", () => {
+    expect(rules(".home-first-screen")[1]).toMatchObject({ display: "flex", height: "100svh" });
     expect(rules('.home-first-screen > [data-testid="home-show-carousel"]')[0]).toMatchObject({ flex: "1 1 0", "min-height": "0" });
     expect(rules('.home-first-screen > [data-testid="home-show-carousel"] .musical-detail-hero')[0]).toEqual({ height: "calc(100% - 81px)", "min-height": "0" });
-    expect(css.indexOf("height: 100dvh;")).toBeGreaterThan(css.indexOf("height: 100svh;"));
+    expect(css).not.toContain("100dvh");
+    expect(css.indexOf("height: 100svh;")).toBeGreaterThan(css.indexOf("height: 100vh;"));
     expect(css).not.toMatch(/!important/);
     expect(home).not.toMatch(/visualViewport|innerHeight/);
-    expect(rules(".home-first-screen__scroll")[1]["min-height"]).toBe("calc(88px + env(safe-area-inset-bottom, 0px))");
+    expect(rules(".home-first-screen__scroll")[1]["min-height"]).toBe("calc(112px + env(safe-area-inset-bottom, 0px))");
   });
 
-  it("vergrößert Pfeil und Beschriftung mit ausreichend eigener Fläche", () => {
-    expect(rules(".home-first-screen__scroll")[1]).toMatchObject({ "font-size": "16px", "font-weight": "600", gap: "4px", "padding-top": "8px", "padding-bottom": "calc(24px + env(safe-area-inset-bottom, 0px))", "letter-spacing": "0.08em" });
+  it("hält den Button mit zusätzlicher Safe-Area-Luft vom unteren Browserrand fern", () => {
+    expect(rules(".home-first-screen__scroll")[1]).toMatchObject({ "font-size": "16px", "font-weight": "600", gap: "4px", "padding-top": "8px", "padding-bottom": "calc(32px + env(safe-area-inset-bottom, 0px))", "letter-spacing": "0.08em" });
   });
 
   it("zeigt einen transparenten Goldrahmen mit runden Enden und ausreichendem Textabstand", () => {
@@ -53,11 +54,18 @@ describe("Mobiler erster Bildschirm: Bild, Ticker und gut lesbarer Scrollhinweis
     expect(rules(".home-first-screen__scroll:focus-visible > span")[0]).toMatchObject({ outline: "2px solid var(--color-gold)" });
   });
 
-  it("hält Highlights mit einem mobilen Puffer vom Rand fern und setzt den Hinweis tiefer, ohne die Fotohöhe zu ändern", () => {
-    expect(rules(".home-first-screen")[1]).toMatchObject({ height: "100dvh", "margin-bottom": "32px" });
-    expect(rules(".home-first-screen__scroll")[1]).toMatchObject({ position: "relative", top: "24px" });
+  it("hält Highlights mit dem mobilen Puffer fern und hebt den Button ohne relative Randverschiebung an", () => {
+    expect(rules(".home-first-screen")[1]).toMatchObject({ height: "100svh", "margin-bottom": "32px" });
+    expect(rules(".home-first-screen__scroll")[1]).toMatchObject({ position: "relative", top: "0" });
     expect(rules(".home-first-screen")[0]).not.toHaveProperty("margin-bottom");
     expect(rules(".home-first-screen__scroll")[0]).not.toHaveProperty("top");
+  });
+
+  it("kürzt Home- und Detailfotos oben identisch, ohne Scroll-Zoom oder einen geänderten Farbverlauf", () => {
+    const selector = '.home-first-screen > [data-testid="home-show-carousel"] .musical-detail-hero img,\n  [data-testid="musical-detail-page"]:not([data-musical-id="titanic"]) > .musical-detail-hero > .absolute > img';
+    expect(rules(selector)[0]).toEqual({ top: "-16px", height: "calc(100% + 16px)" });
+    expect(rules('[data-testid="musical-detail-page"]:not([data-musical-id="titanic"]) > .musical-detail-hero > .absolute > img')[0]).toEqual({ position: "relative" });
+    expect(css).not.toMatch(/transform:|scale\(|object-position:|background: linear-gradient/);
   });
 
   it("erzeugt auf Desktop keine neue Box und grenzt alle neuen Höhenregeln strikt auf Mobil ein", () => {

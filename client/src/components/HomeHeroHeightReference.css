@@ -25,9 +25,8 @@
   }
 
   [data-testid="musical-detail-page"] > .musical-detail-hero {
-    height: var(--home-reference-hero-height, calc(100vh - 213px - env(safe-area-inset-bottom, 0px)));
-    height: var(--home-reference-hero-height, calc(100svh - 213px - env(safe-area-inset-bottom, 0px)));
-    height: var(--home-reference-hero-height, calc(100dvh - 213px - env(safe-area-inset-bottom, 0px)));
+    height: var(--home-reference-hero-height, calc(100vh - 237px - env(safe-area-inset-bottom, 0px)));
+    height: var(--home-reference-hero-height, calc(100svh - 237px - env(safe-area-inset-bottom, 0px)));
     min-height: 0;
   }
 

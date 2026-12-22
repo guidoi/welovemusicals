@@ -13,9 +13,8 @@
     flex-direction: column;
     flex-shrink: 0;
     height: 100vh;
+    /* Stable with browser bars visible or hidden; no scroll-driven photo resize. */
     height: 100svh;
-    /* Fill the current visible viewport, not Safari's smallest toolbar state. */
-    height: 100dvh;
     min-height: 0;
     /* Keep the next heading clear of the browser edge during small viewport shifts. */
     margin-bottom: 32px;
@@ -32,6 +31,17 @@
     min-height: 0;
   }
 
+  /* The same modest top trim on Home and detail photos preserves the click transition. */
+  .home-first-screen > [data-testid="home-show-carousel"] .musical-detail-hero img,
+  [data-testid="musical-detail-page"]:not([data-musical-id="titanic"]) > .musical-detail-hero > .absolute > img {
+    top: -16px;
+    height: calc(100% + 16px);
+  }
+
+  [data-testid="musical-detail-page"]:not([data-musical-id="titanic"]) > .musical-detail-hero > .absolute > img {
+    position: relative;
+  }
+
   .home-first-screen > [data-testid="home-news-ticker"] {
     flex-shrink: 0;
   }
@@ -45,11 +55,11 @@
     flex-shrink: 0;
     box-sizing: border-box;
     position: relative;
-    /* Center the arrow/text in the lower space, including the 32px buffer. */
-    top: 24px;
-    min-height: calc(88px + env(safe-area-inset-bottom, 0px));
+    /* More lower breathing room, without pushing the button toward the browser bar. */
+    top: 0;
+    min-height: calc(112px + env(safe-area-inset-bottom, 0px));
     padding-top: 8px;
-    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
     color: var(--color-gold);
     font-size: 16px;
     font-weight: 600;

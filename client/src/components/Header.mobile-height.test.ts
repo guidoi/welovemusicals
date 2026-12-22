@@ -41,8 +41,13 @@ const cases: [string, [string, string][], string][] = [
     "5557cebfb880645e79db76f4dd390ea648a0c749ea13ee4139003f6ccea16c3d"
   ],
   [
+    // 22.12.2026: Baseline6b2155a umfasst frühere freigegebene Goldbutton-/Abstandsänderungen.
     "pages/Home.first-screen.css",
     [
+      ["    /* Stable with browser bars visible or hidden; no scroll-driven photo resize. */\n    height: 100svh;", "    height: 100svh;\n    /* Fill the current visible viewport, not Safari's smallest toolbar state. */\n    height: 100dvh;"],
+      ["    /* More lower breathing room, without pushing the button toward the browser bar. */\n    top: 0;\n    min-height: calc(112px + env(safe-area-inset-bottom, 0px));", "    /* Center the arrow/text in the lower space, including the 32px buffer. */\n    top: 24px;\n    min-height: calc(88px + env(safe-area-inset-bottom, 0px));"],
+      ["padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px))", "padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px))"],
+      ["  /* The same modest top trim on Home and detail photos preserves the click transition. */\n  .home-first-screen > [data-testid=\"home-show-carousel\"] .musical-detail-hero img,\n  [data-testid=\"musical-detail-page\"]:not([data-musical-id=\"titanic\"]) > .musical-detail-hero > .absolute > img {\n    top: -16px;\n    height: calc(100% + 16px);\n  }\n\n  [data-testid=\"musical-detail-page\"]:not([data-musical-id=\"titanic\"]) > .musical-detail-hero > .absolute > img {\n    position: relative;\n  }\n\n", ""],
       [
         "existing 81px top margin",
         "existing 65px top margin"
@@ -52,7 +57,7 @@ const cases: [string, [string, string][], string][] = [
         "100% - 65px"
       ]
     ],
-    "eec4a7faae834405480029fa48d3756476a463d32eb534b374df896f2d4da858"
+    "42d87de3102fbdd3583ce999919d1c9ad2ff5da46758050a5de34de87695d45b"
   ],
   [
     "pages/Home.tsx",
