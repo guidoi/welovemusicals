@@ -89,7 +89,7 @@ describe("Neue ShowSlot-Trailer am oberen Keyvisualplatz", () => {
     expect(intro).toContain(`src="${musical.heroImage}"`);
     expect(intro).toContain('loading="eager"');
     expect(intro.indexOf('data-testid="introduction-trailer"')).toBeLessThan(intro.indexOf(escapedText(musical.description)));
-    expect(html.indexOf('data-testid="introduction-trailer"')).toBeLessThan(html.indexOf("Einblicke in die Show"));
+    expect(html.indexOf('data-testid="introduction-trailer"')).toBeLessThan(html.indexOf("Bühne &amp; Backstage"));
     expect(html.indexOf('data-testid="introduction-trailer"')).toBeLessThan(html.indexOf('data-testid="show-tour-dates"'));
     expect(html).not.toContain('data-testid="desktop-trailer-section"');
     expect(html).not.toContain('data-testid="mobile-inline-trailer"');

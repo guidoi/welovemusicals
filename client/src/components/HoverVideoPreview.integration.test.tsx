@@ -66,7 +66,7 @@ describe("editorial preview integration, separate from optional Meta embed", () 
     const images = [{ url: "/images/first.webp", alt: "Originalfoto" }];
     const notice = "Die Fotos zeigen die Londoner Produktion.";
     const html = renderToStaticMarkup(<MusicalGallery images={images} notice={notice} />);
-    expect(html.indexOf("Einblicke in die Show")).toBeLessThan(html.indexOf(notice));
+    expect(html.indexOf("Bühne &amp; Backstage")).toBeLessThan(html.indexOf(notice));
     expect(html.indexOf(notice)).toBeLessThan(html.indexOf('data-testid="gallery-rail"'));
     expect(html).toContain('class="text-sm leading-relaxed text-white text-center max-w-3xl mx-auto mb-6"');
     expect(renderToStaticMarkup(<MusicalGallery images={images} />)).not.toContain(notice);

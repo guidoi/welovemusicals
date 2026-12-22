@@ -88,7 +88,7 @@ describe("MusicalGallery – verifizierte Instagram-Einblicke im SSR", () => {
     });
     expect(tiles[0]).toContain('aria-haspopup="dialog"');
     expect(tiles[0]).not.toMatch(/<iframe\b/i);
-    expect(html).toContain("Einblicke in die Show");
+    expect(html).toContain("Bühne &amp; Backstage");
     expectNoMetaResources(html, photos.length);
   });
 

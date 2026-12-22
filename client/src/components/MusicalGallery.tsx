@@ -119,7 +119,7 @@ export default function MusicalGallery({ images, notice, instagramPosts = EMPTY_
   return (
     <section data-visual-surface="gallery" data-testid="musical-gallery" className="musical-tone-section musical-gallery py-12 mb-8 md:py-16 md:mb-0">
       <div className="container max-w-6xl px-4">
-        <h2 className="text-3xl font-bold mb-8 text-foreground text-center">Einblicke in die Show</h2>
+        <h2 className="text-3xl font-bold mb-8 text-foreground text-center">Bühne & Backstage</h2>
         {notice && <p className="text-sm leading-relaxed text-white text-center max-w-3xl mx-auto mb-6">{notice}</p>}
         <div ref={railRef} onScroll={updateScrollState} className="musical-gallery-rail" data-testid="gallery-rail">
           {posts.map((post, index) => (
@@ -189,7 +189,7 @@ export default function MusicalGallery({ images, notice, instagramPosts = EMPTY_
               if (event.key === "ArrowRight") { event.preventDefault(); changePhoto(1); }
             }}
           >
-            <Dialog.Title className="sr-only">Einblicke in die Show</Dialog.Title>
+            <Dialog.Title className="sr-only">Bühne & Backstage</Dialog.Title>
             <Dialog.Description className="sr-only">Vollständige Fotoansicht. Mit den Pfeiltasten oder Wischen zum nächsten Foto wechseln. Mit Escape schließen.</Dialog.Description>
             <div className="musical-gallery-lightbox-toolbar">
               <span aria-live="polite">{(activeIndex ?? 0) + 1} / {photos.length}</span>

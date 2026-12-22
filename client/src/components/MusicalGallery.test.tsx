@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import MusicalGallery from "./MusicalGallery";
+import { getActiveMusicals } from "@/lib/data";
+import { getMusicalInstagramPosts } from "@/lib/musical-instagram";
 
 const css = readFileSync(new URL("./MusicalGallery.css", import.meta.url), "utf8");
 const source = readFileSync(new URL("./MusicalGallery.tsx", import.meta.url), "utf8");
@@ -11,7 +13,22 @@ const images = [
   { url: "https://images.example.com/portrait.webp", alt: "Vollständige Szene im Hochformat" },
 ];
 
-describe("MusicalGallery – Einblicke in die Show", () => {
+describe("MusicalGallery – Bühne & Backstage", () => {
+  it("verwendet die freigegebene Headline bei sämtlichen aktiven Shows mit Galerie, ohne leere Abschnitte", () => {
+    for (const show of getActiveMusicals()) {
+      const photos = show.gallery ?? [];
+      const posts = getMusicalInstagramPosts(show.id);
+      const html = renderToStaticMarkup(<MusicalGallery images={photos} instagramPosts={posts} />);
+      if (photos.length || posts.length) {
+        expect(html).toContain('class="text-3xl font-bold mb-8 text-foreground text-center">Bühne &amp; Backstage</h2>');
+        expect(html).not.toContain("Einblicke in die Show");
+      } else {
+        expect(html).toBe("");
+      }
+    }
+    expect(source).toContain('<Dialog.Title className="sr-only">Bühne & Backstage</Dialog.Title>');
+  });
+
   it("zeigt jede bereitgestellte Aufnahme statt die Galerie nach sechs Bildern zu begrenzen", () => {
     const photos = Array.from({ length: 21 }, (_, index) => ({
       url: `https://images.example.com/fjg-${index + 1}.webp`,
@@ -55,7 +72,7 @@ describe("MusicalGallery – Einblicke in die Show", () => {
       expect(tag).toContain('loading="lazy"');
       expect(tag).toContain('decoding="async"');
     });
-    expect(markup).toContain("Einblicke in die Show");
+    expect(markup).toContain("Bühne &amp; Backstage");
     expect(markup.match(/aria-haspopup="dialog"/g)).toHaveLength(2);
   });
 
