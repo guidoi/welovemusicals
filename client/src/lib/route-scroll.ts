@@ -7,7 +7,8 @@ export function didRouteChange(previousLocation: string | null, nextLocation: st
 }
 
 export function getScrollToTopOptions(): ScrollToOptions {
-  return { top: 0, left: 0, behavior: "auto" };
+  // "auto" inherits CSS smooth scrolling and can animate against the first wheel gesture.
+  return { top: 0, left: 0, behavior: "instant" };
 }
 
 export function resetScrollToTop(scrollTo: (options: ScrollToOptions) => void): void {
@@ -24,13 +25,33 @@ export interface ScrollResetScheduler {
 export function scheduleScrollToTop(
   scrollTo: (options: ScrollToOptions) => void,
   scheduler: ScrollResetScheduler,
+  interactionTarget: Pick<EventTarget, "addEventListener" | "removeEventListener"> | undefined =
+    typeof window === "undefined" ? undefined : window,
 ): () => void {
-  resetScrollToTop(scrollTo);
-  const frameId = scheduler.requestFrame(() => resetScrollToTop(scrollTo));
-  const timeoutId = scheduler.setDelay(() => resetScrollToTop(scrollTo), 120);
+  let cancelled = false;
+  let frameId: number | undefined;
+  let timeoutId: number | undefined;
+  const interactionEvents = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
 
-  return () => {
-    scheduler.cancelFrame(frameId);
-    scheduler.clearDelay(timeoutId);
+  const cancel = () => {
+    if (cancelled) return;
+    cancelled = true;
+    if (frameId !== undefined) scheduler.cancelFrame(frameId);
+    if (timeoutId !== undefined) scheduler.clearDelay(timeoutId);
+    interactionEvents.forEach((event) => interactionTarget?.removeEventListener(event, cancel));
   };
+  const reset = () => {
+    if (!cancelled) resetScrollToTop(scrollTo);
+  };
+
+  // User input always wins over delayed frame/layout restoration; never prevent scrolling.
+  interactionEvents.forEach((event) => interactionTarget?.addEventListener(event, cancel, { passive: true }));
+  reset();
+  frameId = scheduler.requestFrame(reset);
+  timeoutId = scheduler.setDelay(() => {
+    reset();
+    cancel();
+  }, 120);
+
+  return cancel;
 }

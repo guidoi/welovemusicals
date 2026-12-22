@@ -2,6 +2,10 @@
 
 Die bestehende deutschsprachige Musical- und Affiliate-Website bleibt in ihrer Identität, ihren Daten und ihrer React-/TypeScript-Struktur erhalten. Inhaltliche Daten werden in den bestehenden zentralen Dateien gepflegt.
 
+## Seitenwechsel und direktes Scrollen
+
+Auf die Desktop-Fehlermeldung vom22.12.2026,09:10, hat eigenes Scrollen unmittelbar Vorrang vor automatischen Positionskorrekturen. Beim Öffnen einer Musical- oder Stadtseite bleibt der korrekte Start am Seitenanfang erhalten, jedoch ohne weich animiertes Zurückscrollen. Noch ausstehende Frame-/Layoutkorrekturen werden beim ersten Mausrad-, Touch-, Zeiger- oder Tastaturereignis beendet; sie dürfen eine bereits begonnene Benutzerbewegung nicht zurücksetzen. Keine künstliche Scroll-Wartezeit, keine globale Aufhebung legitimer Dialogsperren. Native Home-/History-Wiederherstellung, Erlebniswelt-/Filteranker, ausdrücklich angeforderte weiche Ankernavigation, Consent und Affiliatefunktionen bleiben erhalten. Darstellung, Header, Bilder, Daten und Suchtexte werden dafür nicht verändert.
+
 ## Startseite
 
 Der Fotoslider zeigt die dreizehn Top-Shows in der bestehenden redaktionellen Reihenfolge, mit fünf Sekunden pro Show und internen Links zu den Detailseiten. Unter den Musicaltiteln werden keine Orts- oder Theaterzeilen mehr angezeigt, auch nicht bei Tourshows. Die vorhandenen Erlebniswelt-Buttons bleiben unverändert; die Orts- und Theaterangaben auf Detailseiten bleiben erhalten. Fotoquellen, Ausschnitte, schattenlose Titel, Sliderhöhen und äußere Abstände bleiben unverändert. Phantom verwendet auf der Startseite und im Detailheader dasselbe Foto 08 mit Christine und dem maskierten Phantom, einschließlich identischem Motivfokus. Die bestehenden Detail-Farbverläufe bleiben erhalten, mit der unten ausdrücklich freigegebenen Eisblau-/Rotanpassung für Eiskönigin und Aschenbrödel; die Detailheaderhöhen folgen wie unten festgelegt dem Startslider. Die Galerie enthält unverändert Fotos 01–09; ihr Originalseitenverhältnis bleibt in der vollständigen Großansicht erhalten. Katalogartwork und alle anderen Shows bleiben unberührt.
