@@ -2,6 +2,10 @@
 
 Die bestehende Website verwendet React 19, TypeScript, Tailwind 4, Vite, Wouter, Vitest und Express/tRPC. Die vorhandenen Abhängigkeiten, Serverstruktur, Datenbank und Git-Historie werden beibehalten. Der verwaltete Entwicklungsprozess läuft mit `pnpm dev` auf Port 3000 aus dem Projektverzeichnis.
 
+## Startseiten-Einstieg Starlight Express
+
+Die Freigabe22.12.2026,09:35–09:36, ändert ausschließlich die zentrale FEATURED_MUSICAL_IDS-Reihenfolge in data.ts: Starlight Express, König der Löwen, MJ, danach unverändert die übrigen Shows. getFeaturedMusicals und getHomeShowSlides liefern dieselbe Reihenfolge; initialer Sliderindex0 startet damit ohne zusätzliche Sonderlogik bei Starlight Express. Fotos/Crops, fünfsekündiger Wechsel, Detailseiten und JSX/CSS bleiben unverändert. Top-Empfehlungen und bestehende abgeleitete Links folgen der zentralen Liste; Stage-first-Stadtsortierung und alphabetischer Rest bleiben erhalten.
+
 ## Gestaltung
 
 Die vorhandene Theatrical-Noir-/Art-Deco-Gestaltung mit nahezu schwarzem Header, dunklen Grauflächen, goldenen Akzenten und kräftigen showbezogenen Detailfarben bleibt erhalten. Die Newsleiste nimmt das bestehende Gold als Hintergrund auf und verwendet dunkle, gut lesbare Schrift sowie kleine offene Herz-Linienicons als Trenner. Die Herzicons stammen aus der vorhandenen Lucide-Bibliothek, sind ungefüllt und für assistive Technik verborgen. Sie ersetzen den vierzackigen Stern. Die Leiste bleibt eine einzelne schmale Zeile, kein weiterer großflächiger Inhaltsblock.

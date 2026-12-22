@@ -19,8 +19,9 @@ const detailPaddingSelector = '.musical-detail-page[data-testid="musical-detail-
 const legacyPaddingSelector = '.musical-detail-page[data-musical-id="koenig-der-loewen"] .musical-detail-hero > .container';
 
 describe("HomeShowCarousel SSR", () => {
-  it("zeigt zuerst ausschließlich Rafiki-Foto und großen KDL-Titel ohne Ortsunterzeile oder Erlebniswelt-Tag", () => {
+  it("zeigt zuerst Starlight Express mit unverändertem Foto und großem Titel ohne Ortsunterzeile oder Erlebniswelt-Tag", () => {
     const first = getFeaturedMusicals()[0];
+    expect(first.id).toBe("starlight-express");
     const photo = getHomeShowPhoto(first);
     const markup = renderToStaticMarkup(<HomeShowCarousel musicals={musicals} />);
     expect(markup).toContain(escaped(first.title));
@@ -44,7 +45,8 @@ describe("HomeShowCarousel SSR", () => {
   });
 
   it("verwendet unveränderte Hero-CSS-Klassen, Showvariablen und den Fixheader-Abstand", () => {
-    const markup = renderToStaticMarkup(<HomeShowCarousel musicals={musicals} />);
+    const kdl = getFeaturedMusicals().find(show => show.id === "koenig-der-loewen")!;
+    const markup = renderToStaticMarkup(<HomeShowCarousel musicals={[kdl]} />);
     expect(markup).toContain('data-musical-id="koenig-der-loewen"');
     expect(markup).toContain('class="musical-detail-page"');
     expect(markup).toContain("musical-detail-hero relative mt-[calc(5rem+1px)] md:mt-[calc(5rem+1px)]");
@@ -84,7 +86,7 @@ describe("HomeShowCarousel SSR", () => {
     expect(markup).toContain('aria-label="Nächste Empfehlung"');
     expect(markup).toContain('role="group" aria-label="Empfehlung auswählen"');
     expect(markup).toContain('data-testid="home-show-dot-koenig-der-loewen"');
-    expect(markup).toContain(`aria-label="Empfehlung 1 von ${FEATURED_MUSICAL_IDS.length}: DISNEYS DER KÖNIG DER LÖWEN"`);
+    expect(markup).toContain(`aria-label="Empfehlung 1 von ${FEATURED_MUSICAL_IDS.length}: ${escaped(getFeaturedMusicals()[0].title)}"`);
     expect(markup).toContain('aria-current="true"');
     expect(markup.match(/data-testid="home-show-dot-[^"]+"/g)).toHaveLength(FEATURED_MUSICAL_IDS.length);
     expect(Array.from(markup.matchAll(/data-testid="home-show-dot-([^"]+)"/g), match => match[1])).toEqual(FEATURED_MUSICAL_IDS);
@@ -164,7 +166,7 @@ describe("HomeShowCarousel SSR", () => {
     const show = getFeaturedMusicals()[0];
     const markup = renderToStaticMarkup(<HomeShowCarousel musicals={[show]} />);
     expect(markup.match(/data-testid="home-show-dot-[^"]+"/g)).toHaveLength(1);
-    expect(markup).toContain('aria-label="Empfehlung 1 von 1: DISNEYS DER KÖNIG DER LÖWEN"');
+    expect(markup).toContain(`aria-label="Empfehlung 1 von 1: ${escaped(show.title)}"`);
     expect(markup.match(/<button\b/g)).toHaveLength(3);
     expect(markup.match(/disabled=""/g)).toHaveLength(2);
   });

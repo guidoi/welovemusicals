@@ -68,7 +68,7 @@ describe("Startseiten-Autoplay-Scheduler", () => {
     cleanup();
   });
 
-  it("durchläuft alle empfohlenen Shows und beginnt erneut beim König der Löwen", () => {
+  it("durchläuft alle empfohlenen Shows und beginnt erneut bei Starlight Express", () => {
     vi.useFakeTimers();
     let index = 0;
     const visited = [index];
@@ -167,7 +167,7 @@ describe("Spielort- und Bildsicherheit", () => {
   });
 
   it("nutzt für KDL Hamburg und Stage Theater im Hafen", () => {
-    expect(getHomeShowLocations(getFeaturedMusicals()[0])).toEqual(["Hamburg (Stage Theater im Hafen)"]);
+    expect(getHomeShowLocations(getFeaturedMusicals().find(show => show.id === "koenig-der-loewen")!)).toEqual(["Hamburg (Stage Theater im Hafen)"]);
   });
 
   it("erhält die beiden tatsächlichen WBT-Spielorte", () => {
@@ -179,7 +179,7 @@ describe("Spielort- und Bildsicherheit", () => {
   });
 
   it("erfindet keine Venue für eine fehlende Mehrstadt-Zuordnung", () => {
-    const show = getFeaturedMusicals()[0];
+    const show = getFeaturedMusicals().find(show => show.id === "koenig-der-loewen")!;
     expect(getHomeShowLocations({ ...show, cities: ["Hamburg", "Berlin"] })).toEqual([
       "Hamburg (Stage Theater im Hafen)", "Berlin",
     ]);

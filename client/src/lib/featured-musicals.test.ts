@@ -23,11 +23,11 @@ describe("Top-Musicals auf der Startseite", () => {
   });
   it("führt Drei Haselnüsse direkt nach MJ und ergänzt Burlesque nach allen bisherigen Tops", () => {
     expect(FEATURED_MUSICAL_IDS).toEqual([
+      "starlight-express",
       "koenig-der-loewen",
       "mj-musical",
       "dreihaselnuesse",
       "teufel-traegt-prada",
-      "starlight-express",
       "moulinrouge",
       "phantom-der-oper",
       "eiskoenigin",
@@ -39,7 +39,7 @@ describe("Top-Musicals auf der Startseite", () => {
     ]);
     expect(getFeaturedMusicals().map((musical) => musical.id)).toEqual(FEATURED_MUSICAL_IDS);
     expect(getFeaturedMusicals()).toHaveLength(13);
-    expect(getFeaturedMusicals()[2].featured).toBe(true);
+    expect(getFeaturedMusicals()[3].featured).toBe(true);
   });
 
   it("führt Tarzan und Dracula weiterhin nicht als Highlights", () => {

@@ -2798,11 +2798,11 @@ export function getProviderBySlug(slug: string): Provider | undefined {
 }
 
 export const FEATURED_MUSICAL_IDS = [
+  "starlight-express",
   "koenig-der-loewen",
   "mj-musical",
   "dreihaselnuesse",
   "teufel-traegt-prada",
-  "starlight-express",
   "moulinrouge",
   "phantom-der-oper",
   "eiskoenigin",

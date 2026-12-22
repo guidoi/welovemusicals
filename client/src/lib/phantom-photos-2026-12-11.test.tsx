@@ -33,9 +33,9 @@ const expectedUrls = [
   "khLGiWWGctoJeSgD.webp",
 ].map(file => `${cdn}${file}`);
 const expectedFeaturedIds = [
-  "koenig-der-loewen", "mj-musical", "dreihaselnuesse", "teufel-traegt-prada",
-  "starlight-express", "moulinrouge", "phantom-der-oper", "eiskoenigin", "ziz",
-  "tanz-der-vampire", "weihnachten-mit-bibi-tina", "und-julia",
+  "starlight-express", "koenig-der-loewen", "mj-musical", "dreihaselnuesse",
+  "teufel-traegt-prada", "moulinrouge", "phantom-der-oper", "eiskoenigin", "ziz",
+  "tanz-der-vampire", "weihnachten-mit-bibi-tina", "und-julia", "burlesque",
 ];
 const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
 const carouselSource = readFileSync(new URL("../components/HomeShowCarousel.tsx", import.meta.url), "utf8");
@@ -82,7 +82,7 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
 
   it("rendert alle neun Originalfotos in einheitlichen anklickbaren Hochkant-Vorschauen", () => {
     expect(phantom.galleryPreserveAspectRatio).toBe(true);
-    expect(detailSource).toContain("<MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} />");
+    expect(detailSource).toContain("<MusicalGallery images={musical.gallery} preserveAspectRatio={musical.galleryPreserveAspectRatio} instagramPosts={getMusicalInstagramPosts(musical.id)} notice={musical.galleryNotice} />");
     const markup = renderToStaticMarkup(
       <MusicalGallery images={phantom.gallery!} preserveAspectRatio={phantom.galleryPreserveAspectRatio} />,
     );
@@ -176,9 +176,15 @@ describe("Phantom – freigegebene Fotos vom 11.12.2026", () => {
     const aschBlock = normalizedPhantom.slice(aschStart, aschEnd)
       .replace(/    cities: \[[^\n]*\],/, '    cities: [/* autorisierter Tourabgleich 11.12.2026 */],')
       .replace(/    tourDates: \[[\s\S]*?\n    \],/, '    tourDates: [/* autorisierter Tourabgleich 11.12.2026 */],');
-    // Nutzer 12.12.2026 23:57: nur getActiveCities und Footerfilter ergänzt; Daten unverändert (active-cities.test.ts).
-    expect(sha256(normalizedPhantom.slice(0, aschStart) + aschBlock + normalizedPhantom.slice(aschEnd)))
-      .toBe("8c679c170aa4f001dbb03ba64c36cd92a4f7d47dfe49a95fd4b8bd462e09dc2c");
+    // Baseline cf0de4e enthält die bereits freigegebenen Burlesque-/Tour-/Stage-Daten.
+    // 22.12.2026: nur die exakte autorisierte STEX-Listenverschiebung zurücknormalisieren;
+    // die neue vollständige Reihenfolge wird unten separat exakt geprüft.
+    const normalizedData = normalizedPhantom.slice(0, aschStart) + aschBlock + normalizedPhantom.slice(aschEnd);
+    expect(sha256(normalizedData.replace(
+      "export const FEATURED_MUSICAL_IDS = [\n  \"starlight-express\",\n  \"koenig-der-loewen\",\n  \"mj-musical\",\n  \"dreihaselnuesse\",\n  \"teufel-traegt-prada\",\n  \"moulinrouge\",\n  \"phantom-der-oper\",\n  \"eiskoenigin\",\n  \"ziz\",\n  \"tanz-der-vampire\",\n  \"weihnachten-mit-bibi-tina\",\n  \"und-julia\",\n  \"burlesque\",\n] as const;",
+      "export const FEATURED_MUSICAL_IDS = [\n  \"koenig-der-loewen\",\n  \"mj-musical\",\n  \"dreihaselnuesse\",\n  \"teufel-traegt-prada\",\n  \"starlight-express\",\n  \"moulinrouge\",\n  \"phantom-der-oper\",\n  \"eiskoenigin\",\n  \"ziz\",\n  \"tanz-der-vampire\",\n  \"weihnachten-mit-bibi-tina\",\n  \"und-julia\",\n  \"burlesque\",\n] as const;",
+    )))
+      .toBe("baaab6835a17a7880fba84ea4fa28b25df6996993dce32d33bef740d554d688f");
   });
 
   it("begrenzt den gemeinsamen 62%/27%-Crop auf Phantom-Homefotos und -Detailheader und erhält 5000 ms sowie die Top-Reihenfolge", () => {
